@@ -54,9 +54,9 @@ export const departmentsData = [
     name: "Processing & Food Engineering",
     shortCode: "PFE",
     headOfDept: "Dr. B. Sreenivasula Reddy",
-    description: "Dedicated to post-harvest technology, grain milling, drying kinetics, twin-screw extrusion, commercial ANGRAU FOODS experiential learning, and novel food packaging.",
+    description: "Dedicated to post-harvest technology, grain milling, drying kinetics, twin-screw extrusion, Experiential Learning Programme (ELP) millet-food processing, and packaging engineering.",
     icon: "UtensilsCrossed",
-    stats: "6 Specialized Labs • Commercial ELP Unit • FSSAI Certified",
+    stats: "6 Analytical & Process Labs • Fruit Ripening Chamber • ELP Unit",
     keyFocusAreas: [
       "Refractive Window Drying & Freeze Dehydration",
       "Millet Extrusion & Fortified Foods",
@@ -84,7 +84,7 @@ export const departmentsData = [
     name: "Basic Engineering & Applied Sciences",
     shortCode: "BEAS",
     headOfDept: "Dr. K. Lavanya",
-    description: "Offering multidisciplinary education with a 41.75% credit load share in engineering mechanics, surveying, workshop practices, electronics, machine dynamics, and applied mathematical sciences as per ICAR 5th Deans' Committee recommendations.",
+    description: "Offering multidisciplinary education (historically 41.75% credit load share under ICAR V Deans' Committee, now updated per VI Deans' NEP framework) in engineering mechanics, surveying, workshop practices, electronics, machine dynamics, and applied mathematical sciences.",
     icon: "Cpu",
     stats: "Mechanical Workshop • Theory of Machines Lab • Physics & Electrical Labs",
     keyFocusAreas: [
@@ -101,14 +101,14 @@ export const courseIntakeTables = {
     title: "Under Graduate Courses (B.Tech.)",
     programName: "B.Tech. (Agricultural Engineering)",
     duration: "4 Years (8 Semesters)",
-    totalIntake: 88,
-    admissionProcess: "Admission into First Year B.Tech. (Agricultural Engineering) programme is being done through AP state EAMCET ranks through common counseling of the state. Intake is for 60 seats. Out of 60 seats, 60% (36) of the seats are filled by EAMCET Convener, whereas remaining 40% (24) seats are filled under farmers' quota duly following the reservation policy of the state. There are 20% additional seats over and above 60 available for students of ICAR quota nominated by ICAR, New Delhi. Those who have completed 3-year Diploma in Agricultural Engineering have facility of entering into Second Year B.Tech. (Agricultural Engineering) through AP ECET conducted by AP State Council for Higher Education (APSCHE). There are 15% seats over and above 61 reserved for these lateral entry students.",
+    totalIntake: 87,
+    admissionProcess: "Admission into First Year B.Tech. (Agricultural Engineering) programme is being done through AP state EAMCET ranks through common counseling of the state. Regular intake is 60 seats: 60% (36) filled by EAMCET Convener and 40% (24) under farmers' quota duly following state reservation policy, plus 20% supernumerary ICAR quota (12 seats), 10% EWS (6 seats), and 15% lateral entry via AP ECET (9 seats; total 87 seats — note that the source UG Curriculum Table 1 misprints 61 base / 88 total).",
     rows: [
-      { sNo: "1", name: "B.Tech. (Ag. Engg.) Convener & Farmers' Quota", intake: "61", duration: "4 years (8 semesters)", note: "60% Convener (36) + 40% Farmers' Quota (24)" },
+      { sNo: "1", name: "B.Tech. (Ag. Engg.) Convener & Farmers' Quota", intake: "60", duration: "4 years (8 semesters)", note: "60% Convener (36) + 40% Farmers' Quota (24) — Source Table 1 prints 61" },
       { sNo: "•", name: "ICAR Quota @ 20%", intake: "12", duration: "4 years", note: "Nominated by ICAR, New Delhi" },
       { sNo: "•", name: "EWS Quota @ 10%", intake: "6", duration: "4 years", note: "Economically Weaker Sections state quota" },
       { sNo: "•", name: "Lateral Entry for Diploma Students @ 15%", intake: "9", duration: "3 years (Direct 2nd Year)", note: "AP ECET conducted by APSCHE for 3-yr Diploma holders" },
-      { sNo: "Total", name: "Total Sanctioned Annual Intake", intake: "88", duration: "4 Years (8 Semesters)", isTotal: true, note: "Complete sanctioned seat capacity" }
+      { sNo: "Total", name: "Total Sanctioned Annual Intake", intake: "87", duration: "4 Years (8 Semesters)", isTotal: true, note: "60 + 12 + 6 + 9 = 87 (Source Table 1 prints 88)" }
     ]
   },
   pg: {
@@ -119,20 +119,20 @@ export const courseIntakeTables = {
     rows: [
       { sNo: "1", department: "Farm Machinery and Power Engineering", programme: "M.Tech. (Farm Machinery and Power Engineering)", intake: "3", duration: "2 years (4 semesters)", note: "ICAR JRF ranking & state reservation" },
       { sNo: "2", department: "Processing and Food Engineering", programme: "M.Tech. (Processing and Food Engineering)", intake: "5", duration: "2 years (4 semesters)", note: "ICAR JRF ranking & state reservation" },
-      { sNo: "3", department: "Soil and Water Engineering", programme: "M.Tech. (Soil and Water Engineering)", intake: "5 + 1* EWS", duration: "2 years (4 semesters)", note: "*on rotation basis" },
+      { sNo: "3", department: "Soil and Water Conservation Engineering", programme: "M.Tech. (Soil and Water Engineering)", intake: "5 + 1* EWS", duration: "2 years (4 semesters)", note: "*on rotation basis" },
       { sNo: "Total", department: "All 3 Engineering Departments", programme: "Total M.Tech. Sanctioned Intake", intake: "13 + 1* EWS", duration: "2 years (4 semesters)", isTotal: true, note: "+ 20% ICAR Fellowship Quota & International seats" }
     ]
   },
   phd: {
     title: "Doctoral Courses (Ph.D.)",
     duration: "3 Years (6 Semesters)",
-    totalIntake: "4",
+    totalIntake: "4 Regular (+1 In-Service Altogether)",
     admissionProcess: "Admission process carried out to the Ph.D. programmes is through entrance examination (SRF) conducted by the ICAR every year (since 2018-19) and interview performance as per the reservation policy of the state. Earlier ANGRAU conducted the entrance examinations in each specialization based on the M.Tech. (Agricultural Engineering) syllabus. Apart from regular admission, over and above, 20% of students secure admission under ICAR quota with ICAR fellowship. There is a provision of one seat for regular students in each Department and one seat altogether for in-service faculty of ANGRAU.",
     rows: [
       { sNo: "1", department: "Farm Machinery and Power Engineering", programme: "Ph.D. (Farm Machinery and Power Engineering)", intake: "2", duration: "3 years (6 semesters)", note: "ICAR SRF + Interview merit" },
       { sNo: "2", department: "Processing and Food Engineering", programme: "Ph.D. (Processing and Food Engineering)", intake: "1", duration: "3 years (6 semesters)", note: "ICAR SRF + Interview merit" },
-      { sNo: "3", department: "Soil and Water Engineering", programme: "Ph.D. (Soil and Water Engineering)", intake: "1", duration: "3 years (6 semesters)", note: "ICAR SRF + Interview merit" },
-      { sNo: "Total", department: "All 3 Research Departments", programme: "Total Ph.D. Regular Intake", intake: "4", duration: "3 years (6 semesters)", isTotal: true, note: "+ 20% ICAR Fellowship & 1 In-service ANGRAU faculty seat" }
+      { sNo: "3", department: "Soil and Water Conservation Engineering", programme: "Ph.D. (Soil and Water Engineering)", intake: "1", duration: "3 years (6 semesters)", note: "ICAR SRF + Interview merit" },
+      { sNo: "Total", department: "All 3 Research Departments", programme: "Total Ph.D. Regular Intake", intake: "4 (+1 In-service altogether)", duration: "3 years (6 semesters)", isTotal: true, note: "+ 20% ICAR Fellowship & 1 shared In-service ANGRAU faculty seat altogether" }
     ]
   }
 };
@@ -143,7 +143,7 @@ export const courseIntakeTables = {
 export const consolidatedAllBranchesTable = {
   title: "Comprehensive Annual Sanctioned Seat Matrix of All Branches",
   subtitle: "Consolidated statutory numerical seat distribution across all 7 undergraduate, postgraduate, and doctoral degree programmes at CAE Bapatla",
-  totalSeats: "106 Seats / Year",
+  totalSeats: "105 Regular/PG/PhD Seats / Year (+1 Shared Ph.D. In-Service)",
   statutorySummary: "Approved by Acharya N.G. Ranga Agricultural University (ANGRAU), APSCHE & Indian Council of Agricultural Research (ICAR), New Delhi.",
   rows: [
     {
@@ -160,9 +160,9 @@ export const consolidatedAllBranchesTable = {
         { label: "EWS Quota (10%)", val: 6 },
         { label: "Lateral Entry Diploma (15%)", val: 9 }
       ],
-      breakdownText: "36 Convener + 24 Farmers' Quota + 12 ICAR (20%) + 6 EWS (10%) + 9 Lateral Entry (15%)",
-      totalIntake: "88",
-      totalIntakeNumber: 88,
+      breakdownText: "36 Convener + 24 Farmers' Quota + 12 ICAR (20%) + 6 EWS (10%) + 9 Lateral Entry (15%) [Source Table 1 prints 61/88]",
+      totalIntake: "87",
+      totalIntakeNumber: 87,
       admissionChannel: "AP EAMCET (Convener & Farmers') • AP ECET (Diploma 2nd Yr) • ICAR AIEEA-UG"
     },
     {
@@ -270,10 +270,10 @@ export const consolidatedAllBranchesTable = {
     }
   ],
   totals: {
-    ugTotal: 88,
+    ugTotal: 87,
     pgTotal: "13 + 1* EWS (14)",
-    phdTotal: 4,
-    grandTotal: "106 Seats / Year"
+    phdTotal: "4 (+1 In-Service Altogether)",
+    grandTotal: "105+1* Seats / Year"
   }
 };
 
@@ -284,8 +284,8 @@ export const programsData = [
     degree: "B.Tech",
     name: "B.Tech. in Agricultural Engineering",
     duration: "4 Years (8 Semesters)",
-    intake: "88 Seats / Year",
-    intakeBreakdown: "61 Base (36 Convener + 24 Farmers' Quota) • 12 ICAR Quota (20%) • 6 EWS (10%) • 9 Lateral Entry (15%)",
+    intake: "87 Seats / Year",
+    intakeBreakdown: "60 Base (36 Convener + 24 Farmers' Quota) • 12 ICAR Quota (20%) • 6 EWS (10%) • 9 Lateral Entry (15%) [Source Table 1 prints 61/88]",
     intakeTable: [
       { category: "EAMCET Convener Quota (60%)", seats: 36, note: "Common state counseling" },
       { category: "Farmers' Quota (40%)", seats: 24, note: "State agrarian reservation" },
@@ -298,10 +298,10 @@ export const programsData = [
     department: "All Engineering Departments",
     overview: "Admission into First Year B.Tech. (Agricultural Engineering) is conducted through AP state EAMCET ranks via common state counseling. Out of 60 regular seats, 60% (36) are filled by the EAMCET Convener, and 40% (24) are filled under farmers' quota following state reservation policy. Over and above 60 seats, 20% additional seats (12) are nominated by ICAR New Delhi, 10% under EWS quota (6), and 15% (9 seats) for Diploma holders entering 2nd Year through AP ECET.",
     highlights: [
-      "Intake capacity: 88 seats (61 base + 12 ICAR + 6 EWS + 9 Lateral Entry)",
+      "Intake capacity: 87 seats (60 base + 12 ICAR + 6 EWS + 9 Lateral Entry; Source Table 1 prints 61/88)",
       "Dedicated 40% reservation quota for candidates from agricultural/farming families",
       "Direct 2nd-year lateral entry pathway for 3-Year Agricultural Engineering Diploma holders via AP ECET",
-      "Mandatory 6-month Industrial In-Plant Training in 8th semester with field mechanization internships"
+      "Student READY 10-week In-Plant Training & 10-week On-Campus ELP in 7th semester under VI Deans' NEP curriculum"
     ],
     curriculumSummary: [
       { sem: "Sem 1 & 2", subjects: "Engineering Mathematics, Physics, Chemistry, Basic Electrical, Surveying, Workshop Practice" },
@@ -373,7 +373,7 @@ export const programsData = [
     id: "mtech-swe",
     level: "Postgraduate",
     degree: "M.Tech",
-    name: "M.Tech. in Soil and Water Engineering",
+    name: "M.Tech. in Soil and Water Engineering (SWCE)",
     duration: "2 Years (4 Semesters)",
     intake: "5 + 1* EWS Seats",
     intakeBreakdown: "5 Regular Seats + 1 EWS (on rotation) + 20% ICAR Quota with Fellowship + International Student Provision",
@@ -385,7 +385,7 @@ export const programsData = [
     ],
     eligibility: "B.Tech. in Agricultural Engineering / Civil Engineering with qualifying ICAR JRF entrance score.",
     admissionProcess: "ICAR JRF national entrance examination and state reservation policy, plus 20% over and above with ICAR fellowship.",
-    department: "Soil and Water Engineering",
+    department: "Soil and Water Conservation Engineering",
     overview: "Postgraduate specialization in watershed hydrology, micro-irrigation automation, command area water management, groundwater recharge modeling, and GIS-based drought mitigation.",
     highlights: [
       "Sanctioned intake: 5 + 1* EWS seats (*on rotation basis) + 20% ICAR Fellowship seats",
@@ -461,7 +461,7 @@ export const programsData = [
     id: "phd-swce",
     level: "Doctoral",
     degree: "Ph.D.",
-    name: "Ph.D. in Soil and Water Engineering",
+    name: "Ph.D. in Soil and Water Engineering (SWCE)",
     duration: "3 Years (6 Semesters)",
     intake: "1 Seat / Year",
     intakeBreakdown: "1 Regular Research Seat + 20% ICAR SRF Quota with Fellowship (+ 1 In-service ANGRAU faculty seat altogether across Ph.D.)",
@@ -472,7 +472,7 @@ export const programsData = [
     ],
     eligibility: "M.Tech. in Soil and Water Engineering / Conservation with ICAR SRF ranking and interview.",
     admissionProcess: "ICAR SRF entrance examination and interview as per state reservation policy, plus ICAR fellowship quota.",
-    department: "Soil and Water Engineering",
+    department: "Soil and Water Conservation Engineering",
     overview: "Doctoral research addressing regional and national water security, precision irrigation automation, artificial groundwater recharge, and climate-adaptive watershed planning.",
     highlights: [
       "Sanctioned intake: 1 doctoral research scholar per year",

@@ -36,7 +36,7 @@ export default function NoticeModal({ notice, onClose }) {
         </head>
         <body>
           <div class="no-print" style="margin-bottom: 20px; text-align: right;">
-            <button onclick="window.print()" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as Official PDF</button>
+            <button id="print-official-doc-btn" type="button" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as Official PDF</button>
           </div>
           <div class="header">
             <div class="crest">COLLEGE OF AGRICULTURAL ENGINEERING, BAPATLA</div>
@@ -60,6 +60,10 @@ export default function NoticeModal({ notice, onClose }) {
         </html>
       `);
       win.document.close();
+      const printBtn = win.document.getElementById('print-official-doc-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => win.print());
+      }
     }
   };
 

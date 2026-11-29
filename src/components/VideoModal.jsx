@@ -49,17 +49,26 @@ export default function VideoModal({ video, onClose }) {
             </div>
           </div>
 
-          <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 text-xs flex items-center justify-between">
+          <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 text-xs flex flex-wrap items-center justify-between gap-2">
             <span>Institutional Documentary / Video Stream: <strong>{video.title}</strong></span>
-            <a
-              href={sanitizeUrl(video.videoUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-blue-800 hover:text-blue-950 flex items-center gap-1"
-            >
-              <span>Watch on Official Channel</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {(() => {
+              const safeUrl = sanitizeUrl(video.videoUrl, { fallback: '' });
+              return safeUrl ? (
+                <a
+                  href={safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-blue-800 hover:text-blue-950 flex items-center gap-1"
+                >
+                  <span>Watch on Official Channel</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              ) : (
+                <span className="font-semibold text-slate-500">
+                  On-campus archive preview (external broadcast link pending)
+                </span>
+              );
+            })()}
           </div>
         </div>
 

@@ -34,7 +34,7 @@ export const facilitiesData = [
     id: "fac-food",
     title: "Food Processing Pilot Plant",
     category: "Processing & R&D",
-    description: "A semi-industrial pilot scale facility featuring tray/freeze dryers, twin-screw extruder, analytical instrumentation, and ANGRAU FOODS experiential processing lines.",
+    description: "A semi-industrial pilot scale facility featuring tray/freeze dryers, twin-screw extruder, analytical instrumentation, and Experiential Learning Programme (ELP) millet-food processing lines.",
     image: "/images/departments/pfe/image1.png",
     features: [
       "Tray Dryers, Freeze Dryer & IoT Refractive Window Dryer",

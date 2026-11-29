@@ -498,10 +498,10 @@ export default function Admissions({ initialCourse = '', isModal = false, onClos
                   Candidate Application & Counseling Registration
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Direct counseling desk for B.Tech, Lateral Entry, M.Tech, and Ph.D. admissions (2025–26)
+                  Direct counseling desk for B.Tech, Lateral Entry, M.Tech, and Ph.D. admissions
                 </p>
               </div>
-              <span className="badge badge-gold text-[10px] font-bold">Session 2025–26</span>
+              <span className="badge badge-gold text-[10px] font-bold">Counseling Active</span>
             </div>
 
             {renderForm()}

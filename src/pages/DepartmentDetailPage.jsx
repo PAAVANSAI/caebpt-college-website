@@ -89,7 +89,15 @@ export default function DepartmentDetailPage() {
         ...defFac,
         ...fac,
         id: canonicalId,
-        photo: authenticPhoto
+        photo: authenticPhoto,
+        qual: fac.qual || defFac.qual || facultyProfile?.qualification,
+        specialization: fac.specialization || defFac.specialization || facultyProfile?.specialization,
+        awards: (Array.isArray(fac.awards) && fac.awards.length > 0 ? fac.awards : null) ||
+                (Array.isArray(defFac.awards) && defFac.awards.length > 0 ? defFac.awards : null) ||
+                facultyProfile?.awards || [],
+        administrativeRoles: (Array.isArray(fac.administrativeRoles) && fac.administrativeRoles.length > 0 ? fac.administrativeRoles : null) ||
+                             (Array.isArray(defFac.administrativeRoles) && defFac.administrativeRoles.length > 0 ? defFac.administrativeRoles : null) ||
+                             facultyProfile?.administrativeRoles || []
       };
     });
 
@@ -144,46 +152,93 @@ export default function DepartmentDetailPage() {
 
           {/* SUBSECTION 1: ABOUT THE DEPARTMENT */}
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-4">
-            <div className="flex items-center gap-2 text-[#854d0e] text-xs font-extrabold uppercase tracking-wider">
-              <Building2 className="w-4 h-4 text-[#d4a72c]" />
-              <span>Institutional Overview</span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 text-[#854d0e] text-xs font-extrabold uppercase tracking-wider mb-1">
+                  <Building2 className="w-4 h-4 text-[#d4a72c]" />
+                  <span>Institutional Overview</span>
+                </div>
+                <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
+                  About the Department
+                </h2>
+              </div>
+              {(() => {
+                const deptDocs = {
+                  fmpe: {
+                    path: '/documents/departments/Department_Farm_Machinery_and_Power_Engineering_Profile.docx',
+                    name: 'Department_Farm_Machinery_and_Power_Engineering_Profile.docx'
+                  },
+                  apfe: {
+                    path: '/documents/departments/Department_Processing_and_Food_Engineering_Profile.docx',
+                    name: 'Department_Processing_and_Food_Engineering_Profile.docx'
+                  },
+                  pfe: {
+                    path: '/documents/departments/Department_Processing_and_Food_Engineering_Profile.docx',
+                    name: 'Department_Processing_and_Food_Engineering_Profile.docx'
+                  },
+                  ide: {
+                    path: '/documents/departments/Department_Irrigation_and_Drainage_Engineering_Profile.docx',
+                    name: 'Department_Irrigation_and_Drainage_Engineering_Profile.docx'
+                  },
+                  swce: {
+                    path: '/documents/departments/Department_Soil_and_Water_Conservation_Engineering_Profile.docx',
+                    name: 'Department_Soil_and_Water_Conservation_Engineering_Profile.docx'
+                  },
+                  ree: {
+                    path: '/documents/departments/Department_Renewable_Energy_Engineering_Profile.docx',
+                    name: 'Department_Renewable_Energy_Engineering_Profile.docx'
+                  }
+                };
+                const dDoc = deptDocs[(currentDept.id || '').toLowerCase()];
+                return dDoc ? (
+                  <a
+                    href={dDoc.path}
+                    download={dDoc.name}
+                    className="btn btn-outline btn-xs sm:btn-sm text-xs font-bold inline-flex items-center gap-1.5"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#d4a72c]" />
+                    <span>Department Profile (.docx)</span>
+                  </a>
+                ) : null;
+              })()}
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
-              About the Department
-            </h2>
             <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
               {currentDept.about}
             </p>
 
             {/* Postgraduate Initiation / History Highlights if present */}
-            {currentDept.pgHistory && (
-              <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/70 text-xs text-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {currentDept.pgHistory.mtechStarted && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">M.Tech Started</span>
-                    <strong className="text-navy-950">{currentDept.pgHistory.mtechStarted}</strong>
-                  </div>
-                )}
-                {currentDept.pgHistory.mtechStipend && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">M.Tech Stipend</span>
-                    <strong className="text-navy-950">{currentDept.pgHistory.mtechStipend}</strong>
-                  </div>
-                )}
-                {currentDept.pgHistory.phdStarted && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Ph.D. Started</span>
-                    <strong className="text-navy-950">{currentDept.pgHistory.phdStarted}</strong>
-                  </div>
-                )}
-                {currentDept.pgHistory.phdStipend && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Ph.D. Stipend</span>
-                    <strong className="text-navy-950">{currentDept.pgHistory.phdStipend}</strong>
-                  </div>
-                )}
-              </div>
-            )}
+            {(currentDept.pgHistory || currentDept.history) && (() => {
+              const hist = currentDept.pgHistory || currentDept.history;
+              return (
+                <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200/70 text-xs text-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {(hist.mtechStarted || hist.pgStarted) && (
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-slate-500 block">M.Tech Started</span>
+                      <strong className="text-navy-950">{hist.mtechStarted || hist.pgStarted}</strong>
+                    </div>
+                  )}
+                  {hist.mtechStipend && (
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-slate-500 block">M.Tech Stipend</span>
+                      <strong className="text-navy-950">{hist.mtechStipend}</strong>
+                    </div>
+                  )}
+                  {hist.phdStarted && (
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-slate-500 block">Ph.D. Started</span>
+                      <strong className="text-navy-950">{hist.phdStarted}</strong>
+                    </div>
+                  )}
+                  {hist.phdStipend && (
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-slate-500 block">Ph.D. Stipend</span>
+                      <strong className="text-navy-950">{hist.phdStipend}</strong>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Vision & Mission if present */}
             {currentDept.vision && (
@@ -439,9 +494,20 @@ export default function DepartmentDetailPage() {
                     <div className="p-4 bg-amber-50/70 rounded-xl border border-amber-200/80 space-y-2 md:col-span-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <strong className="text-sm font-extrabold text-navy-950">{currentDept.elpUnit.title}</strong>
-                        {currentDept.elpUnit.fssaiLicense && (
-                          <span className="badge badge-gold text-[10px] font-bold">FSSAI Lic: {currentDept.elpUnit.fssaiLicense}</span>
-                        )}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {currentDept.elpUnit.established && (
+                            <span className="badge badge-navy text-[10px] font-bold">Est. {currentDept.elpUnit.established}</span>
+                          )}
+                          {currentDept.elpUnit.course && (
+                            <span className="badge badge-navy text-[10px] font-bold">{currentDept.elpUnit.course}</span>
+                          )}
+                          {currentDept.elpUnit.duration && (
+                            <span className="badge badge-gold text-[10px] font-bold">{currentDept.elpUnit.duration}</span>
+                          )}
+                          {currentDept.elpUnit.fssaiLicense && (
+                            <span className="badge badge-gold text-[10px] font-bold">FSSAI Lic: {currentDept.elpUnit.fssaiLicense}</span>
+                          )}
+                        </div>
                       </div>
                       <p className="text-slate-700 leading-relaxed">{currentDept.elpUnit.description}</p>
                       {Array.isArray(currentDept.elpUnit.products) && (
@@ -484,6 +550,41 @@ export default function DepartmentDetailPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-700">
                         {currentDept.specialUnits.map((u, idx) => (
                           <div key={idx} className="flex items-start gap-1.5"><span className="text-[#d4a72c] font-bold">•</span><span>{u}</span></div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {Array.isArray(currentDept.extensionOutreach) && currentDept.extensionOutreach.length > 0 && (
+                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                      <strong className="text-xs font-bold uppercase tracking-wider text-navy-950 block">Extension & Outreach Programmes</strong>
+                      <ul className="space-y-1 text-slate-700">
+                        {currentDept.extensionOutreach.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5"><span className="text-[#854d0e] font-bold">•</span><span>{item}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {Array.isArray(currentDept.collaborations) && currentDept.collaborations.length > 0 && (
+                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                      <strong className="text-xs font-bold uppercase tracking-wider text-navy-950 block">Industry & Institutional Collaborations</strong>
+                      <ul className="space-y-1 text-slate-700">
+                        {currentDept.collaborations.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5"><span className="text-[#854d0e] font-bold">•</span><span>{item}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {Array.isArray(currentDept.agriculturalApplications) && currentDept.agriculturalApplications.length > 0 && (
+                    <div className="p-4 bg-amber-50/50 rounded-xl border border-amber-200/70 space-y-2 md:col-span-2">
+                      <strong className="text-xs font-bold uppercase tracking-wider text-navy-950 block">Applications Across the Agricultural Value Chain</strong>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {currentDept.agriculturalApplications.map((app, idx) => (
+                          <span key={idx} className="px-2.5 py-1 bg-white border border-amber-200 rounded-lg text-[11px] font-semibold text-slate-700">
+                            {app}
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -634,6 +735,25 @@ export default function DepartmentDetailPage() {
                         <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-200/60 leading-relaxed">
                           <strong>Focus: </strong>{fac.specialization}
                         </p>
+                      )}
+
+                      {fac.administrativeRoles && fac.administrativeRoles.length > 0 && (
+                        <p className="text-[11px] text-navy-900 font-medium leading-relaxed">
+                          <strong>Role: </strong>{fac.administrativeRoles.join(' • ')}
+                        </p>
+                      )}
+
+                      {fac.awards && fac.awards.length > 0 && (
+                        <div className="pt-1.5 border-t border-slate-200/60 space-y-1">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#854d0e]">
+                            <Award className="w-3 h-3 text-[#d4a72c]" /> Honors & Awards
+                          </span>
+                          <ul className="space-y-0.5 text-[11px] text-slate-700 leading-snug list-disc list-inside">
+                            {fac.awards.slice(0, 2).map((awd, aIdx) => (
+                              <li key={aIdx} className="line-clamp-2">{awd}</li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
                     </div>
 

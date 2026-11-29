@@ -209,7 +209,7 @@ export default function AdminPage() {
 
   // Sync Broadcast Message State
   const [broadcastMessage, setBroadcastMessage] = useState(
-    siteSettings?.emergencyBannerText || "AP EAPCET & ICAR AIEEA 2025–26 Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active."
+    siteSettings?.emergencyBannerText || "AP EAPCET & ICAR AIEEA Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active."
   );
 
   useEffect(() => {
@@ -371,7 +371,8 @@ export default function AdminPage() {
     incharge: activeWelfare?.incharge || '',
     phone: activeWelfare?.phone || '',
     email: activeWelfare?.email || '',
-    description: activeWelfare?.description || ''
+    summary: activeWelfare?.summary || '',
+    description: activeWelfare?.description || activeWelfare?.summary || ''
   });
 
   const handleSelectWelfare = (slug) => {
@@ -382,7 +383,8 @@ export default function AdminPage() {
         incharge: w.incharge || '',
         phone: w.phone || '',
         email: w.email || '',
-        description: w.description || ''
+        summary: w.summary || '',
+        description: w.description || w.summary || ''
       });
     }
   };
@@ -543,7 +545,7 @@ export default function AdminPage() {
       title: doc.title || '',
       refNo: doc.refNo || '',
       type: doc.type || 'Institutional Document',
-      date: doc.date || 'Cycle 2021–2026',
+      date: doc.date || 'Cycle 2026–2031',
       authority: doc.authority || '',
       summary: doc.summary || '',
       docName: doc.docName || '',
@@ -1411,9 +1413,9 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {(heroForm.highlights || [
                     { count: "6", label: "Core Academic Departments", note: "Specialized Disciplines" },
-                    { count: "1,046", label: "Total Graduates", note: "Graduated Agro-Engineers" },
+                    { count: "1,415", label: "Total Graduates", note: "Graduated Agro-Engineers" },
                     { count: "25", label: "Campus Green Acreage", note: "9.51 Hectares on NH-216" },
-                    { count: "2021–26", label: "ICAR Accreditation", note: "National NAEAB Cycle" }
+                    { count: "2026–31", label: "ICAR Accreditation", note: "NAEAB Grade 'A' (3.01)" }
                   ]).map((stat, idx) => (
                     <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                       <span className="text-[10px] font-extrabold uppercase text-slate-400 block">Card #{idx + 1}</span>
@@ -1814,6 +1816,16 @@ export default function AdminPage() {
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
+                  <div className="md:col-span-3">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Summary / Official Details</label>
+                    <textarea
+                      rows={2}
+                      value={newAnnouncement.description}
+                      onChange={(e) => setNewAnnouncement({ ...newAnnouncement, description: e.target.value })}
+                      placeholder="Brief summary of the notice, circular, recruitment, or tender..."
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                    />
+                  </div>
                 </div>
 
                 <button
@@ -1822,7 +1834,12 @@ export default function AdminPage() {
                       alert('Please provide a title');
                       return;
                     }
-                    addAnnouncement(selectedAnnouncementType, newAnnouncement);
+                    addAnnouncement(selectedAnnouncementType, {
+                      ...newAnnouncement,
+                      summary: newAnnouncement.description || newAnnouncement.title,
+                      docName: newAnnouncement.pdfName,
+                      department: newAnnouncement.dept
+                    });
                     setNewAnnouncement({
                       title: '',
                       date: new Date().toISOString().split('T')[0],
@@ -2433,7 +2450,10 @@ export default function AdminPage() {
 
                 <button
                   onClick={() => {
-                    updateWelfareActivity(selectedWelfareSlug, welfareForm);
+                    updateWelfareActivity(selectedWelfareSlug, {
+                      ...welfareForm,
+                      summary: welfareForm.description || welfareForm.summary
+                    });
                     triggerToast(`Saved ${activeWelfare.name} details!`);
                   }}
                   className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5"
@@ -2698,7 +2718,7 @@ export default function AdminPage() {
                       type="text"
                       value={docForm.date}
                       onChange={(e) => setDocForm({ ...docForm, date: e.target.value })}
-                      placeholder="e.g. Cycle 2021–2026 or Official Record"
+                      placeholder="e.g. Cycle 2026–2031 or Official Record"
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
@@ -3247,7 +3267,7 @@ export default function AdminPage() {
                   <h3 className="font-heading font-extrabold text-base text-navy-950 uppercase">
                     Dr. NTR College of Agricultural Engineering, Bapatla
                   </h3>
-                  <p className="text-xs text-slate-500">Accredited by ICAR, New Delhi (Cycle 2021–2026)</p>
+                  <p className="text-xs text-slate-500">Accredited by ICAR, New Delhi (Cycle 2026–2031, Grade 'A')</p>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">

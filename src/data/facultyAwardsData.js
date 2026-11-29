@@ -67,9 +67,9 @@ export const facultyAwardsData = [
   },
   {
     year: "2023 – 24",
-    recipient: "Dr. S. Vishnu Vardhan & Dr. B. John Wesley",
-    designation: "Associate Professor & Professor",
-    award: "Indian Design Patent on “Mechanical dried chillies compaction cum bagging unit”",
+    recipient: "Dr. S. Vishnu Vardhan, Dr. B. John Wesley, D. Sandeep Raja, Dr. V. Vasudeva Rao & B.V.S. Prasad",
+    designation: "Professor, Principal Scientist & Research Team (AICRP on PHET / PFE / REE)",
+    award: "Indian Design Patent on “Chilli Compaction-Cum-Bagging Unit” (Design No. 403517-001)",
     organization: "The Patent Office, Government of India",
     category: "patent"
   },
@@ -109,7 +109,7 @@ export const facultyAwardsData = [
   {
     year: "2025 – 26",
     recipient: "Dr. B. Lavanya",
-    designation: "Associate Professor",
+    designation: "Associate Professor (recorded per Table 29 roster)",
     award: "Best Teacher Award – 2025",
     organization: "Glacier Journal Research Foundation, Global Management Council, Ahmedabad",
     category: "best-teacher"
@@ -133,19 +133,19 @@ export const facultyAwardsData = [
   },
   {
     year: "2025 – 26",
-    recipient: "Er. N. Kishore",
+    recipient: "Er. Kishore Nalabolu (Er. N. Kishore)",
     designation: "Assistant Professor (Farm Machinery & Power Engineering)",
     award: "Best Agri Engineer Award from ICFRE–HFRI, Shimla in association with NMPB & ISAHRD (13th International Conference)",
     organization: "ICFRE-HFRI, Shimla & National Medicinal Plant Board, Govt. of India",
+    image: "/images/faculty_awards/netaji_subhas_fellowship_2025_dr_n_kishore.jpg",
     category: "research"
   },
   {
     year: "2025 – 26",
-    recipient: "Er. N. Kishore",
+    recipient: "Er. Kishore Nalabolu (Er. N. Kishore)",
     designation: "Assistant Professor (Farm Machinery & Power Engineering)",
     award: "Netaji Subhas – ICAR International Fellowship-2025 for doctoral research at University of Nebraska–Lincoln",
     organization: "Agricultural Education Division, Indian Council of Agricultural Research (ICAR), New Delhi",
-    image: "/images/faculty_awards/netaji_subhas_fellowship_2025_dr_n_kishore.jpg",
     category: "fellowship"
   },
   {
@@ -262,12 +262,12 @@ export const nationalHonorsGallery = [
     description: "Received during 60th Annual Convention and International Symposium on 'Artificial Intelligence and Robotic Application in Gen-Z Farming' held at SKUAST-K Srinagar during 5-7 October, 2026."
   },
   {
-    year: "2025",
-    recipient: "Dr. N. Kishore",
+    year: "2025 – 26",
+    recipient: "Er. Kishore Nalabolu (Er. N. Kishore)",
     role: "Assistant Professor (Farm Machinery & Power Engineering)",
-    honor: "Award of Netaji Subhas International Fellowship 2025",
-    organization: "Agricultural Education Division, Indian Council of Agricultural Research (ICAR), New Delhi",
+    honor: "Best Agri Engineer Award — 13th International Conference (ICFRE–HFRI & NMPB)",
+    organization: "ICFRE-HFRI, Shimla, National Medicinal Plant Board (NMPB) & ISAHRD",
     image: "/images/faculty_awards/netaji_subhas_fellowship_2025_dr_n_kishore.jpg",
-    description: "Conferred by the Indian Council of Agricultural Research (ICAR) to pursue international Ph.D. research at the University of Nebraska–Lincoln, USA."
+    description: "Awarded Best Agri Engineer at the 13th International Conference organized by ICFRE–HFRI, Shimla in association with NMPB & ISAHRD. Separately selected for the Netaji Subhas – ICAR International Fellowship 2025 for doctoral research at University of Nebraska–Lincoln, USA (fellowship award photo awaited)."
   }
 ];

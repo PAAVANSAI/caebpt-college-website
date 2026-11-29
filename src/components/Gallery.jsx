@@ -5,12 +5,32 @@ import { useWebsite } from '../context/WebsiteContext';
 import Lightbox from './Lightbox';
 
 export default function Gallery() {
-  const { gallery: contextGallery } = useWebsite();
-  const galleryList = Array.isArray(contextGallery) && contextGallery.length > 0 ? contextGallery : defaultGalleryData;
+  const { gallery: contextGallery, officialStructure } = useWebsite();
+  const baseGallery = Array.isArray(contextGallery) && contextGallery.length > 0 ? contextGallery : defaultGalleryData;
+  const adminPhotos = Array.isArray(officialStructure?.galleries?.photos) ? officialStructure.galleries.photos : [];
+  const mergedMap = new Map();
+  adminPhotos.forEach((p, idx) => {
+    const src = p.image || p.url || '';
+    const key = src || p.id || `admin-${idx}`;
+    mergedMap.set(key, {
+      ...p,
+      id: p.id || `admin-gal-${idx}`,
+      category: p.category === 'Campus & Infrastructure' ? 'Campus' : (p.category || 'Campus'),
+      image: src,
+      thumbnail: p.thumbnail || src,
+      caption: p.caption || p.title || '',
+      date: p.date || 'Campus Archive'
+    });
+  });
+  baseGallery.forEach((g) => {
+    const key = g.image || g.id;
+    if (!mergedMap.has(key)) mergedMap.set(key, g);
+  });
+  const galleryList = Array.from(mergedMap.values());
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
 
-  const categories = ['All', 'Campus', 'Labs', 'Fieldwork', 'Events'];
+  const categories = ['All', 'Campus', 'Labs', 'Machinery', 'Fieldwork', 'Events'];
 
   const filteredGallery = selectedCategory === 'All'
     ? galleryList

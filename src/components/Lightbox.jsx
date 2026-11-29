@@ -2,12 +2,9 @@ import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 
 export default function Lightbox({ images, activeIndex, onClose, onPrev, onNext }) {
-  if (activeIndex === null || !Array.isArray(images) || !images[activeIndex]) return null;
-
-  const current = images[activeIndex];
-
-  // Keyboard navigation (Esc to close, Left/Right arrows)
+  // Keyboard navigation (Esc to close, Left/Right arrows) — declared before early return to obey Rules of Hooks
   useEffect(() => {
+    if (activeIndex === null) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') onPrev();
@@ -16,7 +13,11 @@ export default function Lightbox({ images, activeIndex, onClose, onPrev, onNext 
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, onPrev, onNext]);
+  }, [activeIndex, onClose, onPrev, onNext]);
+
+  if (activeIndex === null || !Array.isArray(images) || !images[activeIndex]) return null;
+
+  const current = images[activeIndex];
 
   return (
     <div

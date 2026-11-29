@@ -60,8 +60,13 @@ export default function FacultyProfilePage() {
     );
   }
 
-  // Get department colleagues
-  const colleagues = facultyList.filter(f => f.deptId === faculty.deptId && f.id !== faculty.id);
+  // Get department colleagues (including dual-affiliated faculty via altDeptIds)
+  const colleagues = facultyList.filter((f) =>
+    f.id !== faculty.id &&
+    (f.deptId === faculty.deptId ||
+      (Array.isArray(f.altDeptIds) && f.altDeptIds.includes(faculty.deptId)) ||
+      (Array.isArray(faculty.altDeptIds) && faculty.altDeptIds.includes(f.deptId)))
+  );
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -87,8 +92,8 @@ export default function FacultyProfilePage() {
         subtitle={`${faculty.designation} • Department of ${faculty.department}`}
         tag="Academic Faculty Profile"
         breadcrumb={[
-          { name: "Departments", path: "/departments" },
-          { name: faculty.department, path: `/departments/${faculty.deptSlug || faculty.deptId}` },
+          { name: "Departments", link: "/departments" },
+          { name: faculty.department, link: `/departments/${faculty.deptSlug || faculty.deptId}` },
           { name: faculty.name }
         ]}
       />
@@ -275,7 +280,10 @@ export default function FacultyProfilePage() {
                     <span>Academic & Professional Profile</span>
                   </h3>
                   <p className="text-slate-700 text-sm leading-relaxed">
-                    {faculty.name} serves as {faculty.designation} in the Department of {faculty.department} at Dr. NTR College of Agricultural Engineering, Bapatla (ANGRAU).{faculty.experience ? ` With ${faculty.experience}, they contribute actively to undergraduate, postgraduate, and doctoral curricula, agricultural research projects, and university administration.` : ` They contribute actively to undergraduate, postgraduate, and doctoral curricula, agricultural research projects, and university administration.`}
+                    {faculty.name} serves as {faculty.designation} in the Department of {faculty.department} at Dr. NTR College of Agricultural Engineering, Bapatla (ANGRAU).{faculty.experience ? ` With ${faculty.experience}, ` : ' '}
+                    {['fmpe', 'swce', 'apfe', 'pfe', 'ide'].includes((faculty.deptId || '').toLowerCase()) && !/teaching associate/i.test(faculty.designation || '')
+                      ? 'they contribute actively to undergraduate, postgraduate, and doctoral curricula, agricultural research projects, and collegiate academic affairs.'
+                      : 'they contribute actively to undergraduate engineering instruction, laboratory training, and academic mentoring.'}
                   </p>
                 </div>
 
@@ -335,7 +343,7 @@ export default function FacultyProfilePage() {
                 )}
 
                 {/* Quick Metrics Bar */}
-                {faculty.publicationCounts && (
+                {faculty.publicationCounts && (Number(faculty.publicationCounts.total) > 0 || Number(faculty.publicationCounts.journals) > 0) && (
                   <div className="pt-4 border-t border-slate-100">
                     <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider mb-3">Scholarly Impact:</h4>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -348,8 +356,8 @@ export default function FacultyProfilePage() {
                         <span className="text-[10px] font-bold text-slate-600 uppercase">{faculty.publicationCounts.abstracts ? 'Abstracts' : 'Conferences'}</span>
                       </div>
                       <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                        <span className="text-2xl font-extrabold text-navy-950 block">{(faculty.publicationCounts.technicalBulletins || 0) + (faculty.publicationCounts.popularArticles || 0)}</span>
-                        <span className="text-[10px] font-bold text-slate-600 uppercase">Bulletins & Articles</span>
+                        <span className="text-2xl font-extrabold text-navy-950 block">{(faculty.publicationCounts.books || 0) + (faculty.publicationCounts.studyMaterials || 0) + (faculty.publicationCounts.technicalBulletins || 0) + (faculty.publicationCounts.trainingManuals || 0) + (faculty.publicationCounts.popularArticles || 0)}</span>
+                        <span className="text-[10px] font-bold text-slate-600 uppercase">Books, Bulletins & Articles</span>
                       </div>
                       <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
                         <span className="text-2xl font-extrabold text-emerald-700 block">{faculty.publicationCounts.total || 0}+</span>
@@ -477,7 +485,7 @@ export default function FacultyProfilePage() {
                           <tr>
                             <td className="py-2.5 px-4 font-medium text-slate-700">International & National Refereed Journals</td>
                             <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.journals}</td>
-                            <td className="py-2.5 px-4 text-emerald-700 font-semibold">Published in Scopus / NAAS Rated Journals</td>
+                            <td className="py-2.5 px-4 text-emerald-700 font-semibold">Published in International & National Peer-Reviewed Journals</td>
                           </tr>
                         )}
                         {faculty.publicationCounts.conferences > 0 && (
@@ -501,6 +509,13 @@ export default function FacultyProfilePage() {
                             <td className="py-2.5 px-4 text-slate-600">Official Standards and Test Reports</td>
                           </tr>
                         )}
+                        {faculty.publicationCounts.trainingManuals > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Training Manuals</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.trainingManuals}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Technical Training & Practical Manuals</td>
+                          </tr>
+                        )}
                         {faculty.publicationCounts.abstracts > 0 && (
                           <tr>
                             <td className="py-2.5 px-4 font-medium text-slate-700">Symposia Abstracts</td>
@@ -520,6 +535,20 @@ export default function FacultyProfilePage() {
                             <td className="py-2.5 px-4 font-medium text-slate-700">Popular Extension Articles</td>
                             <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.popularArticles}</td>
                             <td className="py-2.5 px-4 text-slate-600">Farmer Advisory & Agricultural Press</td>
+                          </tr>
+                        )}
+                        {faculty.publicationCounts.shortTermCourses > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Short-Term Courses / Trainings Attended</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.shortTermCourses}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Specialized Capacity-Building Programmes</td>
+                          </tr>
+                        )}
+                        {faculty.publicationCounts.trainings > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Professional Trainings</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.trainings}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Industry & Technical Skill Trainings</td>
                           </tr>
                         )}
                       </tbody>
@@ -590,7 +619,7 @@ export default function FacultyProfilePage() {
                 Department of {faculty.department}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                {['fmpe', 'swce', 'apfe', 'pfe'].includes((faculty.deptId || '').toLowerCase())
+                {['fmpe', 'swce', 'apfe', 'pfe', 'ide'].includes((faculty.deptId || '').toLowerCase())
                   ? 'Constituent academic division of Dr. NTR College of Agricultural Engineering, Bapatla, supporting B.Tech., M.Tech., and Ph.D. programmes.'
                   : 'Constituent academic division of Dr. NTR College of Agricultural Engineering, Bapatla, supporting the B.Tech. (Agricultural Engineering) programme.'}
               </p>

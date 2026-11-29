@@ -5,7 +5,7 @@
  */
 
 export const gateToppersData = [
-  { name: "Prakash Kumar", rollNo: "BE/2020-027", exam: "GATE 2026", air: 2, badge: "AIR 2" },
+  { name: "Prakash Kumar", rollNo: "BE/2021-038", exam: "GATE 2026", air: 2, badge: "AIR 2" },
   { name: "Deepthi Kuraku", rollNo: "BED/2023-008", exam: "GATE 2026", air: 16, badge: "AIR 16" },
   { name: "Gulshan Kumar", rollNo: "BE/2022-029", exam: "GATE 2026", air: 29, badge: "AIR 29" },
   { name: "Sai Keertika.B", rollNo: "BE/2022-018", exam: "GATE 2026", air: 56, badge: "AIR 56" },
@@ -16,7 +16,7 @@ export const gateToppersData = [
   { name: "MV Ram Prakash", rollNo: "BE/2017-056", exam: "GATE 2021", air: 8, badge: "AIR 8" },
   { name: "Yogesh Singh D", rollNo: "BE/2017-070", exam: "GATE 2021", air: 23, badge: "AIR 23" },
   { name: "Narendra Kumar Chaudhary", rollNo: "BE/2017-009", exam: "GATE 2021", air: 27, badge: "AIR 27" },
-  { name: "Soubhagya Kumar. S", rollNo: "BE/2017-068", exam: "GATE 2021", air: 27, badge: "AIR 27" }
+  { name: "Soubhagya Kumar. S", rollNo: "BE/2017-068", exam: "GATE 2021", air: 51, badge: "AIR 51" }
 ];
 
 export const nationalExamsPerformanceData = {
@@ -39,7 +39,7 @@ export const nationalExamsPerformanceData = {
     others: 8,
     total: 83
   },
-  note: "*Others includes competitive examinations like NMAT / XAT / NIFTEM.",
+  note: "*Others includes competitive examinations like NMAT / XAT / NIFTEM. Roll numbers and ranks follow institutional Self-Study Reports (Prakash Kumar BE/2021-038; Soubhagya Kumar S. AIR 51; K. Madhu Malathi BEM/2022-02, AIR 19 in SSR / AIR 18 on poster; K. Koteswara Rao BEM/2022-01).",
   premierInstitutesJoined: [
     "IIT Kharagpur",
     "IIT Madras",
@@ -66,7 +66,7 @@ export const arsAchieversData = [
 ];
 
 export const icarSrfJrfAchieversData = [
-  { name: "K. Madhu Malathi", rollNo: "BEM/2022-001", exam: "ICAR 2024 – SRF", air: 18, badge: "AIR 18" },
-  { name: "K. Koteswara Rao", rollNo: "BEM/2015-002", exam: "ICAR 2024 – SRF", air: 48, badge: "AIR 48" },
+  { name: "K. Madhu Malathi", rollNo: "BEM/2022-02", exam: "ICAR 2024 – SRF (SSR: AIR 19; Poster: AIR 18)", air: 19, badge: "AIR 18 / 19*" },
+  { name: "K. Koteswara Rao", rollNo: "BEM/2022-01", exam: "ICAR 2024 – SRF", air: 48, badge: "AIR 48" },
   { name: "R. Navin", rollNo: "BE/2017-034", exam: "ICAR 2022 – JRF", air: 17, badge: "AIR 17" }
 ];

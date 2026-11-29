@@ -38,7 +38,7 @@ export default function FacilitiesPage() {
                 <Wifi className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-navy-950 text-sm mb-1">High-Speed Wi-Fi</h3>
-              <p className="text-xs text-slate-600">Gigabit optical-fiber connectivity across all classrooms, laboratories, and hostel rooms.</p>
+              <p className="text-xs text-slate-600">40 MBPS dedicated institutional internet and Wi-Fi connectivity across classrooms, laboratories, and hostel facilities.</p>
             </div>
 
             <div className="p-5 bg-white border border-slate-200 rounded-xl shadow-sm text-center">

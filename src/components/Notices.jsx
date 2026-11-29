@@ -4,23 +4,56 @@ import { noticesData as defaultNoticesData } from '../data/noticesData';
 import { useWebsite } from '../context/WebsiteContext';
 
 export default function Notices({ onSelectNotice }) {
-  const { notices: contextNotices } = useWebsite();
-  const noticesList = Array.isArray(contextNotices) && contextNotices.length > 0 ? contextNotices : defaultNoticesData;
+  const { notices: contextNotices, officialStructure } = useWebsite();
+  const baseNotices = Array.isArray(contextNotices) && contextNotices.length > 0 ? contextNotices : defaultNoticesData;
+
+  const noticesList = useMemo(() => {
+    const ann = officialStructure?.announcements || {};
+    const groupMeta = [
+      { key: 'newsEvents', defaultCat: 'Events' },
+      { key: 'recruitment', defaultCat: 'Recruitment' },
+      { key: 'tenders', defaultCat: 'Tenders' },
+      { key: 'circulars', defaultCat: 'Academic' }
+    ];
+    const adminItems = [];
+    const seen = new Set(baseNotices.map((b) => String(b.id || b.title || '').toLowerCase()));
+    groupMeta.forEach(({ key, defaultCat }) => {
+      const list = Array.isArray(ann[key]) ? ann[key] : [];
+      list.forEach((item) => {
+        const dedupeKey = String(item.id || item.title || '').toLowerCase();
+        if (!dedupeKey || seen.has(dedupeKey)) return;
+        seen.add(dedupeKey);
+        adminItems.push({
+          id: item.id || `${key}-${adminItems.length}`,
+          title: item.title || 'Official Notification',
+          date: item.date || '',
+          category: item.category || defaultCat,
+          isNew: Boolean(item.isNew),
+          summary: item.summary || item.description || 'Official institutional announcement.',
+          content: item.content || item.summary || item.description || 'Official notification recorded in the CAE Bapatla administrative portal.',
+          attachmentName: item.attachmentName || item.docName || item.pdfName || ''
+        });
+      });
+    });
+    return [...baseNotices, ...adminItems];
+  }, [baseNotices, officialStructure?.announcements]);
+
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Examinations', 'Admissions', 'Academic', 'Events', 'Tenders'];
+  const categories = ['All', 'Examinations', 'Admissions', 'Academic', 'Events', 'Recruitment', 'Tenders'];
 
   const filteredNotices = useMemo(() => {
     return noticesList.filter((n) => {
-      const matchesCategory = selectedCategory === 'All' || n.category === selectedCategory;
+      const cat = String(n.category || '');
+      const matchesCategory = selectedCategory === 'All' || cat === selectedCategory || (selectedCategory === 'Events' && cat === 'News');
       const query = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !query ||
-        n.title.toLowerCase().includes(query) ||
-        n.summary.toLowerCase().includes(query) ||
-        n.category.toLowerCase().includes(query) ||
-        (n.date && n.date.toLowerCase().includes(query));
+        String(n.title || '').toLowerCase().includes(query) ||
+        String(n.summary || '').toLowerCase().includes(query) ||
+        cat.toLowerCase().includes(query) ||
+        String(n.date || '').toLowerCase().includes(query);
       return matchesCategory && matchesSearch;
     });
   }, [noticesList, selectedCategory, searchQuery]);

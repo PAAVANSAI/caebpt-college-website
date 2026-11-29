@@ -249,7 +249,7 @@ export default function PgFormModal({ form, onClose }) {
               )}
 
               {/* PG-2: PROPOSED PROGRAMME OF STUDIES */}
-              {(form.form === 'PG Form 2' || form.form === 'PG Form 2-A') && (
+              {form.form === 'PG Form 2' && (
                 <div className="space-y-4">
                   <table className="w-full text-xs border border-black border-collapse text-left">
                     <thead>
@@ -286,7 +286,47 @@ export default function PgFormModal({ form, onClose }) {
                     </tbody>
                   </table>
                   <div className="p-2.5 bg-slate-50 border border-slate-300 rounded text-[10.5px] text-slate-700 leading-snug">
-                    <strong>Statutory Note:</strong> Courses registered without approval of Dean PG Studies will not be counted for grade computation. Temporary change permitted up to 2 weeks of semester commencement; withdrawal up to 6 weeks (PG Form 2-A). Addition allowed up to end of II semester; deletion/substitution up to 15 days in III semester.
+                    <strong>Statutory Note:</strong> Submitted in 5 copies (Associate Dean, HoD, Chairperson, Student, Dean PGS) by end of First Semester. Maximum time limit: M.Tech 4 years, Ph.D. 6 years. Courses registered without approval of Dean PG Studies will not be counted for grade computation.
+                  </div>
+                </div>
+              )}
+
+              {/* PG-2-A: PROPOSAL FOR CHANGE IN PROGRAMME OF COURSE WORK */}
+              {form.form === 'PG Form 2-A' && (
+                <div className="space-y-4">
+                  <div className="p-2.5 bg-slate-50 border border-slate-300 rounded text-[11px] text-slate-700">
+                    <strong>Nature of Proposal:</strong>{' '}
+                    [ &nbsp; ] Temporary Change &nbsp;&nbsp; [ &nbsp; ] Withdrawal &nbsp;&nbsp; [ &nbsp; ] Permanent Addition &nbsp;&nbsp; [ &nbsp; ] Permanent Deletion / Substitution
+                  </div>
+                  <table className="w-full text-xs border border-black border-collapse text-left">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-black">
+                        <th className="border-r border-black p-2 font-bold w-24">Course No.</th>
+                        <th className="border-r border-black p-2 font-bold">Title of Course (Existing / Proposed)</th>
+                        <th className="border-r border-black p-2 font-bold w-20 text-center">Credits</th>
+                        <th className="border-r border-black p-2 font-bold w-28 text-center">Semester</th>
+                        <th className="p-2 font-bold w-32 text-center">Addition / Deletion</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[1, 2, 3, 4].map((row) => (
+                        <tr key={row} className="border-b border-slate-300 h-8">
+                          <td className="border-r border-black p-1"></td>
+                          <td className="border-r border-black p-1"></td>
+                          <td className="border-r border-black p-1"></td>
+                          <td className="border-r border-black p-1"></td>
+                          <td className="p-1"></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="border border-slate-300 p-2.5 rounded text-[11px] space-y-1">
+                    <strong>Detailed Justification for Change in Course Work:</strong>
+                    <div className="border-b border-dotted border-slate-400 h-5"></div>
+                    <div className="border-b border-dotted border-slate-400 h-5"></div>
+                  </div>
+                  <div className="p-2.5 bg-slate-50 border border-slate-300 rounded text-[10.5px] text-slate-700 leading-snug">
+                    <strong>Statutory Timelines:</strong> Temporary change within 2 weeks; withdrawal within 6 weeks (Associate Dean approval). Permanent addition by end of 2nd semester; deletion/substitution within 15 days of 3rd semester (requires prior sanction of Dean of P.G. Studies before registration).
                   </div>
                 </div>
               )}
@@ -324,48 +364,195 @@ export default function PgFormModal({ form, onClose }) {
                 </div>
               )}
 
-              {/* DEFAULT STRUCTURED SECTION FOR OTHER FORMS */}
-              {!['PG Form 1', 'PG Form 1-A', 'PG Form 2', 'PG Form 2-A', 'PG Form 3', 'PG Form 3-A'].includes(form.form) && (
-                <div className="space-y-4">
-                  <div className="p-3 bg-slate-50 border border-slate-300 rounded space-y-1.5">
-                    <div className="font-bold text-black text-xs uppercase tracking-wide">
-                      Statutory Regulatory Specifications:
-                    </div>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      {form.purpose}
-                    </p>
-                  </div>
+              {/* TAILORED STRUCTURED SECTIONS FOR PG FORMS 4 TO 19 */}
+              {!['PG Form 1', 'PG Form 1-A', 'PG Form 2', 'PG Form 2-A', 'PG Form 3', 'PG Form 3-A'].includes(form.form) && (() => {
+                const formConfigs = {
+                  'PG Form 4': {
+                    heading: 'Verification of Comprehensive Examination Eligibility',
+                    columns: ['Sl.', 'Eligibility Parameter', 'Required Standard', 'Verified Status'],
+                    rows: [
+                      ['1', 'Completion of Prescribed Course Work', 'Minimum 80% of prescribed credits', '...................'],
+                      ['2', 'Prescribed Core Courses Passed', 'All core courses cleared', '...................'],
+                      ['3', 'Overall Grade Point Average (OGPA)', 'Qualifying PG standard met', '...................'],
+                      ['4', 'Proposed Written Exam Schedule', 'Major / Minor Subject Dates', '...................'],
+                      ['5', 'Sealed Cover Forwarding', 'Triplicate to Dean PGS', '...................']
+                    ]
+                  },
+                  'PG Form 5': {
+                    heading: 'Qualifying Examination Result Declaration (Written & Oral)',
+                    columns: ['Sl.', 'Examination Component', 'Examining Authority', 'Result (In Block Letters)'],
+                    rows: [
+                      ['1', 'Written Qualifying Examination', 'Advisory Committee + HoD (Co-opted)', 'PASSED / NOT PASSED'],
+                      ['2', 'Oral Viva-Voce Examination', 'External Examiner + Committee', 'SATISFACTORY / NOT SATISFACTORY'],
+                      ['3', 'Date of Written & Oral Examinations', 'Attached with PG Form 4', '...................'],
+                      ['4', 'Overall Statutory Recommendation', 'Sealed Cover to Dean PGS', 'PASSED / NOT PASSED']
+                    ]
+                  },
+                  'PG Form 6': {
+                    heading: 'Thesis Submission Pre-Clearance & Enclosures Checklist',
+                    columns: ['Sl.', 'Mandatory Statutory Clearance Item', 'Requirement Reference', 'Enclosed (Yes/No)'],
+                    rows: [
+                      ['1', 'Course Work & Research Credits Completed', 'Per Approved PG Form 2 / 2-A', '...................'],
+                      ['2', 'Overall Grade Point Average (OGPA) & Zero "F" Grades', 'Transcript / GPA Ledger Verified', '...................'],
+                      ['3', 'Qualifying Examination & Approved Synopsis', 'PG Form 3 & 5 Clearances', '...................'],
+                      ['4', 'Anti-Plagiarism / Anti-Duplication Certificate', 'ANGRAU Anti-Plagiarism Policy', '...................'],
+                      ['5', 'Convocation Form & Transcript / PC Fee Receipt', 'Accounts Section Challan', '...................'],
+                      ['6', 'Leave Sanction Copy (In-Service) & 2 Passport Photos', 'Original Submission to Dean PGS', '...................']
+                    ]
+                  },
+                  'PG Form 7': {
+                    heading: 'Confidential Report on P.G. Thesis & Final Viva-Voce Examination',
+                    columns: ['Sl.', 'Adjudication & Defense Stage', 'Evaluating Body', 'Status / Date'],
+                    rows: [
+                      ['1', 'Thesis Adjudication Report Received', 'External Examiner(s) / Dean PGS', '...................'],
+                      ['2', 'Examiner Corrections Incorporated in Thesis', 'Certified by Chairperson & HoD', '...................'],
+                      ['3', 'Final Open / Confidential Viva-Voce Defense', 'External Examiner + Advisory Comm.', '...................'],
+                      ['4', 'Final Statutory Verdict (In Capital Letters)', 'Committee Recommendation', 'SUCCESSFUL / NOT SUCCESSFUL']
+                    ]
+                  },
+                  'PG Form 9': {
+                    heading: 'Bound Copies of Thesis, CDs & Abstracts Clearance Certificate',
+                    columns: ['Sl.', 'Archival Deliverable Submitted', 'Statutory Quantity', 'Verified By'],
+                    rows: [
+                      ['1', 'Hardbound Corrected Copies of Thesis', '3 Copies (1 HoD + 2 University Library)', '...................'],
+                      ['2', 'Digital Thesis Copies on Optical Media (PDF)', '2 CDs for University Library', '...................'],
+                      ['3', 'Printed Copies of Thesis Abstracts', '6 Copies Attached', '...................'],
+                      ['4', 'No-Dues Library Clearance Certificate', 'College Librarian Signature', '...................']
+                    ]
+                  },
+                  'PG Form 10': {
+                    heading: 'Doctoral Candidate Pre-Submission Academic Dossier (Two Months Prior)',
+                    columns: ['Sl.', 'Doctoral Verification Particular', 'Record Reference', 'Value / Date'],
+                    rows: [
+                      ['1', 'Approved Ph.D. Thesis Title (Per PG Form 3 / 3-A)', 'Exact Final Title', '...................'],
+                      ['2', 'Course Credits & Research Credits Registered / Completed', 'Major, Minor, Supporting & Research', '...................'],
+                      ['3', 'Semester-wise OGPA Progression Record', 'Certified Grade Sheets Attached', '...................'],
+                      ['4', 'Date of Passing Ph.D. Qualifying Examination', 'As per PG Form 5 Notification', '...................'],
+                      ['5', 'Recent Passport Photograph & Pre-Submission Timeline', 'Submitted 2 Months Prior to Thesis', '...................']
+                    ]
+                  },
+                  'PG Form 11': {
+                    heading: 'Semester Progress Evaluation of Registered Research Credits',
+                    columns: ['Sl.', 'Research Activity Milestone Evaluated', 'Semester Credits Weightage', 'Evaluation (S / US)'],
+                    rows: [
+                      ['1', 'Registered Research Course No. & Credit Load', 'Before Last Working Day', '...................'],
+                      ['2', 'Literature Review & Methodology Execution', 'Supervised by Advisory Comm.', '...................'],
+                      ['3', 'Field Trials, Data Observations & Laboratory Analysis', 'Logbooks & Datasets Verified', '...................'],
+                      ['4', 'Final Grade Recommendation (Satisfactory / Re-register)', 'Submitted in Dual Copies', 'SATISFACTORY / US']
+                    ]
+                  },
+                  'PG Form 13': {
+                    heading: 'Confidential Panel of Eight (8) External Examiners for Ph.D. Thesis',
+                    columns: ['Sl.', 'Name & Designation of Eminent Scientist / Professor', 'Institution & Full Postal Address', 'Phone / Email Contact'],
+                    rows: Array.from({ length: 8 }, (_, idx) => [`${idx + 1}`, '', '', ''])
+                  },
+                  'PG Form 14': {
+                    heading: 'Proposal for Extension of Maximum Time Limit (Ph.D. Thesis)',
+                    columns: ['Sl.', 'Extension Justification Particular', 'Statutory Limit Reference', 'Particulars'],
+                    rows: [
+                      ['1', 'Date of Admission & Expiry of 6-Year Maximum Limit', '3 Months Prior Application', '...................'],
+                      ['2', 'Status of Course Work & Research Credits Completion', 'All Credits Completed', '...................'],
+                      ['3', 'Period of Extension Requested', 'Maximum 2 Semesters Admissible', '...................'],
+                      ['4', 'Documented Grounds & Late Fee Payment Receipt', 'Enclosed in Triplicate', '...................']
+                    ]
+                  },
+                  'PG Form 16': {
+                    heading: 'Application for Supplementary Re-Examination in Failed Course',
+                    columns: ['Sl.', 'Course & Fee Particular', 'Regulatory Condition', 'Details'],
+                    rows: [
+                      ['1', 'Failed Course No., Title & Credits', 'Grade "F" Secured Earlier', '...................'],
+                      ['2', 'Submission Window Compliance', 'Within 25 Days of Sem Commencement', '...................'],
+                      ['3', 'Attendance & Internal Quizzes / Practicals Status', 'Mandatory Even If Not Offered', '...................'],
+                      ['4', 'Prescribed Re-Examination Fee Receipt', 'Rs. 100/- Per Course Challan', '...................']
+                    ]
+                  },
+                  'PG Form 19': {
+                    heading: 'Institutional Proposal Annexure for New P.G. Programme',
+                    columns: ['Sl.', 'Statutory Feasibility Criterion', 'University Requirement', 'Assessment'],
+                    rows: [
+                      ['1', 'Proposed Degree & Specialization Title', 'Departmental Recommendation', '...................'],
+                      ['2', 'Qualified Guide & Faculty Strength Availability', 'ICAR / ANGRAU Norms', '...................'],
+                      ['3', 'Dedicated Laboratory & Field Infrastructure', 'Equipment & Space Readiness', '...................'],
+                      ['4', 'Proposed Curriculum & Credit Distribution', 'To Academic Council & Board', '...................']
+                    ]
+                  }
+                };
 
-                  {/* Template Table */}
-                  <table className="w-full text-xs border border-black border-collapse text-left">
-                    <thead>
-                      <tr className="bg-slate-100 border-b border-black">
-                        <th className="border-r border-black p-2 font-bold w-12 text-center">Sl.</th>
-                        <th className="border-r border-black p-2 font-bold">Item Description / Prescribed Academic Record</th>
-                        <th className="border-r border-black p-2 font-bold w-36 text-center">Particulars / Status</th>
-                        <th className="p-2 font-bold w-32 text-center">Remarks</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        'Course Work Credits Programmed & Completed',
-                        'Research Credits Completed & Evaluated',
-                        'Overall Grade Point Average (OGPA) Secured',
-                        'Comprehensive Qualifying Examination Passed',
-                        'Approval of Thesis Title & Advisory Committee',
-                        'Submission of Prescribed Enclosures & Fee Receipts'
-                      ].map((item, iIdx) => (
-                        <tr key={iIdx} className="border-b border-slate-300 h-8">
-                          <td className="border-r border-black p-2 text-center font-mono">{iIdx + 1}</td>
-                          <td className="border-r border-black p-2 font-medium">{item}</td>
-                          <td className="border-r border-black p-2 text-center text-slate-400">...................</td>
-                          <td className="p-2 text-center text-slate-400">...................</td>
+                const discontinuationConfig = {
+                  heading: 'Discontinuation / Re-Admission / Study Resumption Particulars',
+                  columns: ['Sl.', 'Academic Continuity Particular', 'Statutory Provision', 'Record Details'],
+                  rows: [
+                    ['1', 'Course & Research Credits Completed Prior to Break', 'Verified Grade Ledger', '...................'],
+                    ['2', 'Balance Credits Required & Outer Time Limit Date', 'Max: 4 Yrs (M.Tech) / 6 Yrs (Ph.D.)', '...................'],
+                    ['3', 'Discontinuation Duration Sought / Availed', 'Max Break: 4 Sem (PG) / 6 Sem (Ph.D.)', '...................'],
+                    ['4', 'Conditions Applicable Upon Resumption', 'No Stipend; Fresh Exam if Ph.D. >4 Sem', '...................']
+                  ]
+                };
+
+                const registerConfig = {
+                  heading: 'Semester Course Registration & Academic Progress Ledger',
+                  columns: ['Sl.', 'Course No. / Form Reference', 'Course Title / Statutory Entry', 'Credits / GPA / Initials'],
+                  rows: [
+                    ['1', '', '', ''],
+                    ['2', '', '', ''],
+                    ['3', '', '', ''],
+                    ['4', '', '', ''],
+                    ['5', 'PG Form 1–9 Compliance', 'Submission Dates & Semester OGPA', '...................']
+                  ]
+                };
+
+                const activeConfig =
+                  formConfigs[form.form] ||
+                  (['PG Form 12', 'PG Form 12-A', 'PG Form 12-B'].includes(form.form) ? discontinuationConfig : null) ||
+                  (['PG Form 17', 'PG Form 18', 'PG Form 18-A'].includes(form.form) ? registerConfig : null) || {
+                    heading: 'Prescribed Proforma Particulars',
+                    columns: ['Sl.', 'Particular / Statutory Entry', 'Requirement / Reference', 'Status / Remarks'],
+                    rows: [
+                      ['1', 'Departmental & Advisory Committee Verification', form.workflow || 'Verified', '...................'],
+                      ['2', 'Submission Copies & Enclosures', form.copies || 'As prescribed', '...................'],
+                      ['3', 'Timeline Compliance Status', form.timeline || 'Within statutory limit', '...................']
+                    ]
+                  };
+
+                return (
+                  <div className="space-y-4">
+                    <div className="p-3 bg-slate-50 border border-slate-300 rounded space-y-1.5">
+                      <div className="font-bold text-black text-xs uppercase tracking-wide">
+                        {activeConfig.heading}
+                      </div>
+                      <p className="text-xs text-slate-700 leading-relaxed">
+                        {form.purpose}
+                      </p>
+                      {form.workflow && (
+                        <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-200">
+                          <strong>Approval Routing:</strong> {form.workflow}
+                        </p>
+                      )}
+                    </div>
+
+                    <table className="w-full text-xs border border-black border-collapse text-left">
+                      <thead>
+                        <tr className="bg-slate-100 border-b border-black">
+                          <th className="border-r border-black p-2 font-bold w-12 text-center">{activeConfig.columns[0]}</th>
+                          <th className="border-r border-black p-2 font-bold">{activeConfig.columns[1]}</th>
+                          <th className="border-r border-black p-2 font-bold w-44">{activeConfig.columns[2]}</th>
+                          <th className="p-2 font-bold w-36 text-center">{activeConfig.columns[3]}</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+                      </thead>
+                      <tbody>
+                        {activeConfig.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="border-b border-slate-300 h-8">
+                            <td className="border-r border-black p-2 text-center font-mono">{row[0]}</td>
+                            <td className="border-r border-black p-2 font-medium">{row[1]}</td>
+                            <td className="border-r border-black p-2 text-slate-700">{row[2]}</td>
+                            <td className="p-2 text-center text-slate-500">{row[3]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Statutory Certification & Signatures Hierarchy */}

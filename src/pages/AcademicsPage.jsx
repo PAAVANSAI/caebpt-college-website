@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useSearchParams, useLocation, useParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation, useParams, useNavigate } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import { useWebsite } from '../context/WebsiteContext';
 import { officialStructureData } from '../data/officialStructureData';
@@ -51,6 +51,7 @@ export default function AcademicsPage({ onSelectProgram }) {
   const { section } = useParams();
   const [searchParams] = useSearchParams();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const [selectedPgForm, setSelectedPgForm] = useState(null);
 
@@ -80,24 +81,15 @@ export default function AcademicsPage({ onSelectProgram }) {
 
   const [activeTab, setActiveTab] = useState(parseTabFromLocation);
 
-  // Sync state if navigated externally via navbar
+  // Sync state if navigated externally or via browser history
   useEffect(() => {
     setActiveTab(parseTabFromLocation());
   }, [location.pathname, section, searchParams]);
 
-  // Handle browser back/forward buttons seamlessly
-  useEffect(() => {
-    const handlePopState = () => {
-      setActiveTab(parseTabFromLocation());
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  // Instant in-place tab switching without scroll jumping
+  // React Router navigation keeping route state and URL in sync
   const handleTabClick = (tabKey) => {
     setActiveTab(tabKey);
-    window.history.pushState(null, '', `/academics/${tabKey}`);
+    navigate(`/academics/${tabKey}`);
   };
 
   const tabContainerRef = useRef(null);
@@ -204,17 +196,28 @@ export default function AcademicsPage({ onSelectProgram }) {
           {activeTab === 'admission-process' && (
             <div className="space-y-8 animate-fadeIn">
               <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-                <div className="space-y-2 max-w-4xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
-                    <Sparkles className="w-4 h-4 text-[#d4a72c]" />
-                    <span>Statutory APSCHE & ICAR Counseling Standards</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-2 max-w-4xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
+                      <Sparkles className="w-4 h-4 text-[#d4a72c]" />
+                      <span>Statutory APSCHE & ICAR Counseling Standards</span>
+                    </div>
+                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
+                      Admission Process & Policy Guidelines
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Admissions to Undergraduate, Postgraduate, and Doctoral degree offerings are strictly merit-driven, governed by statutory reservation quotas, Farmers' quota verification, and national ICAR entrance tests.
+                    </p>
                   </div>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
-                    Admission Process & Policy Guidelines
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Admissions to Undergraduate, Postgraduate, and Doctoral degree offerings are strictly merit-driven, governed by statutory reservation quotas, Farmers' quota verification, and national ICAR entrance tests.
-                  </p>
+                  <a
+                    href="/documents/academics/ANGRAU_Admission_Process_Guidelines.docx"
+                    download="ANGRAU_Admission_Process_Guidelines.docx"
+                    className="px-3.5 py-2 rounded-xl bg-[#0b1a2e] hover:bg-[#d4a72c] text-white hover:text-[#06101e] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs flex-shrink-0 self-start sm:self-center"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#f5c84c]" />
+                    <span>Download Guidelines (.docx)</span>
+                  </a>
                 </div>
               </div>
 
@@ -418,18 +421,40 @@ export default function AcademicsPage({ onSelectProgram }) {
             <div className="space-y-10 animate-fadeIn">
               {/* Institutional Overview Header Card */}
               <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-                <div className="pb-6 border-b border-slate-100">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
                   <div className="space-y-2 max-w-4xl">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
                       <GraduationCap className="w-4 h-4 text-[#d4a72c]" />
-                      <span>ICAR VI Deans' Committee Approved Curriculum (2024–25)</span>
+                      <span>ICAR VI Deans' Committee Approved Curriculum</span>
                     </div>
                     <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
                       B.Tech. (Agricultural Engineering)
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      4-Year Full-Time Professional Degree Program designed to impart state-of-the-art engineering competencies across farm mechanization, irrigation automation, post-harvest agro-processing, and renewable energy technologies.
+                      4-Year Full-Time Professional Degree Program designed to impart engineering competencies across farm mechanization, irrigation automation, post-harvest agro-processing, and renewable energy technologies.
                     </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+                    <a
+                      href="/documents/academics/ICAR_VI_Deans_Committee_BTech_Curriculum.pdf"
+                      download="ICAR_VI_Deans_Committee_BTech_Curriculum.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-2 rounded-xl bg-[#0b1a2e] hover:bg-[#d4a72c] text-white hover:text-[#06101e] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#f5c84c]" />
+                      <span>VI Deans' Syllabus PDF (2.5 MB)</span>
+                    </a>
+                    <a
+                      href="/documents/academics/ANGRAU_UG_Courses_Curriculum.docx"
+                      download="ANGRAU_UG_Courses_Curriculum.docx"
+                      className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-950 border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#854d0e]" />
+                      <span>Course Matrix (.docx)</span>
+                    </a>
                   </div>
                 </div>
 
@@ -463,7 +488,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                   </h3>
                   <span className="text-xs text-slate-500">National Education Policy Compliance</span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {ugCurriculumData.nepEntryExit.map((nep, nIdx) => (
                     <div key={nIdx} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2 hover:border-[#d4a72c] transition-all">
                       <span className="badge badge-navy text-[10px] font-bold">{nep.level}</span>
@@ -631,7 +656,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                   <div>
                     <h3 className="font-heading text-lg font-bold text-navy-950 flex items-center gap-2">
                       <Layers className="w-5 h-5 text-[#b88e22]" />
-                      <span>24 Skill Enhancement Modules (SRDY)</span>
+                      <span>23 Indicative Skill Enhancement Modules (SRDY)</span>
                     </h3>
                     <p className="text-xs text-slate-500">
                       Mandated by ICAR VI Deans' Committee to provide hands-on fabrication, drone flight, solar PV, and precision skills.
@@ -643,7 +668,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                       type="text"
                       value={skillSearchQuery}
                       onChange={(e) => setSkillSearchQuery(e.target.value)}
-                      placeholder="Filter 24 skill modules..."
+                      placeholder="Filter 23 skill modules..."
                       className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0b1a2e] focus:outline-none"
                     />
                   </div>
@@ -676,7 +701,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                     Departmental Elective Courses (Specialized Tracks)
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Scholars select 9 credits of specialized electives in Semesters VI and VII across advanced engineering domains.
+                    Scholars select 9 credits (3 courses × 3 credits) of specialized electives in Semester VIII from the ICAR VI Deans' bouquet of 38 options.
                   </p>
                 </div>
 
@@ -711,7 +736,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                       Master of Technology [M.Tech. (Ag. Engg.)]
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      2-Year (4 Semesters) postgraduate research programs governed by ICAR PG recommendations and ANGRAU academic regulations, with 70 total credits including 30 research dissertation credits.
+                      2-Year (4 Semesters) postgraduate research programs governed by ICAR BSMA curriculum and ANGRAU PG Regulations (55 Gradial Credits including 20 Research Credits + 6 Compulsory Non-Credit Courses).
                     </p>
                   </div>
                 </div>
@@ -723,11 +748,11 @@ export default function AcademicsPage({ onSelectProgram }) {
                   </div>
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
                     <span className="text-[11px] font-bold text-slate-500 uppercase block mb-1">Total Credits</span>
-                    <strong className="text-base sm:text-lg font-extrabold text-[#854d0e]">70 Credits</strong>
+                    <strong className="text-base sm:text-lg font-extrabold text-[#854d0e]">55 + 6 Non-Credit</strong>
                   </div>
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 col-span-2 sm:col-span-1">
                     <span className="text-[11px] font-bold text-slate-500 uppercase block mb-1">Total PG Intake</span>
-                    <strong className="text-base sm:text-lg font-extrabold text-navy-950">13 + 1* EWS (14 Seats)</strong>
+                    <strong className="text-base sm:text-lg font-extrabold text-navy-950">13 + 1* EWS (+ ICAR)</strong>
                   </div>
                 </div>
               </div>
@@ -1610,7 +1635,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                       rel="noopener noreferrer"
                       className="px-3 py-1.5 rounded-xl bg-[#0b1a2e] hover:bg-[#d4a72c] text-white hover:text-[#06101e] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
                       style={{ textDecoration: 'none' }}
-                      title="Download complete 114-page official ANGRAU PG Regulations Booklet"
+                      title="Download complete 74-page official ANGRAU PG Regulations Booklet"
                     >
                       <Download className="w-3.5 h-3.5 text-[#f5c84c]" />
                       <span>Download Regulations Booklet (9.0 MB)</span>
@@ -2123,7 +2148,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                     title="Download official ANGRAU 2019 Thesis Guidelines Booklet"
                   >
                     <Download className="w-3.5 h-3.5 text-[#f5c84c]" />
-                    <span>Download Guidelines PDF (3.1 MB)</span>
+                    <span>Download Guidelines PDF (3.3 MB)</span>
                   </a>
                 </div>
                 <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950">
@@ -2246,7 +2271,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                         ANGRAU Anti-Plagiarism Policy & Regulations
                       </h2>
                       <p className="text-xs text-slate-500">
-                        UGC Regulations 2018 Compliant • Mandatory URKUND / Turnitin Plagiarism Check via INFLIBNET
+                        UGC Regulations 2018 Compliant • Mandatory Software Similarity Screening (&le; 10%)
                       </p>
                     </div>
                   </div>
@@ -2260,7 +2285,7 @@ export default function AcademicsPage({ onSelectProgram }) {
                     title="Download official ANGRAU Anti-Plagiarism Resolution No. 2920 PDF"
                   >
                     <Download className="w-3.5 h-3.5 text-[#f5c84c]" />
-                    <span>Download Policy PDF (3.3 MB)</span>
+                    <span>Download Policy PDF (3.1 MB)</span>
                   </a>
                 </div>
 

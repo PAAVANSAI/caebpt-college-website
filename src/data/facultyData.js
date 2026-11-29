@@ -22,6 +22,7 @@ export const facultyData = [
     "experience": "",
     "administrativeRoles": [
       "Head of Department (FMPE)",
+      "NSS Programme Officer - I",
       "Acted as Chairman and members of Advisory committees for PG and Ph.D research Projects"
     ],
     "education": [
@@ -64,53 +65,12 @@ export const facultyData = [
     },
     "publications": "25 International/National Journals \u2022 5 Conference Proceedings \u2022 2 Technical Bulletins \u2022 3 Popular Articles",
     "awards": [
-      "Life member in Andhra Agricultural Journal",
-      "Life member in ISAE",
-      "Automated Smart Spraying Device Suitable for Field Crops (Design No. 496306-001, 2026)"
+      "Indian Design Patent on \u201cAutomated Smart Spraying Device Suitable for Field Crops\u201d (Design No. 496306-001, 2026)"
     ],
     "memberships": [
       "Life member in Andhra Agricultural Journal",
       "Life member in ISAE"
     ]
-  },
-  {
-    "id": "dr-b-hari-babu",
-    "name": "Dr. B. Hari Babu",
-    "fullName": "Dr. B. Hari Babu",
-    "designation": "Associate Professor",
-    "department": "Farm Machinery & Power Engineering",
-    "deptId": "fmpe",
-    "deptSlug": "farm-machinery-and-power",
-    "avatar": "/images/faculty/dr_b_hari_babu.webp",
-    "email": "b.haribabu@angrau.ac.in",
-    "phone": "9182780358",
-    "office": "Department of Farm Machinery and Power Engineering, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D.",
-    "experience": "18 Years Academic & Research Distinction (ICAR SSR Table 6.4.2)",
-    "administrativeRoles": [],
-    "education": [
-      {
-        "degree": "Doctor of Philosophy (Ph.D.) in Agricultural Engineering",
-        "year": "",
-        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
-        "thesis": ""
-      },
-      {
-        "degree": "Master of Technology (M.Tech) in Farm Machinery & Power Engineering",
-        "year": "",
-        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
-        "thesis": ""
-      }
-    ],
-    "specialization": "Farm Machinery and Power Engineering",
-    "researchInterests": [
-      "Farm Machinery and Power Engineering"
-    ],
-    "notableContributions": [],
-    "publicationCounts": {},
-    "publications": "",
-    "awards": [],
-    "memberships": []
   },
   {
     "id": "dr-a-ashok-kumar",
@@ -127,6 +87,7 @@ export const facultyData = [
     "qualification": "Ph.D. (IIT Kharagpur 2017), M.Tech (IIT Kharagpur 2011), B.Tech (ANGRAU 2009)",
     "experience": "9 years teaching experience & 5 years research experience",
     "administrativeRoles": [
+      "Officer Incharge of Student Affairs (OSA)",
       "Former Head of ICAR - AICRP on Farm Implements and Machinery Scheme, Bapatla"
     ],
     "education": [
@@ -194,7 +155,9 @@ export const facultyData = [
     "office": "Department of Farm Machinery and Power Engineering, Dr. NTR CAE, Bapatla",
     "qualification": "M.Tech (FMPE, ANGRAU 2010), B.Tech (Ag. Engg, ANGRAU 2006)",
     "experience": "",
-    "administrativeRoles": [],
+    "administrativeRoles": [
+      "Warden (Boys Hostel) & Labour Incharge"
+    ],
     "education": [
       {
         "degree": "Master of Technology (M.Tech) in Farm Machinery and Power",
@@ -249,7 +212,9 @@ export const facultyData = [
     "office": "Department of Farm Machinery and Power Engineering, Dr. NTR CAE, Bapatla",
     "qualification": "Ph.D. (ANGRAU 2022), M.Tech (IIT Kharagpur 2010), B.Tech (ANGRAU 2008)",
     "experience": "",
-    "administrativeRoles": [],
+    "administrativeRoles": [
+      "SC/ST Cell Incharge"
+    ],
     "education": [
       {
         "degree": "Doctor of Philosophy (Ph.D.) in Farm Machinery and Power Engineering",
@@ -297,8 +262,6 @@ export const facultyData = [
     },
     "publications": "21 International/National Journals \u2022 7 Conference Proceedings \u2022 2 Technical Bulletins \u2022 4 Popular Articles",
     "awards": [
-      "Life member in Andhra Agricultural Journal",
-      "Life member in ISAE",
       "Best paper presentation award for \u201cDesign and fabrication of prototype telescopic raising platform for harvesting oil palm fresh fruit bunches\u201d"
     ],
     "memberships": [
@@ -309,7 +272,7 @@ export const facultyData = [
   {
     "id": "er-kishore-nalabolu",
     "name": "Er. Kishore Nalabolu",
-    "fullName": "Er. Kishore Nalabolu",
+    "fullName": "Er. Kishore Nalabolu (also cited as Er. N. Kishore, FMPE)",
     "designation": "Assistant Professor",
     "department": "Farm Machinery & Power Engineering",
     "deptId": "fmpe",
@@ -362,7 +325,8 @@ export const facultyData = [
       "abstracts": 7,
       "technicalBulletins": 12,
       "popularArticles": 9,
-      "total": 38
+      "trainingManuals": 2,
+      "total": 40
     },
     "publications": "10 International/National Publications \u2022 7 Abstracts \u2022 12 Technical Bulletins \u2022 9 Popular Articles \u2022 2 Training Manuals",
     "awards": [
@@ -384,7 +348,7 @@ export const facultyData = [
     "id": "dr-g-veera-prasad",
     "name": "Dr. G. Veera Prasad",
     "fullName": "Dr. G. Veera Prasad",
-    "designation": "Assistant Professor",
+    "designation": "Assistant Professor (AICRP on FIM)",
     "department": "Farm Machinery & Power Engineering",
     "deptId": "fmpe",
     "deptSlug": "farm-machinery-and-power",
@@ -498,6 +462,7 @@ export const facultyData = [
     "designation": "Professor & Head i/c (REE)",
     "department": "Renewable Energy Engineering / Processing & Food Engineering",
     "deptId": "ree",
+    "altDeptIds": ["apfe"],
     "deptSlug": "renewable-energy-engineering",
     "avatar": "/images/faculty/dr_s_vishnu_vardhan.webp",
     "email": "vishnuvardhans@angrau.ac.in",
@@ -506,7 +471,8 @@ export const facultyData = [
     "qualification": "Ph.D.",
     "experience": "18 Years Academic, Research & Institutional Leadership (ICAR SSR Table 6.4.2)",
     "administrativeRoles": [
-      "Professor & Head i/c, Department of Renewable Energy Engineering"
+      "Professor & Head i/c, Department of Renewable Energy Engineering",
+      "Officer Incharge of Academic Matters (UG) & IT Wing Incharge"
     ],
     "education": [
       {
@@ -543,10 +509,11 @@ export const facultyData = [
     "awards": [
       "\u201cState Best Teacher\u201d for the year 2024 for Meritorious Service at State Level by Government of Andhra Pradesh",
       "ISAE Commendation Medal 2026 (60th Annual Convention, SKUAST-K Srinagar)",
-      "Indian Design Patent on \u201cMechanical dried chillies compaction cum bagging unit\u201d (Design No. 403517-001, 2024)",
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+      "Indian Design Patent on \u201cMechanical dried chillies compaction cum bagging unit\u201d (Design No. 403517-001, 2024)"
     ],
-    "memberships": []
+    "memberships": [
+      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+    ]
   },
   {
     "id": "dr-k-lavanya",
@@ -555,6 +522,7 @@ export const facultyData = [
     "designation": "Associate Professor & Head of Department (BEAS)",
     "department": "Basic Engineering & Applied Sciences / Processing & Food Engineering",
     "deptId": "beas",
+    "altDeptIds": ["apfe"],
     "deptSlug": "basic-engineering-and-applied-sciences",
     "avatar": "/images/faculty/dr_k_lavanya.webp",
     "email": "k.lavanya@angrau.ac.in",
@@ -563,7 +531,8 @@ export const facultyData = [
     "qualification": "Ph.D.",
     "experience": "18 Years Academic, Teaching & Research Distinction (ICAR SSR Table 6.4.2)",
     "administrativeRoles": [
-      "Associate Professor & Head of Department (BEAS)"
+      "Associate Professor & Head of Department (BEAS)",
+      "NSS Programme Officer - II & Women Protection Cell (WPC)"
     ],
     "education": [
       {
@@ -595,10 +564,11 @@ export const facultyData = [
     "publications": "",
     "awards": [
       "Meritorious Teacher Award (Agricultural Engineering & Technology) 2023-24 by ANGRAU",
-      "Best Teacher Award 2025 by Glacier Journal Research Foundation, Global Management Council, Ahmedabad",
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+      "Best Teacher Award 2025 by Glacier Journal Research Foundation, Global Management Council, Ahmedabad"
     ],
-    "memberships": []
+    "memberships": [
+      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+    ]
   },
   {
     "id": "dr-b-pravallika",
@@ -719,10 +689,11 @@ export const facultyData = [
     "publicationCounts": {},
     "publications": "",
     "awards": [
-      "Patent on Chilli Compaction-Cum-Bagging Unit (Design No. 403517-001, 2024)",
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+      "Patent on Chilli Compaction-Cum-Bagging Unit (Design No. 403517-001, 2024)"
     ],
-    "memberships": []
+    "memberships": [
+      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+    ]
   },
   {
     "id": "dr-k-krupavathi",
@@ -740,7 +711,8 @@ export const facultyData = [
     "qualification": "Ph.D. (Soil & Water Engg, ANGRAU 2019), M.Tech (Soil & Water Engg, ANGRAU 2008), B.Tech (Ag. Engg, ANGRAU 2004)",
     "experience": "",
     "administrativeRoles": [
-      "Associate Professor & Head of Department (IDE)"
+      "Associate Professor & Head of Department (IDE)",
+      "Warden (Girls Hostel)"
     ],
     "education": [
       {
@@ -782,9 +754,11 @@ export const facultyData = [
     },
     "publications": "17 International/National Journals \u2022 1 Conference Proceeding \u2022 3 Books and Book Chapters \u2022 7 Popular Articles",
     "awards": [
-      "\u201cOutstanding Women Researcher in Hydroponics\u201d by Venus International Foundation, Chennai (2025)",
+      "\u201cOutstanding Women Researcher in Hydroponics\u201d by Venus International Foundation, Chennai (01.03.2025)",
       "Best oral presentation award in 2nd National Seminar on Emerging Trends in Agriculture and Allied Sciences (2025)",
-      "Meritorious Teacher Award (Agricultural Engineering & Technology) 2022-23 by ANGRAU",
+      "Meritorious Teacher Award (Agricultural Engineering & Technology) 2022-23 by ANGRAU (conferred during 54th Annual Convocation)",
+      "Recognized as WINNER in IITB-ISRO-AICTE Mapathon (FOSSEE Project, IIT Bombay in association with ISRO & AICTE, Dec 2020)",
+      "Project of the Year Award during Student Project Programme 2020 (SPP) for Best Ph.D. work from Institute of Scholars (presented 2021)",
       "\u201cExcellence in Teaching\u201d for the year 2016-17 by Society for Scientific Development in Agriculture and Technology (ICAAS-2016), PJTSAU, Hyderabad"
     ],
     "memberships": [
@@ -805,7 +779,9 @@ export const facultyData = [
     "office": "Department of Irrigation and Drainage Engineering, Dr. NTR CAE, Bapatla",
     "qualification": "Ph.D. (Soil & Water Engg, ANGRAU 2021), M.Tech (UAS Dharwad 2006)",
     "experience": "16 years teaching experience",
-    "administrativeRoles": [],
+    "administrativeRoles": [
+      "Additional OAM (UG) & Library Incharge"
+    ],
     "education": [
       {
         "degree": "Doctor of Philosophy (Ph.D.) in Soil and Water Engineering",
@@ -941,13 +917,13 @@ export const facultyData = [
         "thesis": ""
       }
     ],
-    "specialization": "Surface and ground water Management including coastal water management, Micro Irrigation Management, canal and Coastal Water management",
+    "specialization": "Surface and ground water Management including Micro Irrigation and reclamation activities.",
     "researchInterests": [
-      "Surface and ground water Management including coastal water management, Micro Irrigation Management, canal and Coastal Water management",
+      "Surface and ground water Management including Micro Irrigation and reclamation activities",
       "Canal and coastal water management, Micro Irrigation and Ground Water"
     ],
     "notableContributions": [
-      "Development of polymer centrifugal pump, sensors in micro irrigation and WINFLUME for measuring water flows in canals.",
+      "Development of polymer-pulley driven centrifugal pump (Indian Patent No. 560247), sensors in micro irrigation and WINFLUME for measuring water flows in canals.",
       "Experience of 13 years teaching and 8 years research.",
       "Guided to 25 students in M.Tech (Ag.Engg.) and Ph.D (Ag.Engg.)."
     ],
@@ -962,7 +938,8 @@ export const facultyData = [
     "publications": "41 International/National Journals \u2022 10 Conference Proceedings \u2022 4 Books and Book Chapters \u2022 1 Technical Bulletin \u2022 5 Popular Articles",
     "awards": [
       "\u201cState Best Teacher\u201d for the year 2023 by Government of Andhra Pradesh",
-      "ANGRAU Meritorious Scientist Award in 2012"
+      "ANGRAU Meritorious Scientist Award in 2012",
+      "Co-patentee: Polymer-pulley driven centrifugal pump (Indian Patent No. 560247, granted 14.02.2025)"
     ],
     "memberships": [
       "Life Member ISAE",
@@ -1023,11 +1000,8 @@ export const facultyData = [
     "phone": "9490321440",
     "office": "Department of Soil and Water Conservation Engineering, Dr. NTR CAE, Bapatla",
     "qualification": "M.Tech (SWCE, ANGRAU 2015), B.Tech (Ag. Engg, ANGRAU 2012)",
-    "experience": "5 Years Academic & Research Distinction (ICAR SSR Table 6.4.2)",
-    "administrativeRoles": [
-      "Assistant Professor, Soil & Water Conservation Engineering",
-      "Faculty Advisor & Practical Course Instructor"
-    ],
+    "experience": "",
+    "administrativeRoles": [],
     "education": [
       {
         "degree": "Master of Technology (M.Tech) in Soil and Water Conservation Engineering",
@@ -1042,17 +1016,11 @@ export const facultyData = [
         "thesis": "PERFORMANCE STUDIES ON POWER OPERATED CHAFF CUTTER WITH PARAGRASS (BRACHIARIA MUTICA)"
       }
     ],
-    "specialization": "Soil and Water Conservation Engineering, Subsurface Drainage, Agricultural Land & Water Management",
+    "specialization": "Irrigation and Drainage Systems",
     "researchInterests": [
-      "Mole drainage technology in heavy clay waterlogged soils",
-      "Soil erosion dynamics and watershed management",
-      "Hydrological modeling and runoff conservation structures"
+      "Irrigation and Drainage Systems"
     ],
-    "notableContributions": [
-      "Conducted pioneering field research on mole drainage technology in waterlogged black soils of Andhra Pradesh.",
-      "Undergraduate instruction in Soil Mechanics, Watershed Hydrology, and Soil & Water Conservation Engineering.",
-      "Supervision of B.Tech student projects in agricultural soil and water engineering."
-    ],
+    "notableContributions": [],
     "publicationCounts": {
       "journals": 4,
       "popularArticles": 2,
@@ -1060,9 +1028,7 @@ export const facultyData = [
     },
     "publications": "4 International/National Journals • 2 Popular Articles",
     "awards": [],
-    "memberships": [
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
-    ]
+    "memberships": []
   },
   {
     "id": "dr-b-john-wesley",
@@ -1101,10 +1067,11 @@ export const facultyData = [
     "publicationCounts": {},
     "publications": "",
     "awards": [
-      "Indian Design Patent on \u201cMechanical dried chillies compaction cum bagging unit\u201d (Design No. 403517-001, 2024)",
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+      "Indian Design Patent on \u201cMechanical dried chillies compaction cum bagging unit\u201d (Design No. 403517-001, 2024)"
     ],
-    "memberships": []
+    "memberships": [
+      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+    ]
   },
   {
     "id": "dr-a-srinivasa-rao",
@@ -1120,7 +1087,9 @@ export const facultyData = [
     "office": "Department of Renewable Energy Engineering, Dr. NTR CAE, Bapatla",
     "qualification": "Ph.D.",
     "experience": "12 Years Academic & Research Experience (ICAR SSR Table 6.4.2)",
-    "administrativeRoles": [],
+    "administrativeRoles": [
+      "Transport Incharge"
+    ],
     "education": [
       {
         "degree": "Doctor of Philosophy (Ph.D.) in Agricultural Engineering",
@@ -1143,10 +1112,11 @@ export const facultyData = [
     "publicationCounts": {},
     "publications": "",
     "awards": [
-      "Meritorious Teacher Award for the year 2023 from ANGRAU during 57th Annual Convocation (awarded 2025)",
-      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+      "Meritorious Teacher Award for the year 2023 from ANGRAU during 57th Annual Convocation (awarded 2025)"
     ],
-    "memberships": []
+    "memberships": [
+      "Life Member, Indian Society of Agricultural Engineers (ISAE)"
+    ]
   },
   {
     "id": "er-kvs-kartheek",
@@ -1199,9 +1169,11 @@ export const facultyData = [
       "journals": 9,
       "conferences": 8,
       "books": 1,
+      "shortTermCourses": 4,
+      "trainings": 1,
       "total": 18
     },
-    "publications": "9 International Publications \u2022 7 International Conferences \u2022 1 National Conference \u2022 1 Book / Book Chapter",
+    "publications": "9 International Publications \u2022 7 International Conferences \u2022 1 National Conference \u2022 1 Book / Book Chapter (18 Core Research Works) \u2022 4 Short-Term Courses/Workshops \u2022 1 Training Attended",
     "awards": [
       "Ratified from JNTUA."
     ],
@@ -1254,9 +1226,9 @@ export const facultyData = [
   },
   {
     "id": "er-n-kishore",
-    "name": "Er. N. Kishore",
+    "name": "Er. N. Kishore (Kishore Kumar Nune)",
     "fullName": "Kishore Kumar Nune",
-    "designation": "Teaching Associate (Electrical & Electronics Engineering)",
+    "designation": "Teaching Associate (Electrical Engineering / EEE)",
     "department": "Basic Engineering & Applied Sciences",
     "deptId": "beas",
     "deptSlug": "basic-engineering-and-applied-sciences",
@@ -1296,6 +1268,46 @@ export const facultyData = [
     "publications": "4 International/National Journals",
     "awards": [],
     "memberships": []
+  },
+  {
+    "id": "dr-mogal-sardar-baig",
+    "name": "Dr. Mogal Sardar Baig",
+    "fullName": "Dr. Mogal Sardar Baig",
+    "designation": "Associate Dean & Professor (Processing & Food Engineering)",
+    "department": "Processing & Food Engineering",
+    "deptId": "apfe",
+    "deptSlug": "agricultural-process-and-food",
+    "avatar": "/images/faculty/dr_mogal_sardar_baig.webp",
+    "email": "ad.caebpt@angrau.ac.in",
+    "phone": "9985589428",
+    "office": "Principal's Administrative Chamber, Main Block, Dr. NTR CAE, Bapatla",
+    "qualification": "Ph.D. (Processing & Food Engineering)",
+    "experience": "",
+    "administrativeRoles": [
+      "Associate Dean, Dr. NTR College of Agricultural Engineering, Bapatla"
+    ],
+    "education": [
+      {
+        "degree": "Doctor of Philosophy (Ph.D.) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
+      }
+    ],
+    "specialization": "Processing & Food Engineering",
+    "researchInterests": [
+      "Processing & Food Engineering"
+    ],
+    "notableContributions": [
+      "Serving as executive and academic head of Dr. NTR College of Agricultural Engineering, Bapatla.",
+      "Mentorship in agricultural processing, food value addition, and post-harvest engineering."
+    ],
+    "publicationCounts": {},
+    "publications": "",
+    "awards": [
+      "ANGRAU Meritorious Teacher Award (2020 \u2013 21), Acharya N.G. Ranga Agricultural University"
+    ],
+    "memberships": []
   }
 ];
 
@@ -1324,8 +1336,9 @@ export function getFacultyByDept(deptId) {
   return facultyData.filter(
     (f) =>
       f.deptId.toLowerCase() === cleanDept ||
+      (Array.isArray(f.altDeptIds) && f.altDeptIds.some((d) => d.toLowerCase() === cleanDept)) ||
       f.deptSlug?.toLowerCase() === cleanDept ||
-      (cleanDept === 'pfe' && f.deptId === 'apfe') ||
-      (cleanDept === 'apfe' && f.deptId === 'pfe')
+      (cleanDept === 'pfe' && (f.deptId === 'apfe' || f.altDeptIds?.includes('apfe'))) ||
+      (cleanDept === 'apfe' && (f.deptId === 'pfe' || f.altDeptIds?.includes('pfe')))
   );
 }

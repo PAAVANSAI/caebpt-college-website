@@ -21,7 +21,10 @@ export default function Faculty() {
   ];
 
   const filteredFaculty = facultyList.filter((member) => {
-    const matchesDept = selectedDept === 'All' || member.deptId === selectedDept;
+    const matchesDept =
+      selectedDept === 'All' ||
+      member.deptId === selectedDept ||
+      (Array.isArray(member.altDeptIds) && member.altDeptIds.includes(selectedDept));
     const matchesSearch =
       member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (member.specialization || '').toLowerCase().includes(searchQuery.toLowerCase()) ||

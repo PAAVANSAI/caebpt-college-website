@@ -16,9 +16,7 @@ export default function PublicationsPage() {
 
   useEffect(() => {
     const param = searchParams.get('tab');
-    if (param === 'patents' || param === 'publications') {
-      setActiveTab(param);
-    }
+    setActiveTab(param === 'publications' ? 'publications' : 'patents');
   }, [searchParams]);
 
   const handleTabChange = (tab) => {
@@ -58,7 +56,7 @@ export default function PublicationsPage() {
         </head>
         <body>
           <div class="no-print" style="margin-bottom: 20px; text-align: right;">
-            <button onclick="window.print()" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as PDF</button>
+            <button id="print-official-doc-btn" type="button" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as PDF</button>
           </div>
           <div class="header">
             <div class="crest">COLLEGE OF AGRICULTURAL ENGINEERING, BAPATLA</div>
@@ -84,6 +82,10 @@ export default function PublicationsPage() {
         </html>
       `);
       win.document.close();
+      const printBtn = win.document.getElementById('print-official-doc-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => win.print());
+      }
     }
   };
 

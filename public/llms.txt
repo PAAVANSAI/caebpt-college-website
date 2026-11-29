@@ -9,11 +9,17 @@
 - Accreditation: ICAR NAEAB Accredited (Cycle 2026–2031, Grade 'A')
 
 ## Academic Degree Programmes
-- [B.Tech in Agricultural Engineering](https://caebpt.netlify.app/academics/courses): 4-year undergraduate degree program based on ICAR VI Deans' Committee recommendations.
-- [M.Tech in Farm Machinery and Power Engineering](https://caebpt.netlify.app/academics/courses): Postgraduate specialization in farm mechanization and tractor engineering.
-- [M.Tech in Processing and Food Engineering](https://caebpt.netlify.app/academics/courses): Post-harvest technology, crop processing, and food value addition.
-- [M.Tech in Soil and Water Engineering](https://caebpt.netlify.app/academics/courses): Watershed hydrology, micro-irrigation, and soil conservation.
-- [Ph.D. in Agricultural Engineering](https://caebpt.netlify.app/academics/courses): Doctoral research programs across FMPE, PFE, and SWCE disciplines.
+- [B.Tech in Agricultural Engineering](https://caebpt.netlify.app/academics/ug-courses): 4-year undergraduate degree program based on ICAR VI Deans' Committee recommendations.
+- [M.Tech in Farm Machinery and Power Engineering](https://caebpt.netlify.app/academics/pg-courses): Postgraduate specialization in farm mechanization and tractor engineering.
+- [M.Tech in Processing and Food Engineering](https://caebpt.netlify.app/academics/pg-courses): Post-harvest technology, crop processing, and food value addition.
+- [M.Tech in Soil and Water Engineering](https://caebpt.netlify.app/academics/pg-courses): Watershed hydrology, micro-irrigation, and soil conservation.
+- [Ph.D. in Agricultural Engineering](https://caebpt.netlify.app/academics/phd-courses): Doctoral research programs across FMPE, PFE, and SWCE disciplines.
+- [Academic Departments & Faculty](https://caebpt.netlify.app/departments): Six core academic departments with faculty directory and laboratory facilities.
+- [Awards & Patents](https://caebpt.netlify.app/awards): Institutional, faculty, and student honors alongside granted patents and design registrations.
+- [Publications & Research Bulletins](https://caebpt.netlify.app/publications): Monographs, bulletins, and patents overview.
+- [Student Welfare & Campus Life](https://caebpt.netlify.app/student-welfare): Hostels, Central Library, Health Clinic, Sports, NCC, Anti-Ragging, and Placement Cell.
+- [Notices & Circulars](https://caebpt.netlify.app/notices): Official notifications, exam schedules, tenders, and circulars.
+- [Photo Gallery](https://caebpt.netlify.app/gallery): Campus photographs, laboratories, and fieldwork events.
 
 ## Official Statutory Documentation & Accreditation Dossiers
 - [ICAR Accreditation Notification (2026–2031)](https://caebpt.netlify.app/about?tab=accreditation): Official order F.No. 1/8/2020-EQR/Edn granting 5-year accreditation (Grade 'A').

@@ -55,7 +55,7 @@ export default function AboutUsPage() {
 
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab) setActiveTab(tab);
+    setActiveTab(tab || 'history');
   }, [searchParams]);
 
   const handleTabChange = (tabKey) => {
@@ -99,7 +99,7 @@ export default function AboutUsPage() {
     const content = `========================================================================
 ACHARYA N.G. RANGA AGRICULTURAL UNIVERSITY (ANGRAU)
 Dr. NTR College of Agricultural Engineering, Bapatla - 522 101, A.P.
-Accredited by ICAR, New Delhi (Cycle 2021-2026)
+Accredited by ICAR, New Delhi (${accredData?.cycle || "Cycle 2026–2031 (Grade 'A')"})
 ========================================================================
 
 OFFICIAL STATUTORY DOCUMENT: ${doc.tag}
@@ -117,8 +117,8 @@ INSTITUTIONAL METRICS & COMPLIANCE:
 - College: Dr. NTR College of Agricultural Engineering, Bapatla (Dr NTRCAE)
 - Affiliation: Acharya N.G. Ranga Agricultural University (ANGRAU)
 - Accreditation Apex: National Agricultural Education Accreditation Board (NAEAB), ICAR, New Delhi
-- Accreditation Period: 1999-2000 (First Phase) through 2021-2026 (Current Active Cycle)
-- Curriculum Compliance: Recommended ICAR V Deans' Committee Syllabus
+- Accreditation Period: 1999-2000 (First Phase) through ${accredData?.cycle || "2026–2031 (Current Active Cycle)"}
+- Curriculum Compliance: Recommended ICAR VI Deans' Committee Syllabus
 
 This is an authentic public inspection copy verified per ANGRAU statutory records and ICAR accreditation standards.
 ========================================================================`;
@@ -208,29 +208,40 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
                   {/* Institutional Key Stat Highlights */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 py-2">
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">1,046</div>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">{Number(historyData?.totalGraduates || 1415).toLocaleString()}</div>
                       <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">Total Graduates</div>
                     </div>
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">61</div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">Annual Intake</div>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">{historyData?.currentIntake || 60}</div>
+                      <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">Annual Base Intake</div>
                     </div>
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
                       <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">25 Ac</div>
                       <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">9.51 Hectares</div>
                     </div>
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">20+</div>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">{historyData?.coreFacultyCount || '20+'}</div>
                       <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">Core Faculty</div>
                     </div>
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">6</div>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#0b1a2e]">{(historyData?.coreDepartments || []).length || 6}</div>
                       <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">Departments</div>
                     </div>
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-[#d4a72c]">2021–26</div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">ICAR Cycle</div>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#d4a72c]">2026–31</div>
+                      <div className="text-[11px] font-semibold text-slate-500 uppercase mt-0.5">ICAR Grade 'A'</div>
                     </div>
+                  </div>
+                  <div className="pt-1 flex flex-wrap justify-end">
+                    <a
+                      href="/documents/about/College_Historical_Background_and_Mandate.docx"
+                      download="College_Historical_Background_and_Mandate.docx"
+                      className="btn btn-outline btn-xs text-xs font-bold inline-flex items-center gap-1.5"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#d4a72c]" />
+                      <span>Download Institutional History & Mandate Profile (.docx)</span>
+                    </a>
                   </div>
 
                   {/* Historic Foundation Stone Card with Photo */}
@@ -635,7 +646,7 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
 
                   {/* Official ICAR Accreditation Statement from Word Doc */}
                   <div className="p-5 bg-amber-50/70 border-l-4 border-[#d4a72c] rounded-r-xl text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
-                    {accredData?.statusStatement || "Accredited by Indian Council of Agricultural Research (ICAR), New Delhi during 1999–2000 in the first phase itself based on ICAR’s Review Team Report and during the subsequent phases also. The latest accreditation of ICAR for this College is for 2021–2026."}
+                    {accredData?.statusStatement || "Accredited by Indian Council of Agricultural Research (ICAR), New Delhi during 1999–2000 in the first phase itself and renewed for Cycle 2026–2031 with Grade 'A' (Score 3.01 / 3.05)."}
                   </div>
                 </div>
 
@@ -945,10 +956,10 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h5 className="font-bold text-navy-950 text-xs sm:text-sm flex items-center gap-1.5">
                       <Award className="w-4 h-4 text-[#d4a72c]" />
-                      <span>Accredited Programmes for Dr. NTRCAE Bapatla (Annexure-I, Item 6)</span>
+                      <span>Accredited Programmes for Dr. NTRCAE Bapatla ({selectedDoc.annexureLabel || 'Approved Academic Programmes'})</span>
                     </h5>
                     <span className="badge bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-bold">
-                      {selectedDoc.grade ? `${selectedDoc.grade} • Valid ${selectedDoc.validity || selectedDoc.date}` : "Grade 'A' (Score: 3.01) • Valid 2026–2031"}
+                      {selectedDoc.grade ? `${selectedDoc.grade} • Valid ${selectedDoc.validity || selectedDoc.date}` : `Valid ${selectedDoc.validity || selectedDoc.date || '2026–2031'}`}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-slate-800">
@@ -1038,9 +1049,9 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
                 </h5>
                 <ul className="space-y-1 list-disc pl-4">
                   <li>Formally declared under the provisions of the Acharya N.G. Ranga Agricultural University Act.</li>
-                  <li>Academic syllabi mapped comprehensively to the ICAR V Deans' Committee national curriculum recommendations.</li>
+                  <li>Academic syllabi mapped to ICAR V & VI Deans' Committee national curriculum recommendations.</li>
                   <li>Continuous quality review maintained through the Internal Quality Assurance Cell (IQAC).</li>
-                  <li>Official accreditation conferred by the National Agricultural Education Accreditation Board (NAEAB), ICAR, New Delhi for the active cycle 2021–2026.</li>
+                  <li>Official accreditation conferred by the National Agricultural Education Accreditation Board (NAEAB), ICAR, New Delhi ({accredData?.cycle || "Cycle 2026–2031, Grade 'A'"}).</li>
                 </ul>
               </div>
 

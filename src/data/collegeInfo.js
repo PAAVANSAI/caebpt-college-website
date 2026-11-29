@@ -33,10 +33,10 @@ export const collegeInfo = {
   },
 
   socialLinks: {
-    facebook: "https://facebook.com",
-    twitter: "https://twitter.com",
-    linkedin: "https://linkedin.com",
-    youtube: "https://youtube.com"
+    facebook: "",
+    twitter: "",
+    linkedin: "",
+    youtube: ""
   },
 
   vision: "To make Dr NTR College of Agricultural Engineering, Bapatla an integrated center for academic excellence of agricultural engineering education known for its contribution to agriculture and allied fields in making agriculture more remunerative to farmers",
@@ -45,7 +45,7 @@ export const collegeInfo = {
     "To serve the farming community and enhance their quality of life through excellence in education, research, development and transfer of agricultural technologies."
   ],
 
-  history: "Acharya N.G. Ranga Agricultural University (earlier APAU) started a 4-year B.Tech (Agril. Engg.) Degree Programme in 1983-84. The college was shifted to its new campus on NH-216 in Karlapalem road in May 1994, with foundation stone laid on 24-02-1988 by Dr. N.T. Rama Rao. The college was the only institution offering B.Tech (Agril. Engg.) in Andhra Pradesh till 2008. Accredited by ICAR (2026–2031, NAEAB Grade 'A', Score 3.01), the 25-acre campus has produced 1,046 graduate engineers across 6 specialized departments.",
+  history: "Acharya N.G. Ranga Agricultural University (earlier APAU) started a 4-year B.Tech (Agril. Engg.) Degree Programme in 1983-84. The college was shifted to its new campus on NH-216 in Karlapalem road in May 1994, with foundation stone laid on 24-02-1988 by Dr. N.T. Rama Rao. The college was the only institution offering B.Tech (Agril. Engg.) in Andhra Pradesh till 2008. Accredited by ICAR (2026–2031, NAEAB Grade 'A', Score 3.01), the 25-acre campus has produced 1,415 graduate engineers (as of 2025 SSR) across 6 specialized departments.",
 
   principalMessage: {
     name: "Dr. Mogal Sardar Baig",
@@ -57,7 +57,7 @@ export const collegeInfo = {
 
   institutionalHighlights: [
     { label: "Core Academic Departments", value: "6", subtitle: "Specialized Disciplines", note: "Verified" },
-    { label: "Graduated Engineers to Date", value: "1,046", subtitle: "B.Tech Alumni Serving Globally", note: "Verified" },
+    { label: "Graduated Engineers to Date", value: "1,415", subtitle: "UG Alumni (1983–2025 SSR Record)", note: "Verified" },
     { label: "Lush Campus Acreage", value: "25 Acres", subtitle: "9.51 Hectares on NH-216", note: "Verified" },
     { label: "ICAR Accreditation Cycle", value: "2026–31", subtitle: "NAEAB Grade 'A' (Score 3.01)", note: "Verified" }
   ]

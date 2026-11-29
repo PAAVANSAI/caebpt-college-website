@@ -105,6 +105,17 @@ export default function StudentWelfarePage() {
                       {currentActivity.title || currentActivity.name}
                     </h2>
                   </div>
+                  {currentActivity.dossier?.path && (
+                    <a
+                      href={currentActivity.dossier.path}
+                      download={currentActivity.dossier.filename || true}
+                      className="btn btn-primary btn-sm text-xs font-bold inline-flex items-center gap-1.5 flex-shrink-0 shadow-xs"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>{currentActivity.dossier.label || 'Download Official Profile (.docx)'}</span>
+                    </a>
+                  )}
                 </div>
 
                 {/* Primary Executive Summary */}

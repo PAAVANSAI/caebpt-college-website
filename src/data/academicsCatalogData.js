@@ -4,17 +4,17 @@
  * Constituent of Acharya N.G. Ranga Agricultural University (ANGRAU)
  *
  * Sourced directly from:
- * 1. Course outlines of B.Tech (Ag. Engg.) as per ICAR VI Deans' Committee Recommendations (2024)
+ * 1. Course outlines of B.Tech (Ag. Engg.) as per ICAR VI Deans' Committee Recommendations
  * 2. ANGRAU Post Graduate Degree Programme Guidelines for Thesis Presentation (2019 Booklet)
  * 3. ANGRAU Academic Council Resolution No. 2920 (Anti-Plagiarism Regulations & UGC 2018 Compliance)
  */
 
 // ============================================================================
-// 1. UNDERGRADUATE CURRICULUM (B.Tech. Agricultural Engineering - ICAR VI Deans' 2024)
+// 1. UNDERGRADUATE CURRICULUM (B.Tech. Agricultural Engineering - ICAR VI Deans')
 // ============================================================================
 export const ugCurriculumData = {
   degreeName: "Bachelor of Technology in Agricultural Engineering [B.Tech. (Ag. Engg.)]",
-  standard: "ICAR VI Deans' Committee Recommendations (Effective 2024–25)",
+  standard: "ICAR VI Deans' Committee Recommendations",
   duration: "4 Years (8 Semesters)",
   totalCredits: "180 + 4 Non-Gradial (NG) Credits",
   creditBreakdown: {
@@ -22,7 +22,7 @@ export const ugCurriculumData = {
     practicalCredits: 83,
     moocCredits: 6,
     nonGradialCredits: 4,
-    grandTotal: "180 + 4 NG"
+    grandTotal: "174 (91+83) + 6 Online/MOOC + 4 NG = 180 + 4 NG"
   },
   
   departmentWiseCredits: [
@@ -33,200 +33,222 @@ export const ugCurriculumData = {
     { code: "REEN", dept: "Renewable Energy Engineering", theory: 4, practical: 2, total: 6 },
     { code: "AEBE", dept: "Basic Engineering", theory: 26, practical: 21, total: 47 },
     { code: "AEAS", dept: "Agricultural Sciences", theory: 20, practical: 11, total: 31 },
-    { code: "FRSP", dept: "Language & Communication Skills", theory: 3, practical: 1, total: 4 },
-    { code: "COCA", dept: "Deeksharambh & Physical Education", theory: 0, practical: 4, total: "4 + 2 NG" },
-    { code: "SRDY", dept: "Skill Enhancement / Student READY", theory: 0, practical: 25, total: "25 + 2 NG" },
-    { code: "ELEC", dept: "Elective Courses", theory: 6, practical: 3, total: 9 },
-    { code: "MOOC", dept: "Online MOOCs (SWAYAM / NPTEL)", theory: 6, practical: 0, total: 6 }
+    { code: "FRSP", dept: "FRSP 101: Introduction to Agricultural Engineering", theory: 3, practical: 1, total: 4 },
+    { code: "COCA", dept: "Deeksharambh, NSS/NCC & Physical Education", theory: 0, practical: 4, total: "4 + 2 NG" },
+    { code: "SRDY", dept: "Skill Enhancement / Student READY (SRDY)", theory: 0, practical: 25, total: "25 + 2 NG" },
+    { code: "ELEC", dept: "Elective Courses (Sem VIII)", theory: 6, practical: 3, total: 9 },
+    { code: "MOOC", dept: "Online Courses / MOOCs (Non-Gradial, Years 3 & 4)", theory: 6, practical: 0, total: "6 (Non-Gradial)" }
   ],
 
   nepEntryExit: [
     {
-      level: "Year 1 (Sem I & II)",
-      award: "UG Certificate in Agricultural Engineering",
-      credits: "44 Credits + 10-Week Vocational Internship (SRDY 182 - 10 Credits)",
-      exitQualification: "Certificate in Farm Mechanization & Agro-Systems",
-      entryRequirement: "Intermediate (10+2) with MPC / AP EAPCET / ICAR AIEEA."
+      level: "After 1st Year (Sem I & II)",
+      award: "UG-Certificate in Agricultural Engineering",
+      credits: "41 Credits (+ 2 NG) + 10-Week Internship (SRDY 182: 0+10 Credits)",
+      exitQualification: "Exit option after 1st Year with 10-week vocational internship",
+      entryRequirement: "+2 Science with Mathematics as one subject or as per criteria decided by ICAR / SAU."
     },
     {
-      level: "Year 2 (Sem III & IV)",
-      award: "UG Diploma in Agricultural Engineering",
-      credits: "88 Credits + 10-Week Industrial Internship (SRDY 281 - 10 Credits)",
-      exitQualification: "Diploma in Farm Power, Irrigation & Food Processing",
-      entryRequirement: "Lateral entry for 3-Year Agri Engg polytechnic diploma holders via AP ECET direct to 2nd year."
+      level: "After 2nd Year (Sem III & IV)",
+      award: "UG-Diploma in Agricultural Engineering",
+      credits: "Cumulative Credits + 10-Week Internship (SRDY 281: 0+10 Credits)",
+      exitQualification: "Exit option after 2nd Year with 10-week industrial internship",
+      entryRequirement: "Completion of 2nd Year UG coursework + 10-week internship (or Diploma Lateral Entry)."
     },
     {
-      level: "Year 3 (Sem V & VI)",
-      award: "B.Sc. in Agricultural Engineering Technology",
-      credits: "134 Credits across specialized departmental core modules",
-      exitQualification: "Degree in Agricultural Engineering Technology",
-      entryRequirement: "Continuation or lateral credit transfer."
-    },
-    {
-      level: "Year 4 (Sem VII & VIII)",
-      award: "B.Tech. (Agricultural Engineering) Professional Degree",
-      credits: "180 + 4 Non-Gradial Credits (Full 8 Semesters with 6-month READY In-Plant Training)",
-      exitQualification: "Full Professional B.Tech Degree accredited by ICAR & AICTE",
-      entryRequirement: "Regular completion of all prescribed courses and internship."
+      level: "Full 4 Years (8 Semesters)",
+      award: "B.Tech. (Agricultural Engineering)",
+      credits: "174 (91+83) + 6 Online/MOOC + 4 Non-Gradial = 180 + 4 NG Credits",
+      exitQualification: "Full Professional B.Tech. Degree accredited by ICAR NAEAB",
+      entryRequirement: "Successful completion of four-year degree requirements including Student READY."
     }
   ],
 
   semesters: [
     {
-      semester: "Semester I",
-      totalCredits: "22 (12+10)",
+      semester: "I Year I Semester",
+      totalCredits: "20 (11+9) + 2 NG",
       courses: [
-        { code: "FRSP 101", title: "Communication Skills in English", credits: "2(1+1)", dept: "FRSP" },
-        { code: "AEBE 101", title: "Engineering Mathematics - I", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 102", title: "Engineering Physics", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 103", title: "Engineering Chemistry", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 104", title: "Engineering Mechanics", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 105", title: "Principles of Electrical Engineering", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEAS 101", title: "Principles of Agronomy", credits: "3(2+1)", dept: "AEAS" },
-        { code: "COCA 101", title: "Deeksharambh (Student Induction Programme)", credits: "2(0+2) NG", dept: "COCA" }
+        { code: "COCA 101", title: "Deeksharambh (Induction-cum-Foundation Course of 2 weeks)", credits: "2(0+2) NG", dept: "COCA" },
+        { code: "AEAS 171", title: "Crop Production and Protection Technologies", credits: "4(3+1)", dept: "AEAS" },
+        { code: "AEAS 172", title: "Environmental Studies and Disaster Management", credits: "3(2+1)", dept: "AEAS" },
+        { code: "FRSP 101", title: "Introduction to Agricultural Engineering", credits: "4(3+1)", dept: "FRSP" },
+        { code: "AEBE 161", title: "Surveying and Levelling", credits: "3(1+2)", dept: "AEBE" },
+        { code: "AEBE 162", title: "Workshop Technology and Practice", credits: "2(0+2)", dept: "AEBE" },
+        { code: "AEBE 163", title: "Basic Electrical Gadgets and Instruments", credits: "3(2+1)", dept: "AEBE" },
+        { code: "COCA 102", title: "NSS-I / NCC-I", credits: "1(0+1)", dept: "COCA" }
       ]
     },
     {
-      semester: "Semester II",
-      totalCredits: "23 (13+10)",
+      semester: "I Year II Semester",
+      totalCredits: "21 (5+16)",
       courses: [
-        { code: "AEBE 106", title: "Engineering Mathematics - II", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 107", title: "Engineering Drawing & Computer Graphics", credits: "3(1+2)", dept: "AEBE" },
-        { code: "AEBE 108", title: "Workshop Technology & Practice", credits: "3(1+2)", dept: "AEBE" },
-        { code: "AEBE 109", title: "Fluid Mechanics & Hydraulics", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 110", title: "Surveying & Levelling", credits: "3(1+2)", dept: "AEBE" },
-        { code: "AEAS 102", title: "Principles of Soil Science", credits: "3(2+1)", dept: "AEAS" },
-        { code: "AEAS 103", title: "Principles of Horticultural Sciences", credits: "2(1+1)", dept: "AEAS" },
-        { code: "COCA 102", title: "Physical Education & Yoga Practices", credits: "2(0+2) NG", dept: "COCA" },
-        { code: "SRDY 182", title: "Internship-I (Vocational Training - 10 Weeks for Certificate Exit)", credits: "10(0+10)", dept: "SRDY" }
+        { code: "SRDY 181", title: "Skill Enhancement", credits: "8(0+8)", dept: "SRDY" },
+        { code: "AEBE 164", title: "Engineering Drawing", credits: "2(0+2)", dept: "AEBE" },
+        { code: "AEBE 165", title: "Computer Programming and Data Structures", credits: "2(0+2)", dept: "AEBE" },
+        { code: "AEBE 166", title: "Agricultural Informatics and Artificial Intelligence", credits: "3(2+1)", dept: "AEBE" },
+        { code: "AEAS 173", title: "Farming Based Livelihood Systems", credits: "3(2+1)", dept: "AEAS" },
+        { code: "AEAS 174", title: "Communication Skills", credits: "2(1+1)", dept: "AEAS" },
+        { code: "COCA 103", title: "NSS-II / NCC-II", credits: "1(0+1)", dept: "COCA" },
+        { code: "SRDY 182", title: "Internship (10 weeks — only for UG-Certificate exit option)", credits: "10(0+10) Opt.", dept: "SRDY" }
       ]
     },
     {
-      semester: "Semester III",
-      totalCredits: "23 (14+9)",
+      semester: "II Year I Semester",
+      totalCredits: "25 (15+10)",
       courses: [
-        { code: "AEBE 201", title: "Engineering Mathematics - III", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 202", title: "Strength of Materials", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 203", title: "Engineering Thermodynamics", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 204", title: "Theory of Machines", credits: "3(2+1)", dept: "AEBE" },
-        { code: "FMPE 201", title: "Farm Power Engineering & Tractors", credits: "3(2+1)", dept: "FMPE" },
-        { code: "SWCE 201", title: "Soil & Water Conservation Engineering", credits: "3(2+1)", dept: "SWCE" },
-        { code: "AEAS 201", title: "Crop Physiology & Plant Biochemistry", credits: "2(1+1)", dept: "AEAS" },
-        { code: "FRSP 201", title: "Technical Writing & Seminar Presentation", credits: "2(1+1)", dept: "FRSP" },
-        { code: "COCA 201", title: "NSS / NCC Training", credits: "1(0+1) NG", dept: "COCA" }
+        { code: "AEAS 271", title: "Engineering Mathematics-I", credits: "3(2+1)", dept: "AEAS" },
+        { code: "AEAS 272", title: "Engineering Physics", credits: "3(2+1)", dept: "AEAS" },
+        { code: "AEAS 273", title: "Engineering Chemistry", credits: "3(2+1)", dept: "AEAS" },
+        { code: "AEBE 261", title: "Engineering Mechanics", credits: "3(2+1)", dept: "AEBE" },
+        { code: "AEBE 262", title: "Soil Mechanics", credits: "2(1+1)", dept: "AEBE" },
+        { code: "FMPE 211", title: "Farm Machinery and Equipment-I", credits: "3(2+1)", dept: "FMPE" },
+        { code: "PFEN 221", title: "Engineering Properties of Agricultural Produce and Food Science", credits: "3(2+1)", dept: "PFE" },
+        { code: "SWCE 241", title: "Fluid Mechanics and Open Channel Hydraulics", credits: "3(2+1)", dept: "SWCE" },
+        { code: "COCA 201", title: "Physical Education, First Aid, Yoga Practice and Meditation", credits: "2(0+2)", dept: "COCA" }
       ]
     },
     {
-      semester: "Semester IV",
-      totalCredits: "23 (13+10)",
+      semester: "II Year II Semester",
+      totalCredits: "25 (17+8)",
       courses: [
-        { code: "AEBE 205", title: "Machine Design", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEBE 206", title: "Heat and Mass Transfer", credits: "3(2+1)", dept: "AEBE" },
-        { code: "FMPE 202", title: "Farm Machinery & Equipment - I", credits: "3(2+1)", dept: "FMPE" },
-        { code: "PFE 201", title: "Engineering Properties of Agricultural Materials", credits: "2(1+1)", dept: "PFE" },
-        { code: "SWCE 202", title: "Watershed Hydrology", credits: "3(2+1)", dept: "SWCE" },
-        { code: "IDEN 201", title: "Irrigation Engineering & System Design", credits: "3(2+1)", dept: "IDEN" },
-        { code: "REEN 201", title: "Renewable Energy Sources & Technologies", credits: "3(2+1)", dept: "REEN" },
-        { code: "AEAS 202", title: "Protected Cultivation & Greenhouses", credits: "2(1+1)", dept: "AEAS" },
-        { code: "SRDY 281", title: "Internship-II (Industrial Training - 10 Weeks for Diploma Exit)", credits: "10(0+10)", dept: "SRDY" }
+        { code: "AEAS 274", title: "Engineering Mathematics-II", credits: "3(2+1)", dept: "AEAS" },
+        { code: "AEBE 263", title: "Theory of Structures", credits: "2(1+1)", dept: "AEBE" },
+        { code: "AEBE 264", title: "Building Construction and Cost Estimation", credits: "2(2+0)", dept: "AEBE" },
+        { code: "FMPE 212", title: "Farm Machinery and Equipment-II", credits: "3(2+1)", dept: "FMPE" },
+        { code: "PFEN 222", title: "Post-harvest Engineering of Cereals, Pulses and Oilseeds", credits: "3(2+1)", dept: "PFE" },
+        { code: "SWCE 242", title: "Watershed Hydrology", credits: "3(2+1)", dept: "SWCE" },
+        { code: "SWCE 243", title: "Soil and Water Conservation Engineering", credits: "3(2+1)", dept: "SWCE" },
+        { code: "REEN 251", title: "Renewable Energy Sources", credits: "3(2+1)", dept: "REEN" },
+        { code: "AEAS 275", title: "Entrepreneurship Development and Business Management", credits: "3(2+1)", dept: "AEAS" },
+        { code: "SRDY 281", title: "Internship (10 weeks — only for UG-Diploma exit option)", credits: "10(0+10) Opt.", dept: "SRDY" }
       ]
     },
     {
-      semester: "Semester V",
-      totalCredits: "23 (13+10)",
+      semester: "III Year I Semester",
+      totalCredits: "20 (13+7) + 2 NG",
       courses: [
-        { code: "AEBE 301", title: "Computer Programming & AI Applications", credits: "3(1+2)", dept: "AEBE" },
-        { code: "AEBE 302", title: "Instrumentation & Control Systems", credits: "3(2+1)", dept: "AEBE" },
-        { code: "FMPE 301", title: "Farm Machinery & Equipment - II", credits: "3(2+1)", dept: "FMPE" },
-        { code: "FMPE 302", title: "Tractor Systems and Controls", credits: "3(2+1)", dept: "FMPE" },
-        { code: "PFE 301", title: "Post-Harvest Operations & Food Drying", credits: "3(2+1)", dept: "PFE" },
-        { code: "PFE 302", title: "Dairy and Food Engineering", credits: "3(2+1)", dept: "PFE" },
-        { code: "IDEN 301", title: "Drainage Engineering & Salinity Reclamation", credits: "3(2+1)", dept: "IDEN" },
-        { code: "REEN 301", title: "Biomass Gasification & Bioreactors", credits: "2(1+1)", dept: "REEN" }
+        { code: "AEBE 361", title: "Strength of Materials", credits: "2(1+1)", dept: "AEBE" },
+        { code: "AEBE 362", title: "Theory of Machines", credits: "2(2+0)", dept: "AEBE" },
+        { code: "AEBE 363", title: "Heat and Mass Transfer", credits: "3(2+1)", dept: "AEBE" },
+        { code: "FMPE 311", title: "Tractor and Automotive Engines", credits: "3(2+1)", dept: "FMPE" },
+        { code: "PFEN 321", title: "Food and Dairy Engineering", credits: "4(3+1)", dept: "PFE" },
+        { code: "IDEN 331", title: "Ground water, Wells and Pumps", credits: "3(2+1)", dept: "IDEN" },
+        { code: "AEAS 371", title: "Personality Development", credits: "2(1+1)", dept: "AEAS" },
+        { code: "SRDY 381", title: "Seminar", credits: "1(0+1)", dept: "SRDY" },
+        { code: "SRDY 382", title: "Study Tour", credits: "2(0+2) NG", dept: "SRDY" }
       ]
     },
     {
-      semester: "Semester VI",
-      totalCredits: "23 (12+11)",
+      semester: "III Year II Semester",
+      totalCredits: "22 (14+8)",
       courses: [
-        { code: "AEBE 303", title: "Agro-Industrial Waste Management", credits: "2(1+1)", dept: "AEBE" },
-        { code: "SWCE 301", title: "Soil & Water Conservation Structures", credits: "3(2+1)", dept: "SWCE" },
-        { code: "SWCE 302", title: "Remote Sensing & GIS Applications", credits: "3(1+2)", dept: "SWCE" },
-        { code: "IDEN 302", title: "Groundwater, Wells & Pumps", credits: "3(2+1)", dept: "IDEN" },
-        { code: "PFE 303", title: "Food Packaging & Storage Technology", credits: "3(2+1)", dept: "PFE" },
-        { code: "PFE 304", title: "Agricultural Process Engineering", credits: "3(2+1)", dept: "PFE" },
-        { code: "ELEC 301", title: "Elective Course - I", credits: "3(2+1)", dept: "ELEC" },
-        { code: "MOOC 301", title: "Online Course / MOOCs (SWAYAM / NPTEL)", credits: "3(3+0)", dept: "MOOC" }
+        { code: "FMPE 312", title: "Tractor Systems & Controls", credits: "3(2+1)", dept: "FMPE" },
+        { code: "PFEN 322", title: "Post-harvest Engineering of Horticultural Crops", credits: "2(1+1)", dept: "PFE" },
+        { code: "IDEN 332", title: "Irrigation and Drainage Engineering", credits: "4(3+1)", dept: "IDEN" },
+        { code: "REEN 351", title: "Bio-energy Systems: Design and Applications", credits: "3(2+1)", dept: "REEN" },
+        { code: "AEBE 364", title: "Sensors, AI and Robotics in Agriculture", credits: "3(2+1)", dept: "AEBE" },
+        { code: "AEBE 365", title: "Agricultural Structures and Environment Control", credits: "3(2+1)", dept: "AEBE" },
+        { code: "AEBE 366", title: "Thermodynamics, Refrigeration and Air conditioning", credits: "3(2+1)", dept: "AEBE" },
+        { code: "SRDY 383", title: "Case Study", credits: "1(0+1)", dept: "SRDY" }
       ]
     },
     {
-      semester: "Semester VII",
-      totalCredits: "23 (12+11)",
+      semester: "IV Year I Semester",
+      totalCredits: "20 (10+10)",
       courses: [
-        { code: "AEBE 401", title: "Precision Agriculture & Agricultural Robotics", credits: "3(2+1)", dept: "AEBE" },
-        { code: "AEAS 401", title: "Agribusiness Management & Entrepreneurship", credits: "3(2+1)", dept: "AEAS" },
-        { code: "SWCE 401", title: "Watershed Planning & Management", credits: "3(2+1)", dept: "SWCE" },
-        { code: "PFE 401", title: "Cold Chain Logistics & Food Quality", credits: "3(2+1)", dept: "PFE" },
-        { code: "REEN 401", title: "Solar Energy Applications & Agrivoltaics", credits: "2(1+1)", dept: "REEN" },
-        { code: "ELEC 401", title: "Elective Course - II", credits: "3(2+1)", dept: "ELEC" },
-        { code: "ELEC 402", title: "Elective Course - III", credits: "3(2+1)", dept: "ELEC" },
-        { code: "MOOC 401", title: "Online Course / MOOCs (NPTEL / edX)", credits: "3(3+0)", dept: "MOOC" }
+        { code: "PFEN 421", title: "Food Quality and Safety", credits: "3(2+1)", dept: "PFE" },
+        { code: "IDEN 431", title: "Sprinkler & Micro Irrigation Systems", credits: "2(1+1)", dept: "IDEN" },
+        { code: "SWCE 441", title: "Watershed Planning and Management", credits: "3(2+1)", dept: "SWCE" },
+        { code: "AEBE 461", title: "Engineering Graphics and Design", credits: "2(0+2)", dept: "AEBE" },
+        { code: "AEBE 462", title: "Machine Design", credits: "2(2+0)", dept: "AEBE" },
+        { code: "AEBE 463", title: "Electrical Machines", credits: "3(2+1)", dept: "AEBE" },
+        { code: "AEAS 471", title: "Agricultural Statistics and Data Analysis", credits: "2(1+1)", dept: "AEAS" },
+        { code: "SRDY 481", title: "Project-I", credits: "3(0+3)", dept: "SRDY" }
       ]
     },
     {
-      semester: "Semester VIII",
-      totalCredits: "20 (0+20)",
+      semester: "IV Year II Semester",
+      totalCredits: "21 (6+15) + 6 Online/MOOCs",
       isStudentReady: true,
       courses: [
-        { code: "SRDY 481", title: "Industrial In-Plant Training (10 Weeks in Agro-Industry)", credits: "10(0+10)", dept: "SRDY" },
-        { code: "SRDY 482", title: "Experiential Learning Programme (ELP) / Multi-Commodity Plant", credits: "5(0+5)", dept: "SRDY" },
-        { code: "SRDY 483", title: "Project Work & Design Viva-Voce", credits: "5(0+5)", dept: "SRDY" }
+        { code: "SRDY 482", title: "Project-II", credits: "4(0+4)", dept: "SRDY" },
+        { code: "SRDY 483", title: "In-plant training / Research Internship", credits: "8(0+8)", dept: "SRDY" },
+        { code: "Elective-I", title: "Elective-I (Chosen from 38 Elective Options)", credits: "3(2+1)", dept: "ELEC" },
+        { code: "Elective-II", title: "Elective-II (Chosen from 38 Elective Options)", credits: "3(2+1)", dept: "ELEC" },
+        { code: "Elective-III", title: "Elective-III (Chosen from 38 Elective Options)", credits: "3(2+1)", dept: "ELEC" },
+        { code: "MOOC", title: "Online Courses / MOOCs (Non-Gradial, min 24 wks / 80 hrs across 3rd & 4th yrs)", credits: "6 (NG)", dept: "MOOC" }
       ]
     }
   ],
 
-  // 24 Skill Enhancement Modules as mandated in VI Deans' Committee
+  // 23 Indicative Skill Enhancement Modules as mandated in ICAR VI Deans' Committee (p. xi)
   skillModules: [
-    { id: 1, title: "Operation & Maintenance of Farm Machinery", dept: "FMPE" },
-    { id: 2, title: "Repair & Maintenance of Tractors and Power Tillers", dept: "FMPE" },
-    { id: 3, title: "Management of Agricultural Machinery Custom Hiring & Maintenance Facilities", dept: "FMPE" },
-    { id: 4, title: "Fabrication, Operation & Maintenance of Renewable Energy Devices", dept: "REEN" },
-    { id: 5, title: "Operation & Maintenance of Drones Used for Agricultural Applications", dept: "AEBE" },
-    { id: 6, title: "Machine Vision, Sensors & Sensors Architecture in Smart Farms", dept: "AEBE" },
-    { id: 7, title: "Design of Solar PV Systems Using Computer-Aided Softwares", dept: "REEN" },
-    { id: 8, title: "Installation & Maintenance of On-Grid and Off-Grid Solar Systems", dept: "REEN" },
-    { id: 9, title: "Design & Maintenance of Agrivoltaic Systems", dept: "REEN" },
-    { id: 10, title: "Valorization of Agri-Biomass & Organic Waste", dept: "REEN" },
-    { id: 11, title: "Energy Audit, Energy Conservation & Energy Efficiency in Agro-Industries", dept: "REEN" },
-    { id: 12, title: "Repair & Maintenance of Centrifugal & Submersible Pumps and Irrigation Networks", dept: "IDEN" },
-    { id: 13, title: "Installation & Maintenance of Automated Micro-Irrigation (Drip & Sprinkler) Systems", dept: "IDEN" },
-    { id: 14, title: "Application of Remote Sensing & GIS for Agricultural Water Management", dept: "SWCE" },
-    { id: 15, title: "Operation & Maintenance of Hydro-Meteorological Instruments & Weather Stations", dept: "SWCE" },
-    { id: 16, title: "Geophysical Survey & Investigations for Groundwater Exploration & Borewell Siting", dept: "IDEN" },
-    { id: 17, title: "Installation & Maintenance of Rooftop Rainwater Harvesting Systems", dept: "SWCE" },
-    { id: 18, title: "Operation & Maintenance of Soil and Water Conservation Structures (Check Dams & Bunds)", dept: "SWCE" },
-    { id: 19, title: "Construction, Management & Maintenance of Protected Cultivation Polyhouses", dept: "AEAS" },
-    { id: 20, title: "Agro-Processing Methods, Equipment Operation and Machinery Maintenance", dept: "PFE" },
-    { id: 21, title: "Operation & Management of Multi-Commodity Agro-Processing Centre (APC)", dept: "PFE" },
-    { id: 22, title: "Primary Processing, Value Addition & Cold Chain Logistics for Perishables", dept: "PFE" },
-    { id: 23, title: "Food Grain Godown, Silo Storage & Scientific Warehouse Management", dept: "PFE" },
-    { id: 24, title: "Post-Harvest Value Chain Management Including Traceability & Export Logistics", dept: "PFE" }
+    { id: 1, title: "Operation and maintenance of farm machinery", dept: "FMPE" },
+    { id: 2, title: "Repair and maintenance of tractors and power tillers", dept: "FMPE" },
+    { id: 3, title: "Management of agricultural machinery custom hiring and maintenance facilities", dept: "FMPE" },
+    { id: 4, title: "Fabrication, operation and maintenance of renewable energy devices", dept: "REEN" },
+    { id: 5, title: "Operation and maintenance of drones used for agricultural applications", dept: "AEBE" },
+    { id: 6, title: "Machine vision, sensors and sensors architecture", dept: "AEBE" },
+    { id: 7, title: "Design of solar PV system using softwares", dept: "REEN" },
+    { id: 8, title: "Installation and maintenance of on-grid and off-grid solar systems", dept: "REEN" },
+    { id: 9, title: "Design and maintenance of agri-voltaic systems", dept: "REEN" },
+    { id: 10, title: "Valorization of agri-biomass and organic waste", dept: "REEN" },
+    { id: 11, title: "Energy audit, energy conservation and energy efficiency", dept: "REEN" },
+    { id: 12, title: "Repair and maintenance of pumps and irrigation systems", dept: "IDEN" },
+    { id: 13, title: "Installation and maintenance of micro-irrigation systems", dept: "IDEN" },
+    { id: 14, title: "Application of remote sensing and GIS for agricultural water management", dept: "SWCE" },
+    { id: 15, title: "Operation and maintenance of hydro-meteorological instruments", dept: "SWCE" },
+    { id: 16, title: "Geophysical survey and investigations for groundwater exploration and installation of tube well / bore well", dept: "IDEN" },
+    { id: 17, title: "Installation and maintenance of roof top rain water harvesting systems", dept: "SWCE" },
+    { id: 18, title: "Operation and maintenance of soil conservation structures", dept: "SWCE" },
+    { id: 19, title: "Construction, management and maintenance of protected cultivation structures", dept: "AEAS" },
+    { id: 20, title: "Agro processing methods, equipment operation and maintenance", dept: "PFE" },
+    { id: 21, title: "Operation and management of multi-commodity agro-processing centre", dept: "PFE" },
+    { id: 22, title: "Primary processing and value addition and cold chain logistics", dept: "PFE" },
+    { id: 23, title: "Food grain godown and warehouse management (Post-harvest value chain management including logistics)", dept: "PFE" }
   ],
 
-  // Representative Elective Courses
+  // All 38 Official ICAR VI Deans' Elective Courses (Sem VIII)
   electiveCourses: [
-    { code: "EL-FM-01", title: "Tractor Ergonomics, Safety and Operator Workplace Design", dept: "FMPE", credits: "3(2+1)" },
-    { code: "EL-FM-02", title: "Design and Testing of Tillage & Sowing Machinery", dept: "FMPE", credits: "3(2+1)" },
-    { code: "EL-FM-03", title: "Autonomous Farm Vehicles & Robotics Architecture", dept: "FMPE", credits: "3(2+1)" },
-    { code: "EL-PF-01", title: "Extrusion Cooking and Functional Food Processing", dept: "PFE", credits: "3(2+1)" },
-    { code: "EL-PF-02", title: "Non-Thermal Food Preservation & Emerging Technologies", dept: "PFE", credits: "3(2+1)" },
-    { code: "EL-PF-03", title: "Spices, Condiments, Plantation & Medicinal Plant Processing", dept: "PFE", credits: "3(2+1)" },
-    { code: "EL-SW-01", title: "Micro-Irrigation Automation and Precision Fertigation", dept: "SWCE", credits: "3(2+1)" },
-    { code: "EL-SW-02", title: "Command Area Development and Participatory Water Management", dept: "IDEN", credits: "3(2+1)" },
-    { code: "EL-SW-03", title: "Soil Erosion Modeling & Watershed Decision Support Systems", dept: "SWCE", credits: "3(2+1)" },
-    { code: "EL-RE-01", title: "Biofuels, Bioethanol & Biorefinery Engineering", dept: "REEN", credits: "3(2+1)" },
-    { code: "EL-RE-02", title: "Waste-to-Energy and Industrial Cogeneration Systems", dept: "REEN", credits: "3(2+1)" },
-    { code: "EL-AI-01", title: "Internet of Things (IoT) & Smart Sensors in Agriculture", dept: "AEBE", credits: "3(2+1)" }
+    { code: "FMPE 411", title: "Mechanics of Tillage and Traction", dept: "FMPE", credits: "3(2+1)" },
+    { code: "FMPE 412", title: "Farm machinery Design and Production", dept: "FMPE", credits: "3(2+1)" },
+    { code: "FMPE 413", title: "Tractor Design and Testing", dept: "FMPE", credits: "3(2+1)" },
+    { code: "FMPE 414", title: "Hydraulic Drives and Controls", dept: "FMPE", credits: "3(2+1)" },
+    { code: "FMPE 415", title: "Human Engineering and Safety", dept: "FMPE", credits: "3(2+1)" },
+    { code: "FMPE 416", title: "Precision Agriculture and System Management", dept: "FMPE", credits: "3(2+1)" },
+    { code: "REEN 451", title: "Photovoltaic Technology and Systems", dept: "REEN", credits: "3(2+1)" },
+    { code: "REEN 452", title: "Wind Power Technology and Systems", dept: "REEN", credits: "3(2+1)" },
+    { code: "REEN 453", title: "Waste and by-Product Utilization", dept: "REEN", credits: "3(2+1)" },
+    { code: "SWCE 442", title: "Floods and Control Measures", dept: "SWCE", credits: "3(2+1)" },
+    { code: "SWCE 443", title: "Remote Sensing and GIS Applications", dept: "SWCE", credits: "3(2+1)" },
+    { code: "SWCE 444", title: "Information Technology for Land and Water Management", dept: "SWCE", credits: "3(2+1)" },
+    { code: "SWCE 445", title: "Wasteland Development", dept: "SWCE", credits: "3(2+1)" },
+    { code: "IDEN 432", title: "Minor Irrigation and Command area Development", dept: "IDEN", credits: "3(2+1)" },
+    { code: "IDEN 433", title: "Management of Canal Irrigation System", dept: "IDEN", credits: "3(2+1)" },
+    { code: "IDEN 434", title: "Water Quality and Management Measures", dept: "IDEN", credits: "3(2+1)" },
+    { code: "IDEN 435", title: "Landscape Irrigation Design and Management", dept: "IDEN", credits: "3(2+1)" },
+    { code: "IDEN 436", title: "Application of Plastics in Agriculture", dept: "IDEN", credits: "3(2+1)" },
+    { code: "PFEN 422", title: "Precision Farming Technologies for Protected Cultivation", dept: "PFE", credits: "3(2+1)" },
+    { code: "SWCE 446", title: "Environmental Engineering", dept: "SWCE", credits: "3(2+1)" },
+    { code: "PFEN 423", title: "Development of Processed Food Products", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 424", title: "Food Packaging Technology", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 425", title: "Food Plant and Equipment Design", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 426", title: "Emerging Technologies in Food Processing", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 427", title: "Processing of Livestock, Fish and Marine Products", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 428", title: "Food Business Management and Entrepreneurship Development", dept: "PFE", credits: "3(3+0)" },
+    { code: "AEBE 464", title: "MATLAB Programming", dept: "AEBE", credits: "3(1+2)" },
+    { code: "AEBE 465", title: "Python Programming", dept: "AEBE", credits: "3(1+2)" },
+    { code: "AEBE 466", title: "Artificial Intelligence", dept: "AEBE", credits: "3(2+1)" },
+    { code: "AEBE 467", title: "Advances in Automation and Robotics in Agriculture", dept: "AEBE", credits: "3(2+1)" },
+    { code: "AEBE 468", title: "Machine Learning", dept: "AEBE", credits: "3(2+1)" },
+    { code: "AEBE 469", title: "Operations Research", dept: "AEBE", credits: "3(3+0)" },
+    { code: "AEBE 470", title: "Mechatronics", dept: "AEBE", credits: "3(2+1)" },
+    { code: "PFEN 429", title: "Natural Fibres: Extraction and Properties", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 430", title: "Natural Fibre Applications in Agriculture", dept: "PFE", credits: "3(2+1)" },
+    { code: "PFEN 431", title: "Processing of Natural Fibres", dept: "PFE", credits: "3(2+1)" },
+    { code: "AEAS 472", title: "Agricultural Marketing and Trade", dept: "AEAS", credits: "3(2+1)" },
+    { code: "PFEN 432", title: "Seed Drying, Processing and Storage", dept: "PFE", credits: "3(2+1)" }
   ]
 };
 
@@ -237,31 +259,31 @@ export const pgProgramData = {
   degreeName: "Master of Technology [M.Tech. (Ag. Engg.)]",
   standard: "ICAR Post-Graduate Curriculum & ANGRAU Regulations",
   duration: "2 Years (4 Semesters)",
-  totalCredits: "70 Credits (Core: 24, Supporting: 6, Seminar: 2, Research Thesis: 30, Common: 5, Non-Gradial: 3)",
+  totalCredits: "55 Gradial Credits (Major: 20, Minor: 9, Supporting: 5, Seminar: 1, Research: 20) + 6 Compulsory Non-Credit Courses",
   branches: [
     {
       code: "FMPE",
       name: "M.Tech. in Farm Machinery and Power Engineering",
-      sanctionedIntake: "3 Seats / Year (+ 20% ICAR JRF Quota & International Student Provision)",
-      eligibility: "B.Tech. (Agri. Engg.) / B.E. (Agri. Engg.) with qualifying rank in ICAR AIEEA-PG (JRF) or ANGRAU PG entrance test.",
+      sanctionedIntake: "3 Seats (UG Curriculum Doc) / 5 Seats (2025–26 M.Tech SSR) + ICAR JRF Quota & International Provision",
+      eligibility: "B.Tech. (Agri. Engg.) with qualifying rank in ICAR JRF entrance examination.",
       focus: "Tractor dynamics, advanced ergonomics, simulation of tillage dynamics, precision seed metering, autonomous harvesters, vibration analysis, and patentable field innovations.",
-      researchLabs: "Tractor Dynamics Track, Ergonomics Lab, Tool Carrier Test Rig, Machinery Prototype Fabrication Complex."
+      researchLabs: "Farm Machinery Lab, Farm Power Lab, Ergonomics Lab, Soil Dynamics Lab, Advanced CNC Workshop."
     },
     {
       code: "PFE",
       name: "M.Tech. in Processing and Food Engineering",
-      sanctionedIntake: "5 Seats / Year (+ 20% ICAR JRF Quota & International Student Provision)",
-      eligibility: "B.Tech. in Agri. Engg. / Food Technology / Chemical Engg. with qualifying ICAR AIEEA-PG score.",
-      focus: "Drying kinetics, super-critical fluid extraction, modified atmosphere packaging (MAP), dairy plant engineering, grain silo aeration, cold-chain thermal modeling, and functional food development.",
-      researchLabs: "Multi-Commodity Pilot Processing Centre, Grain Quality Lab, Texture & Rheology Lab, Packaging Testing Center."
+      sanctionedIntake: "5 Seats / Year (+ ICAR JRF Quota & International Student Provision)",
+      eligibility: "B.Tech. in Agri. Engg. / Food Technology / Chemical Engg. with qualifying ICAR JRF score.",
+      focus: "Drying kinetics, super-critical fluid extraction, modified atmosphere packaging, dairy plant engineering, grain silo aeration, cold-chain thermal modeling, and functional food development.",
+      researchLabs: "Instrumentation Lab, Process Engineering Lab, Food Analysis Lab, Food Microbiology Lab, Environmental Control Lab, Extrusion Processing Lab."
     },
     {
       code: "SWE",
-      name: "M.Tech. in Soil and Water Engineering",
-      sanctionedIntake: "5 + 1* EWS Seats / Year (*On rotation basis) (+ 20% ICAR JRF Quota)",
-      eligibility: "B.Tech. (Agri. Engg.) / B.Tech. (Civil Engg.) with qualifying ICAR AIEEA-PG rank.",
-      focus: "Watershed hydrology simulation, automated sensor-based micro-irrigation, GIS/remote sensing drought modeling, groundwater recharge dynamics, pressurized pipe networks, and climate change impacts.",
-      researchLabs: "Remote Sensing & GIS GIS-Lab, Soil Physics Lab, Hydraulic Flume Rig, Automated Micro-Irrigation Research Station."
+      name: "M.Tech. in Soil and Water Conservation Engineering",
+      sanctionedIntake: "5 + 1* EWS Seats / Year (*On rotation basis) (+ ICAR JRF Quota & International Provision)",
+      eligibility: "B.Tech. (Agri. Engg.) / B.Tech. (Civil Engg.) with qualifying ICAR JRF rank.",
+      focus: "Watershed hydrology simulation, automated sensor-based micro-irrigation, GIS/remote sensing drought modeling, groundwater recharge dynamics, pressurized pipe networks, and hydroponics.",
+      researchLabs: "Field Irrigation Lab, Wells & Pumps Lab, Model Watershed Facility, SWCE Lab, Hydroponics Lab."
     }
   ]
 };
@@ -271,30 +293,30 @@ export const pgProgramData = {
 // ============================================================================
 export const phdProgramData = {
   degreeName: "Doctor of Philosophy [Ph.D. (Ag. Engg.)]",
-  standard: "ICAR National Doctoral Framework & ANGRAU Regulations",
-  duration: "3 Years (6 Semesters - extendable up to 5 Years)",
-  totalCredits: "75 Credits Minimum (15 Major + 8 Minor + 5 Supporting + 2 Seminar + 45 Research + 6 Compulsory Non-Credit)",
+  standard: "ICAR National Doctoral Framework (BSMA) & ANGRAU Regulations",
+  duration: "3 Years (6 Semesters - extendable per PG Regs)",
+  totalCredits: "75 Credits Minimum (15 Major + 8 Minor + 5 Supporting + 2 Seminar + 45 Research) + 6 Compulsory Non-Credit Courses",
   branches: [
     {
       code: "PHD-FMPE",
       name: "Ph.D. in Farm Machinery and Power Engineering",
-      sanctionedIntake: "2 Seats / Year (+ 20% ICAR SRF Quota & 1 In-Service ANGRAU Seat)",
-      eligibility: "M.Tech. in Farm Machinery and Power Engineering with minimum OGPA of 6.50/10.00 and ICAR AICE-JRF/SRF qualification.",
-      keyAreas: "Deep learning based robotic harvesters, variable rate fertilizer/pesticide applicator design, drone payload aerodynamics, electric tractors, and life cycle cost assessment."
+      sanctionedIntake: "2 Seats / Year (UG Doc Table 3) + ICAR SRF Quota (+ 1 Shared In-Service ANGRAU Seat Altogether)",
+      eligibility: "M.Tech. in Farm Machinery and Power Engineering with minimum OGPA of 6.50/10.00 and ICAR SRF + Interview.",
+      keyAreas: "Autonomous and remote-controlled farm machinery, precision planters and sprayers, soil dynamics, ergonomics, and tractor implement optimization."
     },
     {
       code: "PHD-PFE",
       name: "Ph.D. in Processing and Food Engineering",
-      sanctionedIntake: "1 Seat / Year (+ 20% ICAR SRF Quota & 1 In-Service ANGRAU Seat)",
-      eligibility: "M.Tech. in Processing and Food Engineering / Agricultural Process Engineering with minimum OGPA of 6.50/10.00.",
-      keyAreas: "Non-thermal pulsed electric field preservation, bio-nanocomposite packaging films, cold plasma treatment of grains, and continuous extrusion modeling."
+      sanctionedIntake: "1 Seat / Year + ICAR SRF Quota (+ 1 Shared In-Service ANGRAU Seat Altogether)",
+      eligibility: "M.Tech. in Processing and Food Engineering / Agricultural Process Engineering with minimum OGPA of 6.50/10.00 and ICAR SRF + Interview.",
+      keyAreas: "Refractive window and freeze drying kinetics, millet extrusion, thermal imaging quality evaluation, and modified atmosphere packaging."
     },
     {
       code: "PHD-SWE",
-      name: "Ph.D. in Soil and Water Engineering",
-      sanctionedIntake: "1 Seat / Year (+ 20% ICAR SRF Quota & 1 In-Service ANGRAU Seat)",
-      eligibility: "M.Tech. in Soil and Water Engineering / Irrigation and Drainage with minimum OGPA of 6.50/10.00.",
-      keyAreas: "Coupled surface-subsurface hydrologic modeling (SWAT, MODFLOW), satellite-based evapotranspiration mapping, saline aquifer management, and automated canal control."
+      name: "Ph.D. in Soil and Water Conservation Engineering",
+      sanctionedIntake: "1 Seat / Year + ICAR SRF Quota (+ 1 Shared In-Service ANGRAU Seat Altogether)",
+      eligibility: "M.Tech. in Soil and Water Engineering / Conservation with minimum OGPA of 6.50/10.00 and ICAR SRF + Interview.",
+      keyAreas: "Coupled surface-subsurface hydrologic modeling (SWAT, MODFLOW, HYDRUS-3D), hydroponics micro-environment optimization, flood inundation modeling, and command area automation."
     }
   ]
 };
@@ -305,7 +327,7 @@ export const phdProgramData = {
 export const examinationRegulationsData = {
   title: "Examinations – Evaluation System",
   authority: "ANGRAU Academic Regulations & Controller of Examinations",
-  attendanceRule: "Minimum 75% attendance in theory and practical classes separately is mandatory to appear for semester end examinations. Condonation up to 10% (i.e. between 65% and 74%) may be granted by the Associate Dean solely on valid medical grounds.",
+  attendanceRule: "Minimum 75% attendance in theory and practical classes separately is mandatory to appear for semester final examinations. Condonation up to 10% (i.e. minimum 65%) may be granted by the Associate Dean solely on valid medical grounds in case of indoor hospitalization.",
 
   // Undergraduate Programme: B.Tech (Ag Engg)
   ugEvaluation: {
@@ -360,7 +382,7 @@ export const examinationRegulationsData = {
         practicalMarks: 50
       },
       {
-        theoryItem: "Semester final examination of 3 hrs (external evaluation)",
+        theoryItem: "Semester final examination of 2 to 3 hrs duration (external evaluation)",
         theoryMarks: 50,
         practicalItem: "—",
         practicalMarks: "—"
@@ -410,17 +432,17 @@ export const examinationRegulationsData = {
   // Grading System (OGPA)
   gradingSystem: {
     scale: "10.00 Point Scale (OGPA - Overall Grade Point Average)",
-    passingGradePoint: "5.00 out of 10.00 for UG; 6.00 out of 10.00 for PG courses (6.50 OGPA for qualifying / degree award).",
+    passingGradePoint: "5.00 out of 10.00 for UG; 6.00 out of 10.00 for individual PG courses and minimum 6.50 OGPA required to pass / qualify in PG.",
     classifications: [
-      { ogpa: "≥ 8.00 (UG) / ≥ 8.50 (PG)", classification: "First Class with Distinction", honors: "Eligible for University Gold Medals & Merit Certificates" },
-      { ogpa: "7.00 – 7.99 (UG) / 8.00 – 8.49 (PG)", classification: "First Class", honors: "Standard Professional First Division" },
-      { ogpa: "6.00 – 6.99 (UG) / 6.50 – 7.99 (PG)", classification: "Second Class", honors: "Satisfactory Degree Completion" },
-      { ogpa: "5.00 – 5.99 (UG Only)", classification: "Pass Division (UG Only)", honors: "Minimum UG Passing Standard" },
-      { ogpa: "< 5.00 (UG) / < 6.00 (PG Course) / < 6.50 (PG Degree)", classification: "Fail / Ineligible for PG Degree", honors: "Must clear course or elevate OGPA per regulations" }
+      { ogpa: "≥ 8.00 (UG)", classification: "First Class with Distinction (UG)", honors: "Undergraduate Merit Distinction per UG Reg 10.2" },
+      { ogpa: "7.00 – 7.99 (UG)", classification: "First Class (UG)", honors: "Undergraduate First Division per UG Reg 10.2" },
+      { ogpa: "6.00 – 6.99 (UG)", classification: "Second Class (UG)", honors: "Undergraduate Second Division per UG Reg 10.2" },
+      { ogpa: "5.00 – 5.99 (UG)", classification: "Pass Division (UG)", honors: "Minimum UG Passing Standard (UG Reg 10.2)" },
+      { ogpa: "≥ 6.50 (PG) / 6.00 – 6.49 (PG Probation)", classification: "PG Pass / Scholastic Probation", honors: "PG Reg 13: < 6.50 in I Sem or < 6.00 in later semesters results in cancellation" }
     ]
   },
 
-  academicProbation: "A student who secures an OGPA of less than 5.00 at the end of any semester shall be placed on academic probation. Failure to overcome probation within the maximum permitted residency period will result in cancellation of admission."
+  academicProbation: "For Post-Graduate (M.Tech. & Ph.D.) students under PG Reg 13.2, securing a GPA/OGPA between 6.00 and 6.49 places the candidate on Scholastic Probation during the subsequent semester (failing 6.50 at end of I Semester or falling below 6.00 later leads to cancellation). Undergraduate students have no probation tier and must maintain a minimum 5.00 passing grade."
 };
 
 // ============================================================================
@@ -928,37 +950,36 @@ export const thesisGuidelinesData = {
   issuedBy: "Dean of Post Graduate Studies, ANGRAU, Lam, Guntur",
   
   physicalSpecs: {
-    paper: "Executive Bond paper (A4 size: 210 mm x 297 mm), 75 to 85 GSM, pure white.",
-    margins: "Left Margin: 4.0 cm (1.5 inches) for binding; Right Margin: 2.0 cm (0.8 inches); Top Margin: 2.0 cm; Bottom Margin: 2.0 cm.",
-    font: "Times New Roman. Main Body: 12 pt; Table content & footnotes: 10–11 pt; Chapter Titles: 14 pt bold UPPERCASE; Section Headings: 12 pt bold Title Case.",
-    spacing: "1.5 line spacing throughout main text. Single line spacing for Abstract, block quotations, and multi-line table headers.",
-    pagination: "Preliminary pages numbered with lower-case Roman numerals (i, ii, iii...) at bottom center. Main text numbered with Arabic numerals (1, 2, 3...) at top right corner, starting with Chapter I.",
-    bindingColor: "Maroon Rexin Hard-Bound Binding with golden embossed letters for Agricultural Engineering & Technology (Green for Agriculture; Blue for Community Science).",
-    copiesRequired: "Triplicate hardbound copies for submission (Central Library, Campus Library, Department Library) plus digital PDF on CD-ROM."
+    paper: "Executive bond white paper of A4 size (210 x 297 mm).",
+    margins: "Left side margin: 4 cm wide; Top, bottom, and right side margins: 2 cm wide.",
+    font: "Times New Roman font. Body characters: ≥ 12 pt (subscripts, superscripts & essential tables ≥ 8 pt); Title Page Title: 20 pt bold; Chapter Heading ('Chapter I'): 14 pt bold; Chapter Titles (ABSTRACT, INTRODUCTION, etc.): 18 pt caps bold; Second-level headings: 18 pt caps bold; Side headings: 14 pt bold; Run-on headings: 12 pt bold.",
+    spacing: "1.5 line spacing throughout typescript (except Abstract and footnotes/quotations in single line spacing).",
+    pagination: "Preliminary pages numbered with lower-case Roman numerals (i, ii, iii...) at bottom centre. Text and appendices numbered consecutively with Indo-Arabic numerals at the bottom right corner (approx. 2 cm from right edge).",
+    bindingColor: "Maroon Rexin Hard-Bound Binding with golden embossed letters for Agricultural Engineering & Technology (Green for Agriculture; Blue for Home/Community Science).",
+    copiesRequired: "Hard-bound thesis submitted in triplicate (three copies — one each for Central Library, Campus Library, and Department Library) along with CDs in PDF format."
   },
 
   arrangementOfParts: [
-    { seq: "1", part: "Title Page", desc: "Includes university emblem, exact title, student's full name, I.D. No., degree sought, department name, college name, and year of submission (as per Appendix A)." },
-    { seq: "2", part: "Declaration by Student", desc: "Formal declaration stating the thesis is an authentic record of original research carried out under the supervisor's guidance and has not been submitted elsewhere (Appendix B)." },
-    { seq: "3", part: "Certificate of Advisory Committee", desc: "Duly signed certificate by Chairperson, Co-Chairperson, Member, and Dean's Nominee approving the thesis submission (Appendix C)." },
-    { seq: "4", part: "Acknowledgements", desc: "Brief, dignified expression of gratitude to major guide, committee, laboratory assistants, funding agencies, and family." },
-    { seq: "5", part: "Table of Contents", desc: "Complete list of chapters, sections, sub-sections with corresponding starting page numbers." },
-    { seq: "6", part: "List of Tables & Figures", desc: "Separate tabular registers detailing Table number, exact title, and page number; followed by List of Figures / Plates / Charts." },
-    { seq: "7", part: "List of Symbols and Abbreviations", desc: "Alphabetical definitions of all mathematical notations, Greek letters, acronyms, and SI measurement units." },
-    { seq: "8", part: "Abstract", desc: "Concise summary of ~500 words, single spaced, summarizing background, objectives, methodology, key findings, and practical recommendations (English and Telugu translation optional)." },
-    { seq: "9", part: "Chapter I: Introduction", desc: "Statement of problem, socio-economic relevance, agrarian context, research hypotheses, and specific concise objectives." },
-    { seq: "10", part: "Chapter II: Review of Literature", desc: "Critical appraisal and synthesis of past national and international research, grouped chronologically or thematically." },
-    { seq: "11", part: "Chapter III: Material and Methods", desc: "Exhaustive description of experimental sites, climate, materials, fabrication tools, experimental design, instrumentation, calibration, and statistical analytical software." },
-    { seq: "12", part: "Chapter IV: Results and Discussion", desc: "Objective presentation of findings via tables and graphics, supported by rigorous scientific interpretation and comparison with cited literature." },
-    { seq: "13", part: "Chapter V: Summary and Conclusions", desc: "Salient findings of the study, technological breakthroughs, practical recommendations for farmers/industry, and suggested avenues for future investigations." },
-    { seq: "14", part: "Literature Cited (References)", desc: "Author-year system arranged alphabetically by senior author's surname. Hanging indent of 0.5 inch (1.27 cm). Strict conformance to ANGRAU citation format." },
-    { seq: "15", part: "Appendices", desc: "Raw observation tables, ANOVA calculations, instrument calibration charts, survey questionnaires, and copies of published research papers." }
+    { seq: "1", part: "Title Page", desc: "Includes university emblem (2.5 cm diameter), title in 20 pt bold CAPS, 'By' author name (16 pt bold), degree (18 pt bold), chairperson (14 pt bold), department, college & year (Appendices C & D)." },
+    { seq: "2", part: "Declaration", desc: "Author declaration specifying original research and prior published parts if any (Appendix-I for Master's, Appendix-J for Ph.D.)." },
+    { seq: "3", part: "Certificates", desc: "Certificates of approval by Chairperson of Advisory Committee (Appendix-E) and Advisory Committee Members (Appendix-F / Appendix-G)." },
+    { seq: "4", part: "Acknowledgements", desc: "Brief note for technical and financial (institutional only) assistance, not exceeding two pages; no nicknames, dedication statements, or paid services." },
+    { seq: "5", part: "List of Contents", desc: "Chapter titles, literature cited, and appendices with starting page numbers in sequence (Appendix-H)." },
+    { seq: "6", part: "List of Tables & Illustrations", desc: "Separate lists of tables and illustrations (photographs, maps, graphs, diagrams) giving exact captions and page numbers." },
+    { seq: "7", part: "Abbreviations & Abstract", desc: "Key to abbreviations/acronyms followed by a condensed ~500-word Abstract in single line spacing." },
+    { seq: "8", part: "Chapter I: Introduction", desc: "States lacunae, background, purpose, and investigation objectives clearly (without classifying them as general and specific objectives)." },
+    { seq: "9", part: "Chapter II: Review of Literature", desc: "Critical appraisal of published / thesis literature cited using the Author-Year system (Section 5.5, Model in Appendix-L)." },
+    { seq: "10", part: "Chapter III: Material and Methods", desc: "Techniques, statistical tools, agroeconomic/study-area descriptions, methodological modifications, and uniform crop names." },
+    { seq: "11", part: "Chapter IV: Results and Discussion", desc: "Statistically analysed experimental data interpreted clearly establishing cause-effect relationships without duplicating table and figure data." },
+    { seq: "12", part: "Chapter V: Summary and Conclusions", desc: "Brief summary of work carried out, logical conclusions from Results & Discussion, and lucid scope for future work (no dedication permitted)." },
+    { seq: "13", part: "Literature Cited", desc: "Alphabetical list of all works referred in text/appendices; first line flush left with continuation lines indented at 5th letter space (Appendix-M). Index omitted." },
+    { seq: "14", part: "Appendices", desc: "Supporting material (Appendix A, B, etc.) following Literature Cited; Ph.D. theses enclose one published research article from research work as an appendix." }
   ],
 
   citationExamples: {
-    journalArticle: "Rao, P.V.K., Reddy, B.S., and Baig, M.S. 2023. Energy audit and optimization of paddy combine harvesters in coastal Andhra Pradesh. Journal of Agricultural Engineering (India). 60(2): 112–124.",
-    book: "Michael, A.M. 2008. Irrigation: Theory and Practice. Second Edition. Vikas Publishing House Pvt. Ltd., New Delhi. pp. 450–475.",
-    bulletinOrGovt: "ICAR. 2024. Guidelines and Course Outlines of B.Tech (Ag. Engg.) as per VI Deans' Committee. Indian Council of Agricultural Research, New Delhi. pp. 1–180."
+    journalArticle: "Satyanarayana, T.V and Boonstra, J. 2007. Sub-Surface Drainage Pilot Areas Experiences in Three Irrigated Project Commands of Andhra Pradesh in India. Irrigation and Drainage. 56: 245-252.",
+    book: "Agrawal, R.L. 1980. Seed Technology. Oxford & IBH Publishing Co. Pvt. Ltd., New Delhi. 165-176.",
+    bulletinOrGovt: "Planning Commission, GOI, New Delhi. 2007. Report of the Working Group on Horticulture, Plantation Crops and Organic Farming for the XI Five-year Plan. 210-223."
   }
 };
 
@@ -969,59 +990,59 @@ export const antiPlagiarismPolicyData = {
   title: "ANGRAU Anti-Plagiarism Regulations & Academic Integrity Policy",
   resolutionNo: "Resolution No. 2920 of the 101st Meeting of the Academic Council",
   regulatoryCompliance: "University Grants Commission (Promotion of Academic Integrity and Prevention of Plagiarism in Higher Educational Institutions) Regulations, 2018",
-  effectiveDate: "Applicable to all Master's Theses, Doctoral Dissertations, Project Reports, and Research Publications across ANGRAU constituent colleges.",
+  effectiveDate: "Applies to synopsis proposals from I Semester of AY 2019–20 and final theses/dissertations/project reports submitted after 30th June, 2019.",
   
-  similarityLimit: "Maximum Permissible Similarity Index: <= 10%",
-  softwareUsed: "URKUND / Turnitin plagiarism detection tool through INFLIBNET Centre.",
+  similarityLimit: "Maximum Permissible Similarity Index: ≤ 10%",
+  softwareUsed: "University-prescribed plagiarism detection software (verified at both synopsis and final submission stages; PDF report signed by Student, Major Advisor, and Head of Department).",
 
   permissibleExclusions: [
-    "All quoted work reproduced with all necessary permissions and/or proper scholarly attribution.",
-    "All references, literature cited, bibliography, table of contents, preface, acknowledgements, and title page.",
-    "Generic terms, common agrarian laws, standard mathematical symbols, equations, scientific nomenclature, and well-established statistical equations.",
-    "Common knowledge or coincidental matches up to 14 consecutive words."
+    "All quoted works with all necessary permission and/or attributions.",
+    "All references, bibliography, table of contents, preface, definitions, and acknowledgments.",
+    "All generic terms, laws, standard symbols, and standard equations.",
+    "Common knowledge or coincidental matches up to 14 consecutive words (research work judged on original abstract, summary, hypothesis, observations, results, conclusion, and recommendations)."
   ],
 
   penaltyLevels: [
     {
       level: "Level 0",
       range: "Similarities up to 10%",
-      label: "Permissible (Minor Similarity)",
-      studentPenalty: "No penalty. Eligible for certificate of originality and formal thesis evaluation.",
-      facultyPenalty: "No action required."
+      label: "Permissible (No Penalty)",
+      studentPenalty: "Permissible — no penalty. Eligible for submission with signed similarity report.",
+      facultyPenalty: "Permissible — no penalty."
     },
     {
       level: "Level 1",
       range: "Similarities above 10% to 40%",
-      label: "Low Level Plagiarism",
-      studentPenalty: "Student shall be asked to revise the script and resubmit within a period not exceeding 6 months. Defense viva-voce is deferred.",
-      facultyPenalty: "Manuscript must be withdrawn immediately from publisher."
+      label: "Level 1 Plagiarism",
+      studentPenalty: "Student shall be asked to submit a revised script within a stipulated time period not exceeding 6 months.",
+      facultyPenalty: "Shall be asked to withdraw manuscript."
     },
     {
       level: "Level 2",
       range: "Similarities above 40% to 60%",
-      label: "Moderate Level Plagiarism",
-      studentPenalty: "Debarred from submitting revised thesis for a period of one (1) full year. Loss of academic semester.",
-      facultyPenalty: "Manuscript withdrawn, denial of one annual increment, and barred from supervising any M.Tech/Ph.D student for two (2) years."
+      label: "Level 2 Plagiarism",
+      studentPenalty: "Student shall be debarred from submitting a revised script within a stipulated time period of one year.",
+      facultyPenalty: "Shall be asked to withdraw manuscript, denied a right to one annual increment, and shall not be allowed to supervise any new Master's, M.Phil., or Ph.D. student/scholar for a period of three years."
     },
     {
       level: "Level 3",
       range: "Similarities above 60%",
-      label: "Severe Academic Fraud",
-      studentPenalty: "Registration for the degree programme shall be CANCELLED permanently. Expulsion from the university.",
-      facultyPenalty: "Manuscript withdrawn, denial of two successive increments, barred from supervision for 3 years; repeat offense leads to dismissal from service."
+      label: "Level 3 Plagiarism",
+      studentPenalty: "Student registration for that programme shall be cancelled.",
+      facultyPenalty: "Shall be asked to withdraw manuscript, denied two successive annual increments, barred from supervision for 3 years; repeat Level 3 offense leads to disciplinary action including suspension/termination per service rules."
     }
   ],
 
   integrityCommittees: [
     {
       panel: "DAIP (Departmental Academic Integrity Panel)",
-      composition: "Head of the Department (Chairperson), Senior Faculty Member, Nominee from another department.",
-      mandate: "Conducts initial plagiarism screening on synopsis and thesis drafts; assesses similarity reports generated by plagiarism detection software."
+      composition: "Departmental academic integrity screening authority under ANGRAU Res. No. 2920.",
+      mandate: "Receives plagiarism complaints with appropriate proof, investigates the matter at departmental level, and submits recommendations to the IAIP."
     },
     {
       panel: "IAIP (Institutional Academic Integrity Panel)",
-      composition: "Dean of Post Graduate Studies (Chairperson), Senior Professor nominated by Vice-Chancellor, External Domain Expert, University Librarian.",
-      mandate: "Apex appellate authority for investigating academic integrity violations, hearing appeals, and recommending statutory penalties to the Vice-Chancellor."
+      composition: "Institutional academic integrity authority constituted by the University under UGC 2018 / Res. No. 2920.",
+      mandate: "Investigates plagiarism cases including suo motu and examiner findings, recommends statutory penalties, and handles complaints or abeyance recommendations for Head/University approval."
     }
   ]
 };

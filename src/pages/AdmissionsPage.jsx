@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PageBanner from '../components/PageBanner';
+import Admissions from '../components/Admissions';
 import { courseIntakeTables, consolidatedAllBranchesTable } from '../data/academicsData';
 import {
   admissionCriteriaUG,
@@ -44,7 +45,7 @@ export default function AdmissionsPage() {
   const faqs = [
     {
       q: "What is the primary entrance qualification and seat distribution for B.Tech in Agricultural Engineering?",
-      a: "Admissions into First Year B. Tech. (Agricultural Engineering) are conducted through the state-level AP EAPCET (formerly EAMCET) through centralized counseling by APSCHE, Government of Andhra Pradesh (G.O.Ms.No.184, dt 20-08-1993). Out of 60 approved base seats, 60% (36 seats) are filled through the AP EAPCET Convener quota on merit and reservation norms, and 40% (24 seats) are allotted under the Farmers' Quota. Over and above regular seats, 20% supernumerary seats (12 seats) are filled via ICAR-CUET (UG), 10% under EWS quota (6 seats), and 15% (9 seats) for Diploma holders via AP ECET, with Official UG Table 1 listing a total sanctioned capacity of 88 seats per year (61 + 12 + 6 + 9)."
+      a: "Admissions into First Year B. Tech. (Agricultural Engineering) are conducted through the state-level AP EAPCET (formerly EAMCET) through centralized counseling by APSCHE, Government of Andhra Pradesh (G.O.Ms.No.184, dt 20-08-1993). Out of 60 approved base seats, 60% (36 seats) are filled through the AP EAPCET Convener quota on merit and reservation norms, and 40% (24 seats) are allotted under the Farmers' Quota. Over and above regular seats, 20% supernumerary seats (12 seats) are filled via ICAR-CUET (UG), 10% under EWS quota (6 seats), and 15% (9 seats) for Diploma holders via AP ECET — totaling 87 annual seats (note: UG Table 1 source print reads 61 base / 88 total)."
     },
     {
       q: "What are the age limits prescribed for B.Tech. admission?",
@@ -246,7 +247,7 @@ export default function AdmissionsPage() {
                       Lateral Entry into II Year – Additional 15%
                     </h4>
                     <p className="text-xs text-slate-700 mt-1">
-                      Conducted via AP ECET by APSCHE, Government of Andhra Pradesh (<strong>9 Seats</strong> over & above 61).
+                      Conducted via AP ECET by APSCHE, Government of Andhra Pradesh (<strong>9 Seats</strong> over & above 60 regular seats; Table 1 prints 61).
                     </p>
                   </div>
                 </div>
@@ -373,7 +374,7 @@ export default function AdmissionsPage() {
               }`}
             >
               <Table className={`w-4 h-4 ${activeMatrixTab === 'all' ? 'text-[#f5c84c]' : 'text-slate-700'}`} />
-              <span>All Branches Matrix (106 Seats)</span>
+              <span>All Branches Matrix (105+1* Seats)</span>
             </button>
             <button
               type="button"
@@ -383,7 +384,7 @@ export default function AdmissionsPage() {
               }`}
             >
               <GraduationCap className={`w-4 h-4 ${activeMatrixTab === 'ug' ? 'text-[#f5c84c]' : 'text-slate-700'}`} />
-              <span>Under Graduate (B.Tech - 88)</span>
+              <span>Under Graduate (B.Tech - 87)</span>
             </button>
             <button
               type="button"
@@ -403,7 +404,7 @@ export default function AdmissionsPage() {
               }`}
             >
               <Users className={`w-4 h-4 ${activeMatrixTab === 'phd' ? 'text-[#f5c84c]' : 'text-slate-700'}`} />
-              <span>Doctoral (Ph.D. - 4)</span>
+              <span>Doctoral (Ph.D. - 4 + 1*)</span>
             </button>
           </div>
 
@@ -509,9 +510,9 @@ export default function AdmissionsPage() {
                           Sub-Totals by Degree Level:
                         </td>
                         <td colSpan={2} className="py-2.5 px-4 text-xs space-y-0.5">
-                          <div>Undergraduate (UG): <strong>88 Seats</strong></div>
+                          <div>Undergraduate (UG): <strong>87 Seats</strong> <span className="text-[10px] text-slate-500">(Table 1 print: 88)</span></div>
                           <div>Postgraduate (PG): <strong>13 + 1* EWS (14 Seats)</strong></div>
-                          <div>Doctoral (Ph.D.): <strong>4 Seats</strong></div>
+                          <div>Doctoral (Ph.D.): <strong>4 Regular (+1 In-Service Altogether)</strong></div>
                         </td>
                       </tr>
 
@@ -525,11 +526,11 @@ export default function AdmissionsPage() {
                         </td>
                         <td className="py-4 px-3 text-center text-slate-700">All Semesters</td>
                         <td className="py-4 px-4 text-xs text-[#854d0e] font-bold">
-                          88 UG (61 Base + 12 ICAR + 6 EWS + 9 Lateral) + 14 PG + 4 Ph.D.
+                          87 UG (60 Base + 12 ICAR + 6 EWS + 9 Lateral) + 14 PG + 4 Ph.D. (+1 In-Service)
                         </td>
                         <td className="py-4 px-3 text-center">
                           <span className="inline-block bg-[#854d0e] text-white font-extrabold text-xs px-3 py-1 rounded-md shadow-sm">
-                            106 Seats
+                            105+1* Seats
                           </span>
                         </td>
                         <td className="py-4 px-4 text-xs text-slate-700">
@@ -556,7 +557,7 @@ export default function AdmissionsPage() {
                   </h3>
                 </div>
                 <span className="badge badge-gold font-bold text-xs self-start sm:self-auto">
-                  Total Annual Intake: 88 Seats
+                  Total Annual Intake: 87 Seats
                 </span>
               </div>
 
@@ -665,7 +666,7 @@ export default function AdmissionsPage() {
                   </h3>
                 </div>
                 <span className="badge badge-gold font-bold text-xs self-start sm:self-auto">
-                  Total Intake: 4 Regular Seats (+ ICAR & In-Service)
+                  Total Intake: 4 Regular Seats (+ ICAR & 1 Shared In-Service Altogether)
                 </span>
               </div>
 
@@ -1125,7 +1126,7 @@ export default function AdmissionsPage() {
                     </div>
                     <div className="flex items-center gap-1.5 p-2 bg-white rounded border border-slate-200">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Gigabit Internet / Wi-Fi</span>
+                      <span>40 MBPS Internet / Wi-Fi</span>
                     </div>
                     <div className="flex items-center gap-1.5 p-2 bg-white rounded border border-slate-200">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -1234,6 +1235,11 @@ export default function AdmissionsPage() {
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 9: ADMISSIONS & COUNSELING ENQUIRY DESK
+          ───────────────────────────────────────────────────────────── */}
+      <Admissions isModal={false} />
     </div>
   );
 }

@@ -44,7 +44,7 @@ export const noticesData = [
     category: "Academic",
     isNew: false,
     summary: "Central Library facility and digital e-resource lab will remain open until 9:00 PM for all registered students during preparation period.",
-    content: "In view of upcoming mid-term and semester examinations, the Central Library will operate with extended hours. Students can access CeRA, IEEE, and ICAR agricultural research databases throughout the extended period.",
+    content: "In view of upcoming mid-term and semester examinations, the Central Library will operate with extended hours. Students can access CeRA and ICAR agricultural research databases (Krishikosh, e-Granth) throughout the extended period.",
     attachmentName: "Library_Extended_Timings_Notification.pdf",
     attachmentSize: "180 KB"
   },

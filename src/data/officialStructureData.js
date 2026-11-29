@@ -25,7 +25,7 @@ export const officialStructureData = {
     bgImage: "/images/campus_hero.jpg",
     highlights: [
       { count: "6", label: "Core Academic Departments", note: "Specialized Disciplines" },
-      { count: "1,046", label: "Total Graduates", note: "Graduated Agro-Engineers" },
+      { count: "1,415", label: "Total Graduates", note: "UG Alumni (1983–2025 SSR)" },
       { count: "25", label: "Campus Green Acreage", note: "9.51 Hectares on NH-216" },
       { count: "2026–31", label: "ICAR Accreditation", note: "NAEAB Grade 'A' (3.01)" },
     ]
@@ -257,14 +257,14 @@ export const officialStructureData = {
       },
       content: [
         "Acharya N.G. Ranga Agricultural University (earlier Andhra Pradesh Agricultural University) started a 4-year B.Tech (Agril. Engg.) Degree Programme in the Department of Agricultural Engineering, Agricultural College, Bapatla from the academic year 1983-84 considering the demand for Agricultural Engineering graduates in this state. The college was shifted to its new campus on NH-216 on Karlapalem road in May 1994. The foundation stone for construction of the building complex was laid by Dr. N.T. Rama Rao, the then Hon’ble Chief Minister of Andhra Pradesh on 24-02-1988 and was inaugurated in the new premises on 5-5-1994 by Sri K. Jana Reddy, the then Hon’ble Minister for Agriculture of Andhra Pradesh.",
-        "The college holds the unique distinction of being the only college offering B.Tech (Agril. Engg.) degree in Andhra Pradesh State till 2008. The annual intake of students into the degree programme was only 20 in the initial year 1983-84 and later was raised to 61 in subsequent years. Admissions are conducted through AP EAPCET by the Government of Andhra Pradesh and also through the UG-level ICAR examination. Furthermore, there is an additional quota of ICAR (20%) and a 15% quota through lateral entry for diploma students in agricultural engineering.",
-        "After shifting to the new campus, the College expanded rapidly both academically and physically. Many infrastructural facilities were added in terms of buildings and equipment for improving academic status in agricultural engineering. The College celebrated its Silver Jubilee in the year 2008 during which a silver jubilee building was constructed for a spacious digital library, book library, and two classrooms. This college was accredited by the Indian Council of Agricultural Research (ICAR), New Delhi during 1999-2000 in the first phase itself based on ICAR's Review Team Report and during subsequent phases as well. The latest accreditation of ICAR for this College is for 2021-2026.",
+        "The college holds the unique distinction of being the only college offering B.Tech (Agril. Engg.) degree in Andhra Pradesh State till 2008. The annual intake of students into the degree programme was 20 in the initial year 1983-84 and was subsequently raised to 60 regular seats (36 Convener + 24 Farmers' Quota; UG Table 1 source prints 61). Admissions are conducted through AP EAPCET by the Government of Andhra Pradesh and also through the UG-level ICAR examination. Over and above regular intake, 20% seats are allotted under the ICAR quota, 10% under EWS, and 15% via AP ECET lateral entry for Agricultural Engineering diploma holders.",
+        "After shifting to the new campus, the College expanded rapidly both academically and physically. Many infrastructural facilities were added in terms of buildings and equipment for improving academic status in agricultural engineering. The College celebrated its Silver Jubilee in the year 2008 during which a Silver Jubilee Building was constructed housing a spacious digital library, book library, and two classrooms. This college was accredited by the Indian Council of Agricultural Research (ICAR), New Delhi during 1999-2000 in the first phase itself based on ICAR's Review Team Report and during subsequent phases as well. Following the 2021–2026 accreditation cycle (Grade 'B', Score 2.92), ICAR NAEAB approved accreditation for 2026–2031 (w.e.f. 28.03.2026 to 27.03.2031) with Grade 'A' (Score 3.01).",
         "The College was under the Faculty of Agriculture until 2010 when a new Faculty of Agricultural Engineering and Technology was established by the University as per the provisions of the University Act. The College was renamed as Dr N.T.R. College of Agricultural Engineering (Dr NTRCAE) in the year 2018 in memory of Late Dr N.T. Rama Rao, the then Chief Minister of combined Andhra Pradesh who laid the foundation stone for the College building.",
-        "Today, the Dr. NTR College of Agricultural Engineering (CAE) is widely recognized as the Center for Academic Excellence (CAE) in quality education, need-based research, and transfer of technology to farmers for improving farm production. The lush green campus is spread over 25 acres (9.51 ha) with an infrastructure ranked among the best in the country and accredited by ICAR. The courses being offered are based on ICAR’s V Deans’ Committee recommended syllabus to gear up towards equipping students to meet challenges faced by the agricultural sector.",
-        "The driving force behind the high level of academic excellence and quality education is the dedicated team of over twenty core faculty drawn from different specializations. A total of 1,046 students have completed graduation from the College so far."
+        "Today, the Dr. NTR College of Agricultural Engineering (CAE) is widely recognized as the Center for Academic Excellence (CAE) in quality education, need-based research, and transfer of technology to farmers for improving farm production. The lush green campus spans 25 acres (9.51 ha in land use records) with infrastructure ranked among the best in the country and accredited by ICAR. Undergraduate courses follow the ICAR VI Deans’ Committee NEP-2020 curriculum (upgraded from V Deans’ syllabus).",
+        "The driving force behind the high level of academic excellence and quality education is the dedicated team of core faculty drawn from specialized agricultural engineering disciplines. According to the 2025–26 Self-Study Report, 1,415 B.Tech. students have graduated from the College (up from the earlier historical baseline of 1,046)."
       ],
-      totalGraduates: 1046,
-      currentIntake: 61,
+      totalGraduates: 1415,
+      currentIntake: 60,
       campusAcreage: "25 Acres (9.51 Hectares)",
       coreFacultyCount: "20+",
       coreDepartments: [
@@ -292,9 +292,10 @@ export const officialStructureData = {
       buildingComplex: [
         { name: "Visvesvaraya Bhavan & ELP Building", area: "0.69 acre", role: "Main Administrative Chambers & Experiential Learning Modules" },
         { name: "Dr. M.V. Rao Block", area: "0.25 acres", role: "Workshops and Advanced Laboratory Complex" },
+        { name: "Silver Jubilee Building (2008)", area: "Campus Block", role: "Digital Library, Book Library & Two Classrooms" },
         { name: "Boys Hostel", area: "0.64 acres", role: "Residential Student Hostels & Mess Facilities" },
         { name: "Girls Hostel", area: "0.34 acres", role: "Women's Residential Hostel & Amenities" },
-        { name: "Play grounds", area: "12.50 acres", role: "Multi-Sport Grounds with Cricket Pitch, Basketball Court & Helipad" },
+        { name: "Play grounds", area: "12.50 acres", role: "Multi-Sport Grounds with Cricket Pitch, Football Ground, Volleyball & Basketball Courts" },
         { name: "Experimental plots & Fields", area: "10.58 acres", role: "Trial Cultivation Plots, Irrigation Labs & Field Demonstration Bays" }
       ],
       milestones: [
@@ -305,7 +306,8 @@ export const officialStructureData = {
         { year: "2008", event: "Silver Jubilee celebrations; construction of Silver Jubilee building housing digital library, book library, and two classrooms." },
         { year: "2010", event: "Transfer from Faculty of Agriculture to the newly established Faculty of Agricultural Engineering and Technology under the University Act." },
         { year: "2018", event: "Renamed as Dr. N.T.R. College of Agricultural Engineering (Dr NTRCAE) in memory of Late Dr. N.T. Rama Rao." },
-        { year: "2021-2026", event: "Latest institutional accreditation conferred by ICAR, New Delhi." }
+        { year: "2021-2026", event: "Accredited by ICAR with Grade 'B' (Score 2.92, valid 28.03.2021 to 27.03.2026)." },
+        { year: "2026-2031", event: "Approved by ICAR NAEAB (44th Meeting, 25-10-2026) with Grade 'A' (Score 3.01) w.e.f. 28.03.2026 to 27.03.2031." }
       ]
     },
     visionMandate: {
@@ -316,7 +318,7 @@ export const officialStructureData = {
         "To serve the farming community and enhance their quality of life through excellence in agricultural engineering education.",
         "To conduct need-based applied research addressing farm mechanization, water management, post-harvest processing, and agro-energy challenges.",
         "To develop and transfer affordable, climate-resilient agricultural technologies directly to farmers for improving farm production.",
-        "To equip students through ICAR V Deans’ Committee recommended syllabus with academic rigor to meet national and global agricultural challenges."
+        "To equip students through ICAR VI Deans’ Committee recommended syllabus (upgraded from V Deans') with academic rigor to meet national and global agricultural challenges."
       ]
     },
     orgStructure: {
@@ -395,7 +397,7 @@ export const officialStructureData = {
           type: "Official Government Gazette Notification",
           date: "Official Record",
           authority: "Government of Andhra Pradesh & ANGRAU Registrar",
-          summary: "Official Gazette Notification declaring the establishment, faculty status, and statutory institutional governance of Dr. NTR College of Agricultural Engineering under the University Act.",
+          summary: "Gazette Notification record referencing the establishment, faculty transfer (2010), and naming of Dr. NTR College of Agricultural Engineering (G.O. Ms. No. 182 / G.O. Ms. No. 30 dated 19-02-2019 in SSR; placeholder PDF currently filed pending official scanned Gazette copy).",
           docName: "Gazette_Notification_Dr_NTRCAE.pdf",
           fileUrl: "/documents/accreditation/Gazette_Notification_Dr_NTRCAE.pdf",
           fileSize: "1.7 KB"
@@ -405,11 +407,11 @@ export const officialStructureData = {
           order: 4,
           tag: "<SELF STUDY REPORT OF COLLEGE>",
           title: "SELF STUDY REPORT OF COLLEGE",
-          refNo: "ICAR/NAEAB/SSR/COLLEGE/2021-26",
+          refNo: "ICAR/NAEAB/SSR/COLLEGE/2026-31",
           type: "Institutional Self Study Report (SSR)",
-          date: "Cycle 2021–2026",
+          date: "Cycle 2026–2031 (Submitted 2025–26)",
           authority: "Internal Quality Assurance Cell & Associate Dean",
-          summary: "Comprehensive Institutional Self Study Report of Dr. NTR College of Agricultural Engineering, Bapatla (169 pages) submitted to the National Agricultural Education Accreditation Board (NAEAB), ICAR, New Delhi, detailing campus infrastructure, academic departments, faculty profiles, central instrumentation, and accreditation compliances.",
+          summary: "Comprehensive Institutional Self Study Report of Dr. NTR College of Agricultural Engineering, Bapatla (169 pages, 2025–26 submission for 2026–2031 NAEAB accreditation) detailing campus infrastructure, academic departments, faculty profiles, central instrumentation, and placements.",
           docName: "Self_Study_Report_College_DrNTRCAE.pdf",
           fileUrl: "/documents/accreditation/Self_Study_Report_College_DrNTRCAE.pdf",
           fileSize: "7.5 MB"
@@ -419,11 +421,11 @@ export const officialStructureData = {
           order: 5,
           tag: "<SELF STUDY REPORT OF B.TECH (AG ENGG)>",
           title: "SELF STUDY REPORT OF B.TECH (AG ENGG)",
-          refNo: "ICAR/SSR/BTECH-AGENGG/2021-26",
+          refNo: "ICAR/SSR/BTECH-AGENGG/2026-31",
           type: "Undergraduate Program Self Study Report",
-          date: "Cycle 2021–2026",
+          date: "Cycle 2026–2031 (Submitted 2025–26)",
           authority: "Board of Studies & Undergraduate Academic Committee",
-          summary: "Program-level Self Study Report for 4-Year B.Tech (Agricultural Engineering) evaluating teaching-learning standards, ICAR V Deans' Committee syllabi, laboratories, student-teacher ratio, and outcome metrics.",
+          summary: "Program-level Self Study Report for 4-Year B.Tech (Agricultural Engineering) (filed identically with the 169-page institutional SSR) evaluating teaching-learning standards, ICAR curricula, laboratories, student-teacher ratio, and outcome metrics.",
           docName: "Self_Study_Report_BTech_AgEngg.pdf",
           fileUrl: "/documents/accreditation/Self_Study_Report_BTech_AgEngg.pdf",
           fileSize: "7.5 MB"
@@ -433,11 +435,11 @@ export const officialStructureData = {
           order: 6,
           tag: "<SELF STUDY REPORT OF M.TECH (AG ENGG)>",
           title: "SELF STUDY REPORT OF M.TECH (AG ENGG)",
-          refNo: "ICAR/SSR/MTECH-AGENGG/2021-26",
+          refNo: "ICAR/SSR/MTECH-FMPE/2026-31",
           type: "Postgraduate Program Self Study Report",
-          date: "Cycle 2021–2026",
-          authority: "Postgraduate Academic Committee & Heads of Departments",
-          summary: "Comprehensive Self Study Report for 2-Year M.Tech (Agricultural Engineering) across specialized disciplines including Farm Machinery & Power, Soil & Water Conservation, and Processing & Food Engineering.",
+          date: "Cycle 2026–2031 (Submitted 2025–26)",
+          authority: "Postgraduate Academic Committee & Dept. of FMPE",
+          summary: "Postgraduate Self Study Report (53 pages) specifically covering M.Tech. (Agricultural Engineering) in the Department of Farm Machinery & Power Engineering (FMPE), submitted for the 2026–2031 accreditation cycle.",
           docName: "Self_Study_Report_MTech_AgEngg.pdf",
           fileUrl: "/documents/accreditation/Self_Study_Report_MTech_AgEngg.pdf",
           fileSize: "2.3 MB"
@@ -447,9 +449,9 @@ export const officialStructureData = {
           order: 7,
           tag: "<SELF STUDY OF PH.D. (AG ENGG)>",
           title: "SELF STUDY OF PH.D. (AG ENGG)",
-          refNo: "ICAR/SSR/PHD-AGENGG/2021-26",
+          refNo: "ICAR/SSR/PHD-AGENGG/2026-31",
           type: "Doctoral Research Program Self Study Report",
-          date: "Cycle 2021–2026",
+          date: "Cycle 2026–2031 (Submitted 2025–26)",
           authority: "Dean of Post Graduate Studies & Doctoral Research Committee",
           summary: "Self Study Report for Ph.D. in Agricultural Engineering documenting research infrastructure, advanced laboratory facilities, peer-reviewed publications, patent disclosures, and doctoral scholar fellowships across Farm Machinery & Power Engineering (FMPE), Processing & Food Engineering (PFE), and Soil & Water Conservation Engineering (SWCE).",
           docName: "Self_Study_Report_PhD_FMPE.pdf",
@@ -513,6 +515,32 @@ export const officialStructureData = {
           responsibilities: "Supervises M.Tech, M.Sc., and Ph.D. dissertation evaluations and university doctoral fellowships.",
           email: "dean.pgs@angrau.ac.in",
           photo: null
+        },
+        {
+          name: "Dr. A. Mani",
+          designation: "Registrar (I/c), ANGRAU",
+          qualification: "Ph.D. (IIT Delhi), M.Tech. (IARI, New Delhi)",
+          responsibilities: "Statutory University Officer overseeing correspondence, University records, Board & Academic Council meetings, elections, degree registration, and campus administration. Expertise in water management, hydrological modelling, RS & GIS (65 journal articles, 30 conference papers); formerly Dean of Agricultural Engineering & Technology & Associate Dean, Dr. NTR CAE Bapatla.",
+          phone: "0863-2347101",
+          email: "registrar@angrau.ac.in",
+          photo: "/images/administration/dr_a_mani.webp"
+        },
+        {
+          name: "Dr. D. Mohan Reddy",
+          designation: "Controller of Examinations (I/c), ANGRAU",
+          qualification: "Post Doctoral Fellow in Genomics (National University of Singapore)",
+          responsibilities: "Oversees UG online admissions, academic calendars, question paper sourcing, mid-semester and final practical/theory examinations, spot valuation, GPA/marks statements, transcripts, and convocations. Expertise in Genetics & Plant Breeding, Biotechnology & Genomics (211 journal papers, 35 conference papers).",
+          email: "coe@angrau.ac.in",
+          photo: "/images/administration/dr_d_mohan_reddy.webp"
+        },
+        {
+          name: "Dr. D. Sampath Kumar",
+          designation: "Dean of Student Affairs (I/c) & Senior Professor (Agronomy), ANGRAU",
+          qualification: "Senior Professor (Agronomy) — Groundnut Agronomy & Cropping Systems",
+          responsibilities: "Heads Student Affairs Section managing student conduct & discipline, fellowships & scholarships, healthcare, hostel & mess welfare, sports, cultural/literary events, NSS/NCC, study tours, and placements. Developed 9 groundnut varieties and 35+ agro-techniques (48 NAAS journal papers; State Meritorious Research Scientist Award).",
+          phone: "7893520988",
+          email: "dsa@angrau.ac.in",
+          photo: "/images/administration/dr_d_sampath_kumar.webp"
         }
       ]
     },
@@ -650,16 +678,16 @@ export const officialStructureData = {
         level: "Undergraduate Program",
         name: "B.Tech. (Agricultural Engineering)",
         duration: "4 Years (8 Semesters)",
-        intake: "88 Seats / Year",
+        intake: "87 Seats / Year",
         intakeTable: [
-          { category: "EAMCET Convener Quota (60%)", seats: 36, note: "Common state counseling" },
+          { category: "EAMCET Convener Quota (60%)", seats: 36, note: "Common state counseling (36 + 24 = 60 regular base; Table 1 prints 61)" },
           { category: "Farmers' Quota (40%)", seats: 24, note: "State agrarian reservation" },
           { category: "ICAR Quota (20%)", seats: 12, note: "Nominated by ICAR, New Delhi" },
           { category: "EWS Quota (10%)", seats: 6, note: "Economically Weaker Sections" },
           { category: "Lateral Entry Diploma (15%)", seats: 9, note: "AP ECET 2nd year entry" }
         ],
         eligibility: "10+2 with PCM through AP state EAMCET ranks via common state counseling. 3-Year Diploma in Agri Engg eligible for direct 2nd Year admission via AP ECET.",
-        highlights: "60% Convener seats and 40% Farmers' quota reservation. 6-month mandatory industrial in-plant training in 8th semester, precision drone spraying, CAD/GIS labs."
+        highlights: "60% Convener seats and 40% Farmers' quota reservation (36 + 24 = 60 regular base seats; source Table 1 prints 61/88). 6-month mandatory industrial in-plant training in 8th semester, precision drone spraying, CAD/GIS labs."
       },
       {
         id: "mtech-fmpe",
@@ -668,7 +696,7 @@ export const officialStructureData = {
         duration: "2 Years (4 Semesters)",
         intake: "3 Seats / Year",
         intakeTable: [
-          { category: "Regular Sanctioned Intake", seats: 3, note: "ICAR JRF ranking & merit" },
+          { category: "Regular Sanctioned Intake", seats: 3, note: "ICAR JRF ranking & merit (2025–26 SSR notes 5 regular + 15% ICAR)" },
           { category: "ICAR Fellowship Quota", seats: "+ 20%", note: "Over and above regular seats" },
           { category: "International Students", seats: "Quota", note: "Admitted since 2017-18" }
         ],
@@ -692,7 +720,7 @@ export const officialStructureData = {
       {
         id: "mtech-swe",
         level: "Postgraduate Program",
-        name: "M.Tech. (Soil and Water Engineering)",
+        name: "M.Tech. (Soil and Water Engineering — Dept. of SWCE)",
         duration: "2 Years (4 Semesters)",
         intake: "5 + 1* EWS Seats",
         intakeTable: [
@@ -713,7 +741,7 @@ export const officialStructureData = {
         intakeTable: [
           { category: "Regular Research Intake", seats: 2, note: "ICAR SRF + Interview merit" },
           { category: "ICAR Fellowship Quota", seats: "+ 20%", note: "Over and above with fellowship" },
-          { category: "In-Service ANGRAU Faculty", seats: "1 Seat", note: "For in-service university faculty" }
+          { category: "In-Service ANGRAU Faculty", seats: "1 (Altogether)", note: "Shared seat altogether across all Ph.D. disciplines" }
         ],
         eligibility: "M.Tech. in Farm Machinery & Power Engineering or relevant branch with ICAR SRF score and interview.",
         highlights: "Admission via ICAR SRF and interview. Independent doctoral research, patent development, precision agriculture prototypes, and high-impact publications."
@@ -727,7 +755,7 @@ export const officialStructureData = {
         intakeTable: [
           { category: "Regular Research Intake", seats: 1, note: "ICAR SRF + Interview merit" },
           { category: "ICAR Fellowship Quota", seats: "+ 20%", note: "Over and above with fellowship" },
-          { category: "In-Service ANGRAU Faculty", seats: "1 Seat", note: "For in-service university faculty" }
+          { category: "In-Service ANGRAU Faculty", seats: "1 (Altogether)", note: "Shared seat altogether across all Ph.D. disciplines" }
         ],
         eligibility: "M.Tech. in Processing and Food Engineering / Agricultural Process Engineering with ICAR SRF score and interview.",
         highlights: "Admission via ICAR SRF and interview. Advanced non-thermal food processing research, rheology, food nanotechnology, and industrial drying kinetics."
@@ -735,13 +763,13 @@ export const officialStructureData = {
       {
         id: "phd-swce",
         level: "Doctoral Program",
-        name: "Ph.D. (Soil and Water Engineering)",
+        name: "Ph.D. (Soil and Water Engineering — Dept. of SWCE)",
         duration: "3 Years (6 Semesters)",
         intake: "1 Seat / Year",
         intakeTable: [
           { category: "Regular Research Intake", seats: 1, note: "ICAR SRF + Interview merit" },
           { category: "ICAR Fellowship Quota", seats: "+ 20%", note: "Over and above with fellowship" },
-          { category: "In-Service ANGRAU Faculty", seats: "1 Seat", note: "For in-service university faculty" }
+          { category: "In-Service ANGRAU Faculty", seats: "1 (Altogether)", note: "Shared seat altogether across all Ph.D. disciplines" }
         ],
         eligibility: "M.Tech. in Soil and Water Engineering / Conservation with ICAR SRF score and interview.",
         highlights: "Admission via ICAR SRF and interview. Climate-resilient hydrology, command area automation, numerical groundwater modeling, and water governance."
@@ -816,18 +844,8 @@ export const officialStructureData = {
           hodAltEmail: "ksubbaramireddy@gmail.com",
           hodQualifications: "Ph.D. (FMPE, ANGRAU 2017), M.Tech (FMPE, MPKV Rahuri 1998), B.Tech (Ag. Engg, ANGRAU 1994)",
           hodSpecialization: "Precision farming technologies and instrumentation involved in agricultural machinery development",
-          hodAwards: "Life member in Andhra Agricultural Journal, Life member in ISAE",
+          hodAwards: "Indian Design Patent on “Automated Smart Spraying Device Suitable for Field Crops” (Design No. 496306-001, 2026); NSS Programme Officer - I",
           facultyMembers: [
-            {
-              id: "dr-b-hari-babu",
-              name: "Dr. B. Hari Babu",
-              designation: "Associate Professor",
-              photo: "/images/faculty/dr_b_hari_babu.webp",
-              phone: "9182780358",
-              email: "b.haribabu@angrau.ac.in",
-              qual: "Ph.D. (Agricultural Engineering)",
-              specialization: "Farm Machinery and Power Engineering"
-            },
             {
               id: "dr-a-ashok-kumar",
               name: "Dr. A. Ashok Kumar",
@@ -888,10 +906,10 @@ export const officialStructureData = {
         slug: "soil-and-water-conservation",
         name: "Soil and Water Conservation Engineering",
         shortCode: "SWCE",
-        about: "The Department of Soil and Water Conservation Engineering is offering Post Graduate and Ph.D. courses besides offering courses to undergraduate students in the College of Agricultural Engineering. The PG course was started in the year 2006 and Ph.D. course was started in the year 2013. The Department focuses on sustainable land-water management, automated micro-irrigation, rainwater harvesting, watershed delineation, and hydrological drought forecasting using remote sensing and GIS.",
+        about: "The Department of Soil and Water Conservation Engineering is offering Post Graduate and Ph.D. courses besides offering courses to undergraduate students in the College of Agricultural Engineering. The PG course was started in the year 2006 and Ph.D. course was started in the year 2013 (note: 2025–26 SSR records Ph.D. initiation as 2012–13). Beyond the Irrigation Field Laboratory, campus agricultural land and ultra-modern workshop facilities support field experiments and custom fabrication of water measuring devices. Students actively qualify in ICAR JRF/SRF and NET examinations.",
         history: {
           pgStarted: "2006",
-          phdStarted: "2013"
+          phdStarted: "2013 (SSR: 2012–13)"
         },
         ugCourses: [
           "Watershed Hydrology",
@@ -899,34 +917,34 @@ export const officialStructureData = {
           "Watershed Planning and Management",
           "Water Harvesting and Soil Conservation Structures"
         ],
-        modelWatershed: "The Department has made a comprehensive model watershed demonstrating all watershed processes including stream ordering, watershed geomorphology, land treatment works (bunding, terracing, trenching), various gully control structures, and farm ponds. Practical experiments including silt samplers, stage level recorders, and in-situ hydraulic conductivity measurement by auger hole method are conducted.",
+        modelWatershed: "The Department has developed a comprehensive CAE Model Watershed demonstrating stream ordering, watershed characteristics, land treatment works (bunding, terracing, and trenching), gully control structures, and farm ponds, alongside Soil and Water Conservation working models, display boards, banners, silt samplers, stage level recorders, and in-situ hydraulic conductivity measurement by auger hole method.",
         labs: [
-          "Field Irrigation Laboratory (Well irrigation, drip irrigation, fertigation, moisture sensors, automatic weather station)",
-          "Wells and Pumps Laboratory (Cut models of pumps, impellers, solar pumping system, motors)",
-          "Model Watershed Facility (Stream orders, bunding, terracing, gully control, farm pond)",
-          "Soil and Water Conservation Engineering Lab (Double ring infiltrometer, FDR probes, Parshall flumes, RBC flumes, Total Station, GPS)",
-          "Advanced Hydroponics & Aeroponics Lab (Linear & Vertical NFT, DWC, Ebb and Flow, Nutri-grow aeroponics towers, Dutch Bucket, Grow bags)"
+          "Field Irrigation Laboratory",
+          "Well and Pumps Laboratory",
+          "CAE Model Watershed Facility",
+          "Soil and Water Conservation Engineering Laboratory",
+          "Hydroponics & Aeroponics Research Laboratory"
         ],
         labEquipments: [
           {
             labName: "Field Irrigation Lab",
-            equipment: "Well irrigation system, Fields with drip irrigation system, Green houses, Fertigation equipment, Soil moisture measuring sensors, Water meter, Current meter, Mole plough, Power weeder, Rain gauges, Evaporimeter, Automatic weather station, Hydraulic flume, Soil augers, Hot air oven, Digital Water Level Recorder, Total Station, Soil Moisture Probe, Digital Planimeter"
+            equipment: "Well irrigation system, Fields with drip irrigation system, Green houses, Fertigation equipment, Soil moisture measuring sensors, Water meter, Current meter, Mole plough, Power weeder, Rain gauges, Evaporimeter, Automatic weather station, Hydraulic flume, Soil augers, Hot air oven, Digital Water Level Recorder, Soil Moisture Probe, Digital Planimeter"
           },
           {
             labName: "Well and Pumps Laboratory",
-            equipment: "Cut models of different pumps, Different impellers, Centrifugal & submersible pumps, Electric motors, Solar pumping system, Recirculation hydraulic flume"
+            equipment: "Cut models of different pumps, Different impellers, Pumps, Motors, Solar pumping system"
           },
           {
-            labName: "Model Watershed",
-            equipment: "Watershed physical model, Farm pond, Silt sampler, Stage level recorders, Auger hole hydraulic conductivity test rig, Soil and water conservation structures"
+            labName: "Watershed / Model Watershed",
+            equipment: "Watershed model, Farm pond, Silt sampler, Stage level recorders, Auger hole hydraulic conductivity test setup, Soil and water conservation structures"
           },
           {
             labName: "Soil and Water Conservation Engineering Lab",
-            equipment: "Double ring infiltrometer, FDR soil moisture devices, Parshall flumes, RBC critical flow flumes, Total station, Handheld GPS, Electronic theodolite, EC and pH meters"
+            equipment: "Double ring infiltrometer, Soil moisture measuring devices, Parshall flumes, RBC flumes, Total Station, GPS, Electronic theodolite, Display boards and banners showing soil and water conservation methods"
           },
           {
-            labName: "Hydroponics & Controlled Environment Lab",
-            equipment: "Full-fledged hydroponics systems including Linear (Horizontal) NFT units, Vertical NFT units, Ebb and Flow system, Deep Water Culture (DWC), Nutri-grow aeroponics towers, Dutch Bucket hydroponics system, Grow bag system with drip irrigation, Polyhouses for UG/PG/Ph.D research"
+            labName: "Hydroponics Laboratory",
+            equipment: "Full-fledged hydroponics & aeroponics facilities including Linear (Horizontal) NFT units, Vertical NFT units, Ebb and Flow hydroponics system, Deep Water Culture (DWC), Nutri-grow aeroponics towers, Dutch Bucket system, Grow bag system with drip irrigation, Polyhouses for UG/PG/Ph.D. research"
           }
         ],
         softwareSuite: [
@@ -952,8 +970,9 @@ export const officialStructureData = {
           hodPhone: "9848572321 / 7702366113",
           hodEmail: "g.ravibabu@angrau.ac.in",
           hodAltEmail: "caemdks@gmail.com",
-          hodSpecialization: "Surface and ground water Management including coastal water management, Micro Irrigation Management, canal and Coastal Water management",
-          hodAwards: "ANGRAU Meritorious Scientist Award in 2012, State Best Teacher Award 2023",
+          hodSpecialization: "Surface and ground water Management including Micro Irrigation and reclamation activities",
+          hodExperience: "21 Years (13 years teaching and 8 years research)",
+          hodAwards: "ANGRAU Meritorious Scientist Award (2012), State Best Teacher Award 2023 (Govt. of AP), Indian Patent No. 560247 (Polymer-pulley driven centrifugal pump, 2025)",
           facultyMembers: [
             {
               id: "dr-d-sai-gangadhara-rao",
@@ -984,20 +1003,24 @@ export const officialStructureData = {
         slug: "irrigation-and-drainage-engineering",
         name: "Irrigation and Drainage Engineering",
         shortCode: "IDE",
-        about: "Natural Resource management is one of the most critical aspects of sustainable agriculture. To address water scarcity, land degradation, and urban-industrial pressure on agricultural lands, the Department of Irrigation and Drainage Engineering deals with courses on Groundwater, Wells & Pumps, Irrigation Engineering, Sprinkler & Micro-irrigation Systems, and Drainage Engineering with techniques of water management, rainwater harvesting, surface & groundwater hydrology, watershed management, and remote sensing applications. Faculty are actively involved in reclamation of salt-affected and waterlogged lands and application of RS & GIS for irrigation project performance assessment.",
+        about: "Natural Resource management is one of the most critical aspects of sustainable agriculture. To address water scarcity, land degradation, and urban-industrial pressure on agricultural lands, the Department of Irrigation and Drainage Engineering trains UG and PG students in Groundwater, Wells & Pumps, Irrigation Engineering, Sprinkler & Micro-irrigation Systems, and Drainage Engineering with techniques of water management, rainwater harvesting, surface & groundwater hydrology, watershed management, and remote sensing applications. Its laboratories feature a hydraulic flume with re-circulation system, pump cut models, display models for water management and irrigation engineering, water measuring structures, micro-irrigation systems, solar pumping, and an automatic weather station. The Department works in close coordination with flagship projects such as A P Water Management and APMIP.",
         softwareModels: [
           "SURFER", "CRIWAR", "CROPWAT", "DUFLOW", "MODFLOW", "DRAINMOD", "SALTMOD", "WINFLUME"
         ],
+        collaborations: [
+          "Andhra Pradesh Water Management Project (A P Water Management)",
+          "Andhra Pradesh Micro Irrigation Project (APMIP)"
+        ],
         labs: [
-          "Field Irrigation Laboratory (Well irrigation, drip irrigation, fertigation, moisture devices, power weeder, weather station)",
-          "Irrigation and Drainage Lab (Double ring infiltrometer, FDR probes, Parshall flumes, RBC flumes, Total Station, GPS)",
-          "Wells and Pumps Laboratory (Cut models of pumps, different impellers, solar pumping system, water level recorders)",
-          "Meteorology & Field Solar Pump Laboratory (Automatic weather station, evaporimeter, rain gauges, solar pumping test bench)"
+          "Field Irrigation Laboratory",
+          "Field Solar Pump Laboratory",
+          "Wells and Pumps Laboratory",
+          "Meteorology Laboratory"
         ],
         labEquipments: [
           {
             labName: "Field Irrigation Lab",
-            equipment: "Well irrigation system, Fields with drip irrigation system, Fertigation equipment, Soil moisture measuring devices, Power weeder, Rain gauges, Evaporimeter, Automatic weather station, Hydraulic flume, Soil augers, Hot air oven, Soil Moisture Probe, Digital Planimeter"
+            equipment: "Well irrigation system, Fields with drip irrigation system, Fertigation equipment, Soil moisture measuring devices, Power weeder, Rain gauges, Evaporimeter, Automatic weather station, Hydraulic flume with re-circulation system, Soil augers, Hot air oven, Display models for water management & irrigation engineering"
           },
           {
             labName: "Irrigation and Drainage Lab",
@@ -1006,19 +1029,14 @@ export const officialStructureData = {
           {
             labName: "Well and Pumps Laboratory",
             equipment: "Cut models of different pumps, Different impellers, Pumps, Motors, Solar pumping system, Water level recorders"
-          },
-          {
-            labName: "Meteorology & Solar Lab",
-            equipment: "Automatic Weather Station (AWS), Field solar pump test setup, Evaporimeters, Standard rain gauges, Weather data acquisition system"
           }
         ],
         fieldExperiments: [
           "Field experiments at Field Irrigation lab in College of Agricultural Engineering, Bapatla",
-          "Drip experimental plots with fertigation for vegetable and field crops",
-          "Installation and performance evaluation of subsurface and mole drainage systems",
-          "Laying of plastic mulch and moisture conservation trials",
-          "Testing and discharge evaluation of solar agricultural pumping systems",
-          "Performance assessment of Krishna Western Delta irrigation canals"
+          "Drip experimental plot and harvesting of Bhendi with fertigation pump",
+          "Installation of subsurface drainage system and laying of mulch in experimental fields",
+          "Hand-held GPS, Soil Moisture Probe, Digital Planimeter, and Water level indicator demonstrations",
+          "Cut models of various pumps and field solar pumping demonstrations"
         ],
         hodAndFaculty: {
           hodId: "dr-k-krupavathi",
@@ -1028,9 +1046,9 @@ export const officialStructureData = {
           hodPhone: "9533877666",
           hodEmail: "k.krupavathi@angrau.ac.in",
           hodAltEmail: "krupareddy572@gmail.com",
-          hodSpecialization: "Remote sensing and GIS Automation in Irrigation",
+          hodSpecialization: "Remote sensing and GIS; Automation in Irrigation",
           hodQualifications: "Ph.D. (Soil & Water Engg, ANGRAU 2019), M.Tech (Soil & Water Engg, ANGRAU 2008), B.Tech (Ag. Engg, ANGRAU 2004)",
-          hodAwards: "“Excellence in Teaching” (2016-17), “Meritorious teacher award” (2020), WINNER in IITB-ISRO-AICTE Mapathon (2020)",
+          hodAwards: "“Excellence in Teaching” (2016-17), Project of the Year SPP 2020 (Best Ph.D. work), WINNER IITB-ISRO-AICTE Mapathon (2020), ANGRAU Meritorious Teacher Award (2022–23), “Outstanding Women Researcher in Hydroponics” (01.03.2025), Best Oral Presentation Award (2025)",
           facultyMembers: [
             {
               id: "dr-n-ashok-kumar",
@@ -1069,54 +1087,53 @@ export const officialStructureData = {
           curriculum: "ICAR Specified Postgraduate Curriculum"
         },
         elpUnit: {
-          title: "ANGRAU FOODS - Commercial Experiential Learning Unit",
-          fssaiLicense: "101320100077",
-          description: "Hands-on commercial production, automated packaging, quality analysis, and market distribution of fortified and millet-based consumer food products under the experiential learning program.",
+          title: "Post-Harvest Value Addition Experiential Learning Unit",
+          description: "Hands-on processing, formulation, packaging, quality evaluation, and value addition of millet-based and traditional food products under the Experiential Learning Programme (ELP).",
           products: [
             "Gud Makhana",
             "Instant Ragi Dosa Mix",
-            "Instant Foxtail & Little Millet Dosa Mix (Korralu & Samalu)",
+            "Instant Foxtail & Little Millet Dosa Mix",
             "Ragi Malt",
             "Finger Millet Cookies",
             "Multi Millet Atta",
-            "Ragi Mixture (FSSAI Lic. No. 101320100077)",
-            "Blackgram Laddu",
-            "Chilli Powder",
-            "Turmeric Powder"
+            "Ragi Mixture",
+            "Blackgram Laddu"
           ]
         },
         labs: [
           "Instrumentation Laboratory",
+          "Food Engineering Laboratory",
           "Process Engineering Laboratory",
           "Food Analysis Laboratory",
           "Food Microbiology Laboratory",
           "Environmental Control Laboratory",
-          "Extrusion Processing & Packaging Laboratory"
+          "Extrusion Processing Laboratory",
+          "Fruit Ripening Chamber & Experiential Learning Unit"
         ],
         labEquipments: [
           {
             labName: "Instrumentation Laboratory",
-            equipment: "Unibloc moisture analyzer, Brookfield digital viscometer, PC based double beam UV-visible spectrophotometer, Freeze dryer (Lyophilizer), Electronic balance, pH meter, Digital LCD food thermometer, Infrared moisture meter, Colorimeter, etc."
+            equipment: "Unibloc moisture analyzer, Brookfield digital viscometer, PC based double beam UV-visible spectrophotometer, Freeze dryer (Lyophilizer), Electronic balance, pH meter, Digital LCD food thermometer, Infrared moisture meter, Colorimeter"
           },
           {
             labName: "Process Engineering Laboratory",
-            equipment: "Refrigerated centrifuge, Tablet making machine, Water bath incubator shaker, Vacuum filtration assembly with vacuum pump, Vacuum oven, Digital bomb calorimeter, Oscilloscope, Function generator, Digital LCR meter, Hollow fiber ultra-filtration membrane set, Tray dryer, Microwave convection oven, IoT-enabled Refractive Window Dryer, Specific gravity separator, Rubber roll sheller, Aspirator and polisher, Mini dhal mill, etc."
+            equipment: "Refrigerated centrifuge, Tablet making machine, Water bath incubator shaker, Vacuum filtration assembly with vacuum pump, Vacuum oven, Digital bomb calorimeter, Oscilloscope, Function generator, Digital LCR meter, Hollow fiber ultra-filtration membrane set, Tray dryer, Microwave oven, IoT-enabled Refractive Window Dryer, Specific gravity separator, Rubber roll sheller, Aspirator and polisher, Millet processing equipment"
           },
           {
             labName: "Food Analysis Laboratory",
-            equipment: "Automatic nitrogen protein estimation system (KelPlus Protein Analyzer), Automatic PC compatible solvent extraction system (Soxhlet apparatus), Clevenger apparatus of oil heavier & oil lighter with heating mantles and voltage stabilizer, Sonicator with soundproof enclosure, Testo Thermal Image Camera, etc."
+            equipment: "Automatic nitrogen protein estimation system (KelPlus Protein Analyzer), Automatic PC compatible solvent extraction system (Soxhlet apparatus), Clevenger apparatus of oil heavier & oil lighter with heating mantles and voltage stabilizer, Sonicator, Thermal Image Camera"
           },
           {
             labName: "Food Microbiology Laboratory",
-            equipment: "B.O.D. incubator, Autoclave, Laminar flow chamber, Deep freeze up to -40 °C, Centrifuge, Ice flaking machine, Binocular biological microscope, Commercial refrigeration unit, etc."
+            equipment: "B.O.D. incubator and Autoclave, Laminar flow chamber, Deep freeze up to -40 °C, Centrifuge, Ice flaking machine, Binocular biological microscope, Refrigerator"
           },
           {
             labName: "Environmental Control Laboratory",
-            equipment: "Environment chamber, Fruit Ripening Chamber, Controlled atmosphere testing unit, Cold storage simulation systems, etc."
+            equipment: "Environment chamber, Fruit Ripening Chamber"
           },
           {
-            labName: "Extrusion Processing & Packaging Lab",
-            equipment: "Pilot scale twin screw extruder with automated control panel, Tray and cup seal packaging machine (ETS PACK / PREMA), Continuous band sealer, Nitrogen flushing unit, etc."
+            labName: "Extrusion Processing & Packaging Facilities",
+            equipment: "Pilot scale twin screw extruder, Tray and cup seal packaging machine, Continuous band sealing machine"
           }
         ],
         fieldResearchAreas: [
@@ -1134,7 +1151,9 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_b_sreenivasula_reddy.webp",
           hodPhone: "9618800819",
           hodEmail: "b.sreenivasulareddy@angrau.ac.in",
+          hodQualifications: "Ph.D. (Univ. of Nebraska-Lincoln, USA 2015), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
           hodSpecialization: "Agricultural Process and Food Engineering",
+          hodAwards: "State Best Teacher Award 2026 (Govt. of AP), ANGRAU Meritorious Teacher Award (2021–22), ISAE Best Paper Award 2025, Indian Design Patent on “Auger Dosing System” (Design No. 500072-001, 2026)",
           facultyMembers: [
             {
               id: "dr-s-vishnu-vardhan",
@@ -1197,41 +1216,69 @@ export const officialStructureData = {
         ],
         academicProgrammes: [
           {
-            code: "REEN 251",
+            code: "UG Course",
             title: "Renewable Energy Sources",
-            credits: "3(2+1)",
-            description: "Acquaints students with solar, wind, biomass, biogas, and hydro energy resources and enables selection of appropriate technology to meet energy demand in agricultural operations."
+            credits: "Theory & Practical",
+            description: "Acquaints students with different renewable energy sources and enables them to analyze and select appropriate technology to meet energy demand in different types of agricultural operations."
           },
           {
-            code: "REEN 351",
-            title: "Bio-energy Systems: Design and Applications",
-            credits: "3(2+1)",
-            description: "Emphasizes different biomass sources, thermochemical and biochemical conversion processes, gasification, briquetting, biodiesel transesterification, and bio-energy systems."
+            code: "UG Course",
+            title: "Bio Energy Systems Design",
+            credits: "Theory & Practical",
+            description: "Emphasizes different biomass sources and the different thermo-chemical and bio-chemical processes for bio-energy and fuel production."
           }
         ],
         practicalComponents: [
-          "Demonstration of Solar data collection instruments",
-          "Demonstration of box type solar cooker",
-          "Demonstration of parabola type solar cooker",
-          "Demonstration of Solar water heating system",
-          "Demonstration of solar cabinet dryer and forced convective dryer",
-          "Demonstration of various functional components of SPV system",
-          "Demonstration of grid type and non-grid type solar photovoltaic systems",
-          "Design of solar photovoltaic system for domestic/industrial applications",
-          "Demonstration of solar green house",
-          "Demonstration/study of functional components of WECS",
-          "Demonstration of different wind turbines (Horizontal and Vertical)",
-          "Demonstration of Janata type biogas plant",
-          "Demonstration of KVIC type biogas plant",
-          "Demonstration/visit to hydro power plant",
-          "Characterization of biomass fuels and proximate analysis",
-          "Bomb calorimeter calorific value determination",
-          "Biomass gasifier design and performance testing",
-          "Biomass briquetting and pelleting unit evaluation (PHTC Bapatla)",
-          "Biodiesel production through transesterification process",
-          "Biogas production kinetics and CO2 scrubber operation"
+          "Renewable Energy Sources (1): Demonstration of Solar data collection instruments",
+          "Renewable Energy Sources (2): Demonstration of box type solar cooker",
+          "Renewable Energy Sources (3): Demonstration of parabola type solar cooker",
+          "Renewable Energy Sources (4): Demonstration of Solar water heating system",
+          "Renewable Energy Sources (5): Demonstration of solar cabinet dryer and forced convective dryer",
+          "Renewable Energy Sources (6): Demonstration of various functional components of SPV system",
+          "Renewable Energy Sources (7): Demonstration of grid type and non-grid type solar photovoltaic systems",
+          "Renewable Energy Sources (8): Design of solar photovoltaic system for domestic/industrial applications",
+          "Renewable Energy Sources (9): Demonstration of solar green house",
+          "Renewable Energy Sources (10): Demonstration/study of functional components of WECS",
+          "Renewable Energy Sources (11): Demonstration of different wind turbines (Horizontal and Vertical)",
+          "Renewable Energy Sources (12): Demonstration of Janata type biogas plant",
+          "Renewable Energy Sources (13): Demonstration of KVIC type biogas plant",
+          "Renewable Energy Sources (14): Demonstration/visit to hydro power plant",
+          "Renewable Energy Sources (15): Visit to solar park / wind energy turbine unit",
+          "Renewable Energy Sources (16): Study of a fuel cell",
+          "Bio Energy Systems Design (1): Study of anaerobic fermentation system",
+          "Bio Energy Systems Design (2): Study of gasification for industrial process heat",
+          "Bio Energy Systems Design (3): Study of biomass plantation procedures",
+          "Bio Energy Systems Design (4): Study of biomass harvesting methods",
+          "Bio Energy Systems Design (5): Determination of moisture content of biomass sample",
+          "Bio Energy Systems Design (6): Determination of Ash deformation and fusion temperature of biomass sample",
+          "Bio Energy Systems Design (7): Determination of calorific value of biomass sample",
+          "Bio Energy Systems Design (8): Study of working of different gasifiers",
+          "Bio Energy Systems Design (9): Study/visit of different types of furnaces",
+          "Bio Energy Systems Design (10): Study/visit of briquetting machines/industry",
+          "Bio Energy Systems Design (11): Study of drying process of biomass material",
+          "Bio Energy Systems Design (12): Study of size reduction process of biomass sample",
+          "Bio Energy Systems Design (13): Study of biodiesel production from jatropha seed",
+          "Bio Energy Systems Design (14): Testing of diesel engine with biodiesel/blended bio-fuel",
+          "Bio Energy Systems Design (15): Study of cost economics of bio-fuel",
+          "Bio Energy Systems Design (16): Visit to local industry utilizing producer gas for generating heat"
+        ],
+        agriculturalApplications: [
+          "Solar irrigation pumping",
+          "Solar fencing and farm electrification",
+          "Solar-powered agricultural machinery",
+          "Renewable-energy-based drying",
+          "Solar dehydration of fruits, vegetables and millets",
+          "Biomass-based thermal systems",
+          "Renewable-energy-based cold storage",
+          "Solar-powered milk chilling",
+          "Biogas-based farm energy systems",
+          "Biomass gasifiers for decentralized electricity",
+          "Renewable energy for food processing",
+          "Waste-to-energy systems for agricultural residues"
         ],
         thrustAreas: [
+          "Solar energy conversion and utilization",
+          "Renewable energy-based agricultural machinery",
           "Biomass conversion and value addition",
           "Agricultural waste-to-energy systems",
           "Energy-efficient agro-processing",
@@ -1241,6 +1288,7 @@ export const officialStructureData = {
           "Hybrid renewable energy systems",
           "Energy storage technologies",
           "Green hydrogen and emerging energy technologies",
+          "Techno-economic and environmental assessment",
           "Carbon neutrality and climate-smart agriculture",
           "IoT-enabled renewable energy systems",
           "AI-based energy management and optimization"
@@ -1248,28 +1296,44 @@ export const officialStructureData = {
         demoFacilities: [
           "Solar PV power plant",
           "Solar water heater",
-          "Solar cabinet & greenhouse dryer",
-          "Box & parabolic solar cookers",
-          "Solar irrigation pumping unit",
+          "Solar dryer",
+          "Solar cooker",
+          "Solar irrigation pump",
           "Biomass briquetting unit (PHTC, Bapatla)",
-          "Biomass gasifier testing facility"
+          "Biomass gasifier"
+        ],
+        extensionOutreach: [
+          "Farmer training programmes",
+          "Skill development programmes",
+          "Demonstration of renewable energy technologies",
+          "Entrepreneurship development programmes",
+          "Rural energy awareness campaigns",
+          "Training on solar dryers and solar pumps",
+          "Biomass utilization programmes",
+          "Biogas technology demonstrations",
+          "Energy conservation awareness programmes",
+          "Training for rural youth and self-help groups"
         ],
         entrepreneurshipAreas: [
-          "Solar dryer fabrication and supply",
+          "Solar dryer fabrication",
           "Solar pump installation and servicing",
-          "Solar PV rooftop system installation",
+          "Solar PV system installation",
           "Biomass briquette and pellet production",
-          "Biogas plant construction and servicing",
-          "Solar-powered cold storage units",
-          "Biochar production and waste management",
-          "Energy auditing services for agro-industries"
+          "Biogas plant installation",
+          "Biomass gasification",
+          "Solar-powered cold storage",
+          "Renewable-energy-based food processing",
+          "Agricultural waste management",
+          "Biochar production",
+          "Energy auditing services",
+          "Renewable energy equipment manufacturing and servicing"
         ],
-        labs: [
-          "Solar Photovoltaic Testing & Solar Agri-Pumping Yard",
-          "Biomass Briquetting, Pelleting & Gasifier Testing Bay",
-          "Controlled Environment Greenhouse Research Station",
-          "Bio-Fuel Extraction & Thermal Analysis Lab",
-          "Solar Thermal Drying and Cooking Test Unit"
+        collaborations: [
+          "Renewable energy industries & Solar PV manufacturers",
+          "Agricultural machinery, biomass & bioenergy industries",
+          "Food-processing industries & Energy service companies",
+          "Government renewable-energy agencies & Research institutions",
+          "Start-ups, technology incubators, Farmer Producer Organizations (FPOs), and NGOs (joint research, consultancy, internships, field demonstrations, technology validation, student projects, industrial training, and commercialization)"
         ],
         hodAndFaculty: {
           hodId: "dr-s-vishnu-vardhan",
@@ -1279,6 +1343,7 @@ export const officialStructureData = {
           hodPhone: "9440363112",
           hodEmail: "vishnuvardhans@angrau.ac.in",
           hodSpecialization: "Renewable Energy Engineering",
+          hodAwards: "“State Best Teacher” Award (2024, Govt. of AP), ISAE Commendation Medal 2026, Indian Design Patent on “Mechanical dried chillies compaction cum bagging unit” (Design No. 403517-001, 2024)",
           facultyMembers: [
             {
               id: "dr-b-john-wesley",
@@ -1304,7 +1369,7 @@ export const officialStructureData = {
         slug: "basic-engineering-and-applied-sciences",
         name: "Basic Engineering & Applied Sciences",
         shortCode: "BEAS",
-        about: "BASIC ENGINEERING & APPLIED SCIENCES is a premier multidisciplinary department of the College of Agricultural Engineering which offers robust, foundational, and applied engineering education as per the ICAR 5th Deans' Committee recommendations to B.Tech Agricultural Engineering students. This is demonstrated by the curriculum with a total load share of 41.75% in terms of credits and 58% in terms of subjects.\n\nStudents are taught fundamental and cutting-edge aspects of Civil Engineering, Mechanical Engineering, Electrical Engineering, Mathematics, Physics, Chemistry, Communication Skills and Personality Development, Entrepreneurship Development and Business Management applicable to Agricultural Engineering which they can directly or indirectly apply in the field after graduating from their alma mater. It also aids in analyzing design and construction aspects of different structures like farm structures, storage sheds, and biogas plants. B.Tech Agri. Engineering students are also taught courses in Hydrology & Environmental Engineering by virtue of which they develop expertise in water resources availability and management. The knowledge acquired from these courses prepares students for prestigious M.Tech programmes in Water Resources, Hydrology, Water Management, Environmental Engineering, and Farm Machinery in addition to direct professional agro-industrial practice.",
+        about: "BASIC ENGINEERING & APPLIED SCIENCES is a premier multidisciplinary department of the College of Agricultural Engineering offering foundational and applied engineering education (historically 41.75% credit share and 58% subjects under the ICAR V Deans' Committee framework, now transitioned to the ICAR VI Deans' NEP-2020 syllabus) to B.Tech. Agricultural Engineering students.\n\nStudents are taught fundamental and cutting-edge aspects of Civil Engineering, Mechanical Engineering, Electrical Engineering, Mathematics, Physics, Chemistry, Communication Skills and Personality Development, Entrepreneurship Development and Business Management applicable to Agricultural Engineering which they can directly or indirectly apply in the field after graduating from their alma mater. It also aids in analyzing design and construction aspects of different structures like farm structures, storage sheds, and biogas plants. B.Tech Agri. Engineering students are also taught courses in Hydrology & Environmental Engineering by virtue of which they develop expertise in water resources availability and management. The knowledge acquired from these courses prepares students for prestigious M.Tech programmes in Water Resources, Hydrology, Water Management, Environmental Engineering, and Farm Machinery in addition to direct professional agro-industrial practice.",
         academicProgrammes: [
           {
             code: "Basic Engineering Courses",
@@ -1419,6 +1484,10 @@ export const officialStructureData = {
             equipment: "Optical Spectrometers, Diffraction Gratings, Dispersive Power of Prism Sets, Photo-Cell & Planck's Constant Experimental Apparatus, Semiconductor Band Gap Setup, Newton's Rings Apparatus, Polarimeters."
           },
           {
+            labName: "Engineering Chemistry & Environmental Analysis Laboratory",
+            equipment: "Foundational engineering chemistry, titrimetric analysis, water quality testing, and environmental science practical instruction setup supporting AEAS 173 & AEAS 177 (detailed inventory per departmental laboratory registers)."
+          },
+          {
             labName: "CAD/CAM & Computer Programming Laboratory",
             equipment: "High-performance Desktop Workstations, Auto CAD Applications Suite, C/C++ & Python Data Structure Compilation Environments, Web Designing Platforms, Statistical Computing Packages."
           }
@@ -1465,7 +1534,7 @@ export const officialStructureData = {
           "Automotive Electric Vehicle (EV) Powertrains & High-Energy Battery Modeling",
           "Renewable Energy Systems (Solar PV, Micro-grids & Power Electronics)",
           "Numerical Modeling in Hydrology & Agricultural Statistical Forecasting",
-          "Curriculum Integration of 5th Deans' Committee Interdisciplinary Mandates"
+          "Curriculum Integration across ICAR V Deans' and VI Deans' Committee NEP Mandates"
         ],
         hodAndFaculty: {
           hodId: "dr-k-lavanya",
@@ -1475,6 +1544,7 @@ export const officialStructureData = {
           hodPhone: "9182164437",
           hodEmail: "k.lavanya@angrau.ac.in",
           hodSpecialization: "Basic Engineering & Applied Sciences",
+          hodAwards: "ANGRAU Meritorious Teacher Award (2023–24), Best Teacher Award 2025 (Glacier Journal Research Foundation)",
           facultyMembers: [
             {
               id: "er-kvs-kartheek",
@@ -1540,7 +1610,7 @@ export const officialStructureData = {
             },
             {
                 "label": "Girls Capacity",
-                "value": "120 Students Capacity",
+                "value": "120+ (80 Main + 40 Qtrs + 10-Rm Block)",
                 "icon": "Users"
             },
             {
@@ -1637,7 +1707,7 @@ export const officialStructureData = {
         ],
         "features": [
             "Separate well-secured residential complexes for male and female engineering students",
-            "Total accommodation capacity of ~177 boys (59 rooms) and 120 girls (33 rooms + 3 quarters)",
+            "Total accommodation capacity of ~177 boys (59 rooms) and 120 girls in Main Block + Quarters plus 10-room NABARD 1st-year block (Wardens: Dr. D. Vijay Kumar – Boys, Dr. K. Krupavathi – Girls)",
             "Student-managed mess committees supervising nutritious, hygienic, and varied daily menus",
             "Purified RO water filtration plants and water dispensers (hot, cool, normal) in all wings",
             "Accessibility-oriented infrastructure including wheelchair ramps and disabled-friendly restrooms in New Boys Hostel",
@@ -1660,7 +1730,7 @@ export const officialStructureData = {
         "keyStatistics": [
             {
                 "label": "Cricket Arena",
-                "value": "Full Cricket Pitch & Field",
+                "value": "Cricket Pitch & Ground",
                 "icon": "Award"
             },
             {
@@ -1685,13 +1755,13 @@ export const officialStructureData = {
             },
             {
                 "label": "Cultural Stage",
-                "value": "College & Hostel Day Stage",
+                "value": "Cultural Centre Stage",
                 "icon": "Sparkles"
             }
         ],
         "fullNarrative": [
             "The College has established a dedicated Cultural Centre to promote holistic student development through cultural, literary, artistic, and creative activities. The Centre provides infrastructure and institutional support for students to explore their talents, preserve cultural heritage, develop leadership and communication skills, and participate in university, state, and national-level cultural events. Student clubs operating under the Centre provide sustained opportunities for engagement throughout the academic year. The activities and achievements of the Centre are systematically documented as part of the institutional student-development initiatives.",
-            "The Cultural Centre facilitates regular cultural activities and provides opportunities for students to participate in music, dance, drama, literary activities, visual arts, traditional arts, photography, film-making, and other creative pursuits. It also serves as a vibrant platform for preserving and promoting the rich Indian, Telugu, and regional cultural heritage, while encouraging students to develop confidence, communication skills, teamwork, creativity, and leadership abilities through annual College and Hostel Day celebrations and inter-collegiate cultural meets.",
+            "The Cultural Centre facilitates regular cultural activities and provides opportunities for students to participate in music, dance, drama, literary activities, visual arts, traditional arts, photography, film-making, and other creative pursuits. It also serves as a vibrant platform for preserving and promoting the rich Indian, Telugu, and regional cultural heritage, while encouraging students to develop confidence, communication skills, teamwork, creativity, and leadership abilities during collegiate and inter-collegiate cultural programmes.",
             "Students practice sports and games daily in the evening under the expert supervision of the Physical Director. Physical education is integrated into the academic syllabus: there is one compulsory practical class in the first year of B.Tech. (Agricultural Engineering) to make the students conversant with the official rules and regulations of Physical Education and competitive sportsmanship.",
             "The campus hosts extensive infrastructural facilities for both outdoor sports and indoor recreation. A well-equipped indoor gymnasium alongside outdoor open gyms enhances student physical fitness. Dedicated playing courts for cricket, football, basketball, volleyball, ball badminton, shuttle badminton, tennikoit, table tennis, carroms, and chess are maintained in tournament-ready condition."
         ],
@@ -1707,7 +1777,7 @@ export const officialStructureData = {
                     [
                         "1",
                         "Cricket",
-                        "Full-size cricket pitch with expansive outfield"
+                        "Cricket Pitch & Ground"
                     ],
                     [
                         "2",
@@ -1760,7 +1830,7 @@ export const officialStructureData = {
         "gallery": [
             {
                 "url": "/images/welfare/cultural_college_day_stage.webp",
-                "caption": "College and Hostel Day Annual Cultural Stage Celebrations",
+                "caption": "Cultural Program Celebrations in the College",
                 "alt": "Cultural Program in the College"
             },
             {
@@ -1775,7 +1845,7 @@ export const officialStructureData = {
             },
             {
                 "url": "/images/welfare/sports_basketball_court.webp",
-                "caption": "Full-Size Regulation Basketball Court with Floodlighting",
+                "caption": "Collegiate Outdoor Basketball Court",
                 "alt": "Basketball Court"
             },
             {
@@ -1811,7 +1881,7 @@ export const officialStructureData = {
         ],
         "features": [
             "Dedicated Cultural Centre facilitating music, dance, drama, literary activities, visual arts, and regional heritage",
-            "Annual College and Hostel Day cultural celebrations and active participation in ANGRAU Inter-Collegiate Youth Fests",
+            "Collegiate cultural celebrations and participation in university, state, and national-level cultural programmes",
             "Daily evening games practice supervised by the college Physical Director",
             "Compulsory first-year practical coursework on rules and regulations of Physical Education",
             "Full tournament-standard outdoor sports facilities: cricket pitch, football ground, basketball court, volleyball, and badminton",
@@ -1864,8 +1934,8 @@ export const officialStructureData = {
         "id": "nss-ncc",
         "slug": "nss-ncc",
         "name": "NSS/NCC",
-        "title": "National Cadet Corps (NCC Unit 115-C, 22 A BN) & NSS",
-        "summary": "Instilling discipline, patriotism, leadership, and selfless community service through the historic NCC Unit 115-C (active since 1957 under 22 A BN Tenali) and dynamic National Service Scheme (NSS) rural outreach programmes.",
+        "title": "National Cadet Corps (NCC, 22 A BN Tenali) & NSS",
+        "summary": "Instilling discipline, patriotism, leadership, and community service under 22 Andhra Battalion NCC, Tenali (2025–26 SSR p.101 records enrolment initiated on 24.10.2025; NCC dossier documents Unit 115-C & 50 sanctioned cadets) alongside active NSS units.",
         "dossier": {
             "path": "/documents/welfare/06_National_Cadet_Corps_NCC_Profile.docx",
             "filename": "06_National_Cadet_Corps_NCC_Profile.docx",
@@ -1873,23 +1943,23 @@ export const officialStructureData = {
         },
         "keyStatistics": [
             {
-                "label": "NCC Unit",
-                "value": "115-C Company",
+                "label": "NCC Battalion",
+                "value": "22 Andhra Battalion NCC, Tenali",
                 "icon": "ShieldCheck"
             },
             {
-                "label": "Battalion",
-                "value": "22 A Battalion NCC, Tenali",
+                "label": "Dossier Unit Record",
+                "value": "Unit 115-C (50 Sanctioned)",
                 "icon": "Users"
             },
             {
-                "label": "Active Since",
-                "value": "1957 (Over 6 Decades)",
+                "label": "SSR Enrollment (p.101)",
+                "value": "24.10.2025 (18 + 4 Reserve)",
                 "icon": "Calendar"
             },
             {
-                "label": "Sanctioned Strength",
-                "value": "50 Cadets",
+                "label": "NSS Programme Officers",
+                "value": "Dr. K.V.S. Rami Reddy & Dr. K. Lavanya",
                 "icon": "Award"
             },
             {
@@ -1898,17 +1968,17 @@ export const officialStructureData = {
                 "icon": "HeartHandshake"
             },
             {
-                "label": "Training",
-                "value": "Foot Drill, Map Reading, Weapons",
+                "label": "Core Training",
+                "value": "Foot Drill & Map Reading",
                 "icon": "Activity"
             }
         ],
         "fullNarrative": [
-            "Dr. NTR College of Agricultural Engineering, Bapatla has a prestigious NCC unit (115-C) operating under the control of 22 A Battalion (BN) NCC, Tenali since 1957. Presently, it runs with a sanctioned strength of 50 cadets drawn from all four years of B.Tech. (Agricultural Engineering). NCC cadets regularly attend rigorous training classes on the campus. Cadets are thoroughly trained in foot drill, parade etiquette, and military subjects such as Map Reading and field craft.",
-            "Cadets actively participate in vital national and institutional ceremonial events including NCC Day, Independence Day, Republic Day, and International Yoga Day. The unit coordinates wide-ranging social service activities such as tree planting drives, voluntary blood donation camps, disaster relief initiatives, and rural awareness campaigns. Many collegiate cadets have distinguished themselves by participating in prestigious National Integration Camps (NIC) and state-level guard of honour contingents.",
-            "Aim of NCC: The Aims of the NCC laid out in 1988 have stood the test of time and continue to meet the requirements expected of it in the current socio-economic scenario of the country. The NCC aims at developing character, comradeship, discipline, a secular outlook, the spirit of adventure, and ideals of selfless service amongst young citizens. Further, it aims at creating a pool of organized, trained, and motivated youth with leadership qualities in all walks of life, who will serve the Nation regardless of which career they choose. Needless to say, the NCC also provides an environment conducive to motivating young Indians to join the Indian Armed Forces.",
-            "Motto of NCC: The need for having a motto for the Corps was discussed in the 11th Central Advisory Committee (CAC) meeting held on 11 Aug 1978. The final decision for selection of 'Unity and Discipline' as motto for the NCC was taken in the 12th CAC meeting held on 12 Oct 1980.",
-            "The NCC Flag: The NCC flag for various units was first introduced in 1951. In 1954, the existing tricolour flag was officially introduced. The three colours depict the three services of the Corps: Red for the Army, Deep Blue for the Navy, and Light Blue for the Air Force. The letters NCC and the golden NCC crest in the middle, encircled by a wreath of lotus flowers, give the flag a colourful look and a distinct identity."
+            "According to the departmental NCC dossier (06_NCC_Profile.docx), the unit is designated NCC 115-C under 22 A Battalion NCC, Tenali (referencing historical 1957 lineage and 50 sanctioned cadets across B.Tech.). In the 2025–26 ICAR Self-Study Report (p.101), NCC cadet enrolment at Dr. NTR College of Agricultural Engineering under 22 Andhra Battalion, Tenali was recorded as initiated on 24.10.2025 with 55 screened students and 18 enrolled cadets (10 Senior Division boys + 8 Senior Wing girls) plus 4 reserve cadets.",
+            "Cadets attend regular training classes on campus in foot drill and military subjects such as Map Reading, and participate in NCC Day, Independence Day, Republic Day, International Yoga Day, tree planting, blood donation, awareness programmes, and National Integration Camps (NIC). The College also runs active NSS units coordinated by Dr. K.V.S. Rami Reddy (Officer-I, 9490845917) and Dr. K. Lavanya (Officer-II, 9295350600).",
+            "Aim of NCC: The Aims of the NCC laid out in 1988 have stood the test of time and continue to meet the requirements expected of it in the current socio-economic scenario of the country. The NCC aims at developing character, comradeship, discipline, a secular outlook, the spirit of adventure, and ideals of selfless service amongst young citizens, creating a pool of organized, trained, and motivated youth with leadership qualities in all walks of life.",
+            "Motto of NCC: The need for having a motto for the Corps was discussed in the 11th Central Advisory Committee (CAC) meeting held on 11 Aug 1978, and 'Unity and Discipline' was selected in the 12th CAC meeting held on 12 Oct 1980.",
+            "The NCC Flag: First introduced in 1951 and finalized as the tricolour in 1954 — Red for the Army, Deep Blue for the Navy, and Light Blue for the Air Force, with the letters NCC and golden crest encircled by lotus flowers."
         ],
         "gallery": [
             {
@@ -1928,14 +1998,12 @@ export const officialStructureData = {
             }
         ],
         "features": [
-            "Prestigious NCC Unit 115-C functioning under 22 A Battalion NCC, Tenali since 1957",
-            "Sanctioned strength of 50 cadets across all four years of B.Tech. (Agricultural Engineering)",
-            "Weekly practical foot drill, military theory classes, map reading, and weapon training",
-            "Ceremonial guard of honour on Independence Day, Republic Day, and NCC Day",
-            "Annual National Integration Camps (NIC) and Combined Annual Training Camps (CATC) participation",
-            "Community outreach: voluntary blood donation, mass afforestation, and Swachh Bharat campaigns",
-            "Grooming youth with high moral character, secular outlook, and motivation to join the Indian Armed Forces",
-            "Active NSS units conducting 7-day special annual rural development camps in adopted villages"
+            "Affiliated to 22 Andhra Battalion NCC, Tenali (Unit 115-C per NCC dossier; 24.10.2025 enrolment batch of 18 + 4 reserve cadets per 2025–26 SSR p.101)",
+            "Training in foot drill and military subjects including Map Reading on the college campus",
+            "Participation in NCC Day, Independence Day, Republic Day, and International Yoga Day",
+            "Participation in National Integration Camps (NIC), tree planting, blood donation, and awareness programmes",
+            "Active NSS Units coordinated by Dr. K.V.S. Rami Reddy (Officer-I) and Dr. K. Lavanya (Officer-II)",
+            "Grooming youth with character, comradeship, discipline, secular outlook, and leadership qualities"
         ]
     },
     {
@@ -1982,7 +2050,7 @@ export const officialStructureData = {
         "slug": "placement-cell",
         "name": "Placement Cell",
         "title": "Career Development Cell & Campus Placement Bureau",
-        "summary": "Fostering professional excellence, industry certifications (IBM, CISCO, Infosys), aptitude mastery, and top corporate placements across 44 recruiting partners, alongside stellar achievements in GATE (AIR 2, 4, 8, 15, 16) and ARS/ICAR examinations.",
+        "summary": "Coordinating campus placements, Student READY industrial internships, and competitive exam preparation under TPO Dr. G. Ravi Babu — recording 190 placed/higher-studies outcomes out of 413 outgoing students (46.97%, SSR Tables 27–28) alongside 44 recruiting partners.",
         "dossier": {
             "path": "/documents/welfare/07_Career_Development_and_Placement_Cell_Profile.docx",
             "filename": "07_Career_Development_and_Placement_Cell_Profile.docx",
@@ -1990,44 +2058,43 @@ export const officialStructureData = {
         },
         "keyStatistics": [
             {
-                "label": "Recruiting Partners",
-                "value": "44 Leading Companies",
-                "icon": "Briefcase"
-            },
-            {
-                "label": "Industry Certifications",
-                "value": "IBM, CISCO, Infosys Partnerships",
+                "label": "SSR Placement Record (2021–26)",
+                "value": "190 / 413 Outgoing (46.97%)",
                 "icon": "CheckCircle2"
             },
             {
+                "label": "Recruiting Partners",
+                "value": "44 Companies & Agro-Firms",
+                "icon": "Briefcase"
+            },
+            {
                 "label": "GATE National Ranks",
-                "value": "AIR 2, 4, 8, 15, 16, 23, 27, 29, 31, 56",
+                "value": "AIR 2, 4, 8, 15, 16, 23, 27, 29, 31, 51",
                 "icon": "Award"
             },
             {
                 "label": "ARS / ICAR Achievers",
-                "value": "AIR 17, 18, 48 (SRF/JRF)",
+                "value": "AIR 17, 19 (18*), 48 (JRF/SRF)",
                 "icon": "GraduationCap"
             },
             {
-                "label": "In-Plant Training",
-                "value": "6-Month Student READY / ELP",
+                "label": "Placement Officer (TPO)",
+                "value": "Dr. G. Ravi Babu (9848572321)",
                 "icon": "Users"
             },
             {
                 "label": "Training Modules",
-                "value": "Soft Skills, Quantitative & Verbal Aptitude",
+                "value": "Soft Skills, Aptitude & Student READY",
                 "icon": "Activity"
             }
         ],
         "fullNarrative": [
-            "Students are encouraged to seek opportunities and enhance their learning experience with practical knowledge. The Career Development Cell (CDC) provides a platform for students and companies alike so that collegiate collaboration is mutually beneficial. Once a student enters this University, the Institution takes the responsibility to develop that individual into a complete personality. Students are provided with umpteen choices to pursue in parallel to their academics. The placement season generates a vibrant environment on campus, leaving no stone unturned to place every eligible student in premier agricultural engineering and tech corporations.",
-            "The Career Development Cell carries the twin responsibility of conducting Career Counseling and Training Programmes, and organizing campus recruitment activities. All students are encouraged to attend training programs for enhanced performance in interviews. The Cell hand-holds students through career guidance, motivational counselling, knowledge sharing, and capacity building. Trainees are closely monitored for improvements and gauged through company-specific Mock tests until they gain industry-ready eligibility.",
-            "Prestigious skill development and certification achievements include JAVA Certification in association with IBM, Network Certification in association with CISCO, DB2 training Certification in association with IBM, and Campus Connect in association with Infosys.",
-            "Soft Skills & Employability: An all-comprehensive soft skill programme aims at enhancing the personality of students right from the first semester. It lays a strong foundation for self-development, develops the right attitude towards personal, social, and professional life, enables students to strengthen interpersonal skills, work effectively in teams, and empowers them in decision-making and conflict resolution with a win-win attitude. It prepares students for the corporate world through video profiles and professional etiquette training.",
-            "Quantitative Aptitude and Logical Reasoning: Equips students to apply basic mathematical concepts coupled with analytical reasoning. It sharpens general mental ability, numeracy, logical reasoning, and equips students with techniques to perform accurate data interpretation.",
-            "Verbal Aptitude: Develops constructive thinking skills underlying verbal logic, enriches vocabulary, equips students with speed reading comprehension and critical reasoning, and strengthens grammar and linguistic proficiency for placement interviews, competitive exams for higher studies (GRE, GMAT, CAT, XAT, TOEFL, IELTS), and Government/Banking sector examinations.",
-            "Objectives: 1. Acquire interpersonal skills and be an effective goal-oriented team player. 2. Develop professionalism with idealistic, practical, and moral values. 3. Acquire communication and problem-solving skills. 4. Build a strong base in fundamental mathematical concepts. 5. Grasp approaches and strategies to solve problems with speed and accuracy. 6. Master fundamental grammatical rules for flawless language usage."
+            "The Career Development & Placement Cell at Dr. NTR College of Agricultural Engineering, Bapatla (coordinated by Training & Placement Officer Dr. G. Ravi Babu, placement.caebpt@angrau.ac.in / 9848572321) coordinates campus recruitment drives, career counseling, Student READY internships, and competitive examination guidance.",
+            "According to the 2025–26 Institutional Self-Study Report (Tables 27 & 28 covering 2021–2026), out of 413 outgoing UG and PG students, 190 students secured placements or progressed to higher studies (overall 46.97%), including 100% outcomes across reported M.Tech. batches and corporate hires at TAFE Chennai (6.0 LPA), Mahindra & Mahindra Mumbai (6.5 LPA), John Deere (4.0 LPA), Infosys (3.5 LPA), Skipper & Metzer India LLP (3.5 LPA), Sids Farm (4.5 LPA), Lactalis India (4.5 LPA), Dhan Foundation (3.0–5.5 LPA), Farm Gate Technologies (3.5 LPA), and Nabhitha Engineering (3.0 LPA).",
+            "Soft Skills & Employability: Structured student grooming builds interpersonal communication, team collaboration, decision-making, professional etiquette, and interview readiness from undergraduate progression through final-year placement drives.",
+            "Quantitative Aptitude and Logical Reasoning: Strengthens numeracy, mathematical problem-solving, analytical reasoning, and accurate data interpretation for campus aptitude assessments and technical screening tests.",
+            "Verbal Aptitude & Competitive Guidance: Builds verbal logic, vocabulary, reading comprehension, and written fluency supporting corporate placements alongside GATE, ICAR-JRF/SRF, ARS, CAT, NMAT, XAT, CMAT, GRE, and Government/Banking sector examinations.",
+            "Note on Source Dossier: The downloaded Placement Cell dossier contains legacy external university boilerplate and third-party IT certification claims (IBM/CISCO/Infosys Campus Connect); official Dr. NTR CAE placement statistics above are sourced directly from SSR Tables 27–28 and institutional placement banners."
         ],
         "gallery": [
             {
@@ -2052,14 +2119,12 @@ export const officialStructureData = {
             }
         ],
         "features": [
-            "Dedicated Career Development Cell coordinating campus recruitments, corporate tie-ups, and career counselling",
-            "Prestigious global technology partnerships: IBM Java & DB2 Certifications, CISCO Network Certification, Infosys Campus Connect",
-            "Stellar national exam track record: GATE AIR 2, 4, 8, 15, 16, 23, 27, 29, 31, 56; ARS & ICAR SRF/JRF AIRs 17, 18, 48",
-            "44 Top Recruiting Partners including John Deere, Mahindra, TAFE, Sonalika, Escorts, Kubota, CNH, New Holland, Netafim, and Adani",
-            "6-Month hands-on Student READY, Experiential Learning Programme (ELP), and In-Plant Training across prominent agro-industries",
-            "Comprehensive multi-semester training modules in Soft Skills, Video Profiling, Quantitative Aptitude, and Verbal Logic",
-            "Rigorous company-specific mock tests, aptitude drills, technical interview coaching, and resume building workshops",
-            "Specialized preparation coaching for international examinations (GRE, GMAT, TOEFL, IELTS, CAT) and Civil/Banking Services"
+            "Dedicated Placement Cell led by TPO Dr. G. Ravi Babu coordinating campus drives, industry liaison, and career counselling",
+            "Verified 2021–26 SSR placement outcomes: 190 placed or in higher studies out of 413 outgoing students (46.97%; 3.0–6.5 LPA reported packages)",
+            "GATE Top Ranks (AIR 2, 4, 8, 15, 16, 23, 27, 29, 31, 51/56) alongside ARS and ICAR JRF/SRF top ranks",
+            "44 Recruiting Partners including John Deere, Mahindra, TAFE, Sonalika, Kubota, CNH, Netafim, Infosys, and agro-enterprises",
+            "Student READY (10-week In-Plant Training & 10-week On-Campus ELP in Sem VII) and skill-partner linkages (IIITDM Jabalpur, WALAMTARI, ICAR-CIAE, NRFMTTI)",
+            "Aptitude, soft skills, technical mock interviews, and competitive exam guidance (GATE, ICAR, CAT, NMAT, XAT, CMAT)"
         ]
     },
     {
@@ -2130,7 +2195,7 @@ export const officialStructureData = {
             "Qualified Medical Doctor appointed on contractual basis for routine consultations and emergency response",
             "Both male and female staff nurses available for continuous patient monitoring, injections, and assistance",
             "Equipped inpatient observation beds for temporary patient rest, first aid, and clinical monitoring",
-            "Systematic digital and manual health register logging every consultation, prescription, and dispensed medication",
+            "Systematic health register logging medical consultations, prescriptions issued, and dispensed medications",
             "Stocked dispensary with essential medicines, emergency drugs, disposables, and monitoring instruments",
             "Critical emergency infrastructure: oxygen cylinders, stretchers, wheelchairs, and medical refrigeration",
             "Healthcare operations and medicine procurement supported by ICAR Student Amenities Funds and collegiate NUF resources"
@@ -2314,7 +2379,7 @@ export const officialStructureData = {
             "Strict zero-tolerance policy in full compliance with Supreme Court, UGC, and ICAR statutory regulations",
             "10-point rigorous prevention framework including daily freshers undertakings collected twice a day",
             "National Anti-Ragging 24x7 Toll-Free Helpline: 1800-180-5522 prominently displayed across campus",
-            "Direct emergency telephone access to Associate Dean (9949906751), OSA (9533877666), and Hostels Wardens",
+            "Direct emergency telephone access to Associate Dean (9985589428), OSA (9177522213), and Hostels Wardens",
             "Active faculty Anti-Ragging Squads conducting unscheduled surprise inspections in hostel blocks",
             "Semi-transparent confidential complaint boxes installed in college buildings and student hostels",
             "Mandatory online and physical affidavit submissions from all admitted students and their parents"
@@ -2353,10 +2418,10 @@ export const officialStructureData = {
             "The Cell conducts special remedial classes in challenging engineering subjects like Applied Mathematics, Thermodynamics, and Computer Programming. It ensures priority allocation of Book Bank Scheme resources, guides students in applying for government stipends, and provides a confidential platform to address any academic or social grievances."
         ],
         "features": [
+            "Cell In-Charge: Dr. B. Raj Kiran (Phone: 8500880340 | Email: scstcell.caebpt@angrau.ac.in)",
             "Ensuring statutory compliance with central and state affirmative action reservation quotas",
             "Remedial academic classes and communicative English skill enhancement tutorials",
-            "Priority access to college library Book Bank schemes and specialized text books",
-            "Liaison with Social Welfare departments for prompt release of scholarships and post-matric allowances"
+            "Priority access to college library Book Bank schemes and Social Welfare scholarship liaison"
         ]
     },
     {
@@ -2392,10 +2457,10 @@ export const officialStructureData = {
             "The Cell conducts regular awareness seminars on personal hygiene, legal rights, mental health, and cyber safety. It organizes self-defense training workshops and maintains confidential grievance channels, ensuring a dignified and supportive collegiate ecosystem for all women on campus."
         ],
         "features": [
+            "Cell In-Charge: Dr. K. Lavanya (Phone: 9295350600 | Email: wpcell.caebpt@angrau.ac.in)",
             "Internal Complaints Committee (ICC) constituted in strict accordance with the POSH Act 2013",
             "Zero tolerance for gender discrimination, intimidation, or harassment across all campus premises",
-            "Regular health, hygiene, cyber safety, and leadership empowerment workshops for female scholars",
-            "Female faculty counsellors providing confidential mental health and personal guidance"
+            "Regular health, hygiene, cyber safety workshops and female faculty counselling support"
         ]
     },
     {
@@ -2476,13 +2541,12 @@ export const officialStructureData = {
         ],
         "features": [
             "Extensive academic collection of 11,934 books, Book Bank schemes, reference volumes, and national/international journals",
+            "Supervised by Library In-Charge Dr. N. Ashok Kumar (lib.caebpt@angrau.ac.in); 2025–26 SSR notes 12,190 books & 517 periodicals alongside 11,934 books in the Library dossier",
             "Integrated modern library automation with KOHA Library Management Software and OPAC cataloguing",
-            "Specialized preparation collection for competitive exams: UPSC, APPSC, Bank PO, GRE, GMAT, TOEFL, IELTS, and CAT",
-            "Daily English and Telugu newspapers alongside esteemed agricultural magazines: Annadata, Rythunestham, and Vyavasayam",
-            "Two fully air-conditioned computer centers: UG Lab with 40 PCs and PG Research Lab with 15 high-end PCs",
-            "40 MBPS dedicated high-speed Internet connectivity facilitating smooth digital research and electronic access",
-            "Consortium digital databases: CeRA, KrishiKosh, CAB Abstracts, EBSCO, Elsevier e-books, Indiastat, DELNET, and EZ Proxy",
-            "On-site student reprographic services including laser printing, document scanning, and photocopying"
+            "Competitive exam resources (UPSC, APPSC, BSRB Bank, GRE, GMAT, TOEFL, IELTS, CAT) and Telugu/English dailies & magazines (Annadata, Rythunestham, Vyavasayam)",
+            "Two fully air-conditioned computer centres: UG Lab with 40 PCs and PG Research Lab with 15 high-end PCs on 40 MBPS dedicated Internet",
+            "Consortium databases: CeRA, KrishiKosh, CAB Abstracts, EBSCO, Elsevier e-books, Indiastat, DELNET, and EZ Proxy",
+            "On-site reprographic support including photocopying, computer printing, and digital browsing"
         ]
     }
   ],

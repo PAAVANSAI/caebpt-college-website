@@ -155,7 +155,7 @@ export default function Hero() {
                     alt={slide.alt || "Campus view at Dr NTR CAE Bapatla"}
                     className="w-full h-full object-cover object-center"
                     loading={idx === 0 ? "eager" : "lazy"}
-                    fetchpriority={idx === 0 ? "high" : "low"}
+                    fetchPriority={idx === 0 ? "high" : "low"}
                     decoding="async"
                   />
                 )}

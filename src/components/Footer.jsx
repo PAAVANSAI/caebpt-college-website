@@ -5,7 +5,11 @@ import CollegeEmblem from './CollegeEmblem';
 import { useWebsite } from '../context/WebsiteContext';
 
 export default function Footer() {
-  const { collegeInfo, departments } = useWebsite();
+  const { collegeInfo, departments, officialStructure } = useWebsite();
+  const navDepartments =
+    (Array.isArray(officialStructure?.academics?.departments) && officialStructure.academics.departments.length > 0
+      ? officialStructure.academics.departments
+      : departments) || [];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -82,10 +86,10 @@ export default function Footer() {
               Engineering Wings
             </h4>
             <ul className="space-y-2 text-xs">
-              {(Array.isArray(departments) ? departments : []).map((d) => (
-                <li key={d.id}>
+              {navDepartments.map((d) => (
+                <li key={d.id || d.slug}>
                   <Link
-                    to={`/academics/departments/${d.id}`}
+                    to={`/departments/${d.slug || d.id}`}
                     className="text-slate-400 hover:text-[#ecc75f] transition-colors flex items-center gap-1.5"
                     style={{ textDecoration: 'none' }}
                   >

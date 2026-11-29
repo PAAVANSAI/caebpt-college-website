@@ -60,7 +60,7 @@ function hasAuthenticatedAdmin() {
   return Boolean(auth.currentUser);
 }
 
-const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_25_qa_verified_v15';
+const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_deans_update_v18';
 
 function sanitizeOfficialStructure(data) {
   if (!data || typeof data !== 'object') return defaultOfficialStructure;
@@ -108,14 +108,8 @@ function sanitizeOfficialStructure(data) {
       return d;
     });
 
-    // Ensure the primary ICAR Accreditation Order is ALWAYS at position 1, followed by other statutory documents
-    mergedDocs = [...missingDefaults, ...updatedUserDocs].sort((a, b) => {
-      const aPrimary = a.isPrimaryOrder || a.id === 'icar-accreditation-order-2026-2031' || a.id === 'icar-accreditation-order';
-      const bPrimary = b.isPrimaryOrder || b.id === 'icar-accreditation-order-2026-2031' || b.id === 'icar-accreditation-order';
-      if (aPrimary && !bPrimary) return -1;
-      if (bPrimary && !aPrimary) return 1;
-      return (a.order || 0) - (b.order || 0);
-    }).map((doc, idx) => ({
+    // Keep newly added statutory docs while preserving admin order & edits
+    mergedDocs = [...missingDefaults, ...updatedUserDocs].map((doc, idx) => ({
       ...doc,
       order: idx + 1
     }));
@@ -154,7 +148,7 @@ function sanitizeOfficialStructure(data) {
     name: (isDeanStale || !data.messages?.dean?.name)
       ? defaultOfficialStructure.messages.dean.name
       : data.messages.dean.name,
-    qualification: "",
+    qualification: data.messages?.dean?.qualification ?? defaultOfficialStructure.messages.dean.qualification,
     image: (isDeanStale || !deanRawImage || deanRawImage.includes('unsplash.com') || deanRawImage.includes('avatars'))
       ? defaultOfficialStructure.messages.dean.image
       : deanRawImage,
@@ -180,7 +174,7 @@ function sanitizeOfficialStructure(data) {
     name: (isAssocDeanMsgStale || !data.messages?.associateDean?.name)
       ? defaultOfficialStructure.messages.associateDean.name
       : data.messages.associateDean.name,
-    qualification: "",
+    qualification: data.messages?.associateDean?.qualification ?? defaultOfficialStructure.messages.associateDean.qualification,
     image: (isAssocDeanMsgStale || !assocDeanRawImage || assocDeanRawImage.includes('unsplash.com') || assocDeanRawImage.includes('avatars'))
       ? defaultOfficialStructure.messages.associateDean.image
       : assocDeanRawImage,
@@ -212,7 +206,9 @@ function sanitizeOfficialStructure(data) {
     deansOfFaculty: {
       ...defaultOfficialStructure.administration.deansOfFaculty,
       ...(data.administration?.deansOfFaculty || {}),
-      facultyDeans: defaultOfficialStructure.administration.deansOfFaculty.facultyDeans
+      facultyDeans: Array.isArray(data.administration?.deansOfFaculty?.facultyDeans) && data.administration.deansOfFaculty.facultyDeans.length > 0
+        ? data.administration.deansOfFaculty.facultyDeans
+        : defaultOfficialStructure.administration.deansOfFaculty.facultyDeans
     },
     associateDean: isAssocDeanStale || !data.administration?.associateDean
       ? defaultOfficialStructure.administration.associateDean
@@ -297,19 +293,16 @@ function sanitizeOfficialStructure(data) {
           ...defCourse,
           ...userCourse,
           intake: isStaleIntake ? defCourse.intake : userCourse.intake,
-          intakeTable: defCourse.intakeTable,
+          intakeTable: (!isStaleIntake && Array.isArray(userCourse.intakeTable) && userCourse.intakeTable.length > 0)
+            ? userCourse.intakeTable
+            : defCourse.intakeTable,
           intakeBreakdown: defCourse.intakeBreakdown || userCourse.intakeBreakdown
         };
       }),
       departments: (() => {
         const userDepts = data.academics?.departments;
         const isDeptsStale = !Array.isArray(userDepts) ||
-          userDepts.length < 6 ||
-          !userDepts.some(d => d.id === 'ide' || d.slug?.includes('irrigation')) ||
-          !userDepts.some(d => d.id === 'fmpe' && d.hodAndFaculty?.hodName?.includes('Rami Reddy')) ||
-          !userDepts.some(d => (d.id === 'apfe' || d.id === 'pfe') && d.hodAndFaculty?.hodName?.includes('Sreenivasula')) ||
-          !userDepts.some(d => d.id === 'ree' && d.hodAndFaculty?.hodName?.includes('Vishnu Vardhan')) ||
-          !userDepts.some(d => d.id === 'beas' && d.hodAndFaculty?.hodName?.includes('Lavanya')) ||
+          userDepts.length === 0 ||
           JSON.stringify(userDepts).includes('Placeholder') ||
           JSON.stringify(userDepts).includes('Dr. Ch. Srinivas') ||
           JSON.stringify(userDepts).includes('Dr. M. S. Reddy') ||
@@ -319,29 +312,30 @@ function sanitizeOfficialStructure(data) {
           JSON.stringify(userDepts).includes('Room 204') ||
           JSON.stringify(userDepts).includes('Room 301') ||
           JSON.stringify(userDepts).includes('Grain Drying & Milling Technology') ||
-          userDepts.some(d => !d.hodAndFaculty || !d.hodAndFaculty.hodName || d.hodAndFaculty.hodName.includes('Placeholder')) ||
-          !userDepts.every(d => d.hodAndFaculty?.hodPhoto);
+          userDepts.some(d => !d.hodAndFaculty || !d.hodAndFaculty.hodName || d.hodAndFaculty.hodName.includes('Placeholder'));
 
         if (isDeptsStale) {
           return defaultOfficialStructure.academics.departments;
         }
 
-        return defaultOfficialStructure.academics.departments.map(defDept => {
-          const userDept = userDepts.find(d => d.id === defDept.id || d.slug === defDept.slug);
-          if (!userDept || JSON.stringify(userDept).includes('Placeholder') || JSON.stringify(userDept).includes('Dr. Ch. Srinivas') || JSON.stringify(userDept).includes('Dr. M. S. Reddy') || JSON.stringify(userDept).includes('Dr. B. Anjaneyulu')) {
-            return defDept;
+        const defaultDepts = defaultOfficialStructure.academics.departments;
+        return userDepts.map((userDept) => {
+          const defDept = defaultDepts.find(d => d.id === userDept.id || d.slug === userDept.slug);
+          if (!defDept) {
+            // Custom admin-added department: preserve as-is
+            return userDept;
           }
           const defHod = defDept.hodAndFaculty || {};
           const userHod = userDept.hodAndFaculty || {};
           const userMembers = Array.isArray(userHod.facultyMembers) && userHod.facultyMembers.length > 0
             ? userHod.facultyMembers.map((uMem) => {
-                const defMem = (defHod.facultyMembers || []).find((m) => m.id === uMem.id || m.name?.toLowerCase() === uMem.name?.toLowerCase()) || {};
-                return {
-                  ...defMem,
-                  ...uMem,
-                  photo: uMem.photo || defMem.photo
-                };
-              })
+              const defMem = (defHod.facultyMembers || []).find((m) => m.id === uMem.id || m.name?.toLowerCase() === uMem.name?.toLowerCase()) || {};
+              return {
+                ...defMem,
+                ...uMem,
+                photo: uMem.photo || defMem.photo
+              };
+            })
             : defHod.facultyMembers || [];
 
           return {
@@ -424,6 +418,13 @@ export function WebsiteProvider({ children }) {
       if (storedVersion !== STRUCTURE_CACHE_VERSION) {
         localStorage.setItem('caebpt_structure_version', STRUCTURE_CACHE_VERSION);
         localStorage.removeItem('caebpt_official_structure');
+        localStorage.removeItem('caebpt_college_info');
+        localStorage.removeItem('caebpt_notices');
+        localStorage.removeItem('caebpt_faculty');
+        localStorage.removeItem('caebpt_programs');
+        localStorage.removeItem('caebpt_facilities');
+        localStorage.removeItem('caebpt_departments');
+        localStorage.removeItem('caebpt_gallery');
         return defaultOfficialStructure;
       }
       const saved = localStorage.getItem('caebpt_official_structure');
@@ -555,7 +556,6 @@ export function WebsiteProvider({ children }) {
   });
 
   const [siteSettings, setSiteSettings] = useState(() => {
-    const saved = localStorage.getItem('caebpt_site_settings');
     const defaults = {
       emergencyBannerActive: true,
       emergencyBannerText: "AP EAPCET & ICAR AIEEA Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active.",
@@ -568,7 +568,14 @@ export function WebsiteProvider({ children }) {
       topBarTimings: "Mon - Sat: 9 AM - 5 PM",
       topBarPhone: "+91 8643 224025"
     };
-    return saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
+    try {
+      const saved = localStorage.getItem('caebpt_site_settings');
+      if (!saved) return defaults;
+      const parsed = JSON.parse(saved);
+      return parsed && typeof parsed === 'object' ? { ...defaults, ...parsed } : defaults;
+    } catch {
+      return defaults;
+    }
   });
 
   // Real-time Cloud Analytics & Stats
@@ -948,6 +955,7 @@ export function WebsiteProvider({ children }) {
       hodAndFaculty: {
         hodName: deptData.hodName || 'Head of Department',
         hodDesignation: deptData.hodDesignation || 'Professor & Head',
+        hodPhoto: deptData.hodPhoto || '',
         hodSpecialization: deptData.hodSpecialization || 'Agricultural Engineering & Allied Technologies',
         facultyMembers: Array.isArray(deptData.facultyMembers) ? deptData.facultyMembers : []
       }

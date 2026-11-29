@@ -41,7 +41,7 @@ export default function AwardsPage() {
 
   useEffect(() => {
     const q = searchParams.get('section') || searchParams.get('tab');
-    if (q) setActiveTab(q);
+    setActiveTab(q || 'all');
   }, [searchParams]);
 
   const handleTabChange = (tabKey) => {
@@ -139,7 +139,7 @@ export default function AwardsPage() {
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-200 mt-0.5">
                 Total Accolades
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">Official Table 29 Register</div>
+              <div className="text-[10px] text-slate-400 mt-0.5">18 Faculty, 1 Design Patent, 1 Student</div>
             </div>
           </div>
         </div>

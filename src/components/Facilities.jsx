@@ -8,7 +8,7 @@ export default function Facilities() {
   const facilitiesList = Array.isArray(contextFacilities) && contextFacilities.length > 0 ? contextFacilities : defaultFacilitiesData;
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'Engineering Labs', 'Academic Infrastructure', 'Processing & R&D', 'Student Amenities'];
+  const categories = ['All', 'Engineering Labs', 'Computational Labs', 'Academic Infrastructure', 'Processing & R&D', 'Student Amenities'];
 
   const filteredFacilities = selectedCategory === 'All'
     ? facilitiesList

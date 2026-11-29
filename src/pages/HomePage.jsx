@@ -31,7 +31,14 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
   const { siteSettings, officialStructure, collegeInfo } = useWebsite();
   const currentStructure = officialStructure || officialStructureData;
   const currentCollegeInfo = collegeInfo || defaultCollegeInfo;
-  const institutionalHighlights = currentCollegeInfo.institutionalHighlights || defaultCollegeInfo.institutionalHighlights;
+  const heroHighlights = currentStructure?.hero?.highlights;
+  const institutionalHighlights = (Array.isArray(heroHighlights) && heroHighlights.length > 0)
+    ? heroHighlights.map((h) => ({
+        value: h.value ?? h.count ?? '',
+        label: h.label ?? '',
+        subtitle: h.subtitle ?? h.note ?? ''
+      }))
+    : (currentCollegeInfo.institutionalHighlights || defaultCollegeInfo.institutionalHighlights);
   const messages = currentStructure?.messages || officialStructureData.messages;
   const deanMessage = messages?.dean || officialStructureData.messages.dean;
   const assocDeanMessage = messages?.associateDean || officialStructureData.messages.associateDean;
@@ -95,7 +102,7 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
         </head>
         <body>
           <div class="no-print" style="margin-bottom: 20px; text-align: right;">
-            <button onclick="window.print()" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as Official PDF</button>
+            <button id="print-official-doc-btn" type="button" style="padding: 8px 18px; background: #0b1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print / Save as Official PDF</button>
           </div>
           <div class="header">
             <div class="crest">COLLEGE OF AGRICULTURAL ENGINEERING, BAPATLA</div>
@@ -120,6 +127,10 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
         </html>
       `);
       win.document.close();
+      const printBtn = win.document.getElementById('print-official-doc-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => win.print());
+      }
     }
   };
 
@@ -130,7 +141,7 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
         <div className="bg-[#b45309] text-white py-1.5 sm:py-2 px-3 sm:px-4 text-[11px] sm:text-xs font-semibold flex items-center justify-between border-b border-[#d97706]">
           <div className="container flex items-center gap-1.5 sm:gap-2 justify-center text-center leading-snug">
             <AlertCircle className="w-3.5 h-3.5 text-[#fae4a4] flex-shrink-0" />
-            <span>{siteSettings?.emergencyBannerText || 'AP EAPCET & ICAR AIEEA 2025–26 Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active.'}</span>
+            <span>{siteSettings?.emergencyBannerText || 'AP EAPCET & ICAR AIEEA Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active.'}</span>
           </div>
         </div>
       )}

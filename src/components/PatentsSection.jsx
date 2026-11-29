@@ -103,7 +103,7 @@ export default function PatentsSection() {
                 {patent.filingDate && (
                   <div className="flex items-center justify-between text-slate-600 gap-2">
                     <span className="font-semibold text-slate-700">
-                      {patent.designNo ? 'Registration / Reciprocity Date:' : 'Filing Date:'}
+                      {patent.designNo ? 'Filing / Registration Date:' : 'Filing Date:'}
                     </span>
                     <span>{patent.filingDate}</span>
                   </div>

@@ -20,19 +20,36 @@ export default function AdministrationPage() {
   const { officialStructure } = useWebsite();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTab = searchParams.get('tab') || 'vc';
+  const staffFilter = (searchParams.get('staff') || '').trim();
   const [activeTab, setActiveTab] = useState(initialTab);
 
   const administration = officialStructure?.administration || officialStructureData.administration;
 
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab) setActiveTab(tab);
+    setActiveTab(tab || 'vc');
   }, [searchParams]);
 
   const handleTabChange = (tabKey) => {
     setActiveTab(tabKey);
     setSearchParams({ tab: tabKey });
   };
+
+  const fullStaffList = administration?.supportingStaff?.staffList || officialStructureData.administration.supportingStaff.staffList || [];
+  const filteredStaffList = staffFilter
+    ? fullStaffList.filter((staff) => {
+        const hay = `${staff.role || ''} ${staff.designation || ''} ${staff.duties || ''}`.toLowerCase();
+        const q = staffFilter.toLowerCase();
+        if (q.includes('warden')) return hay.includes('warden');
+        if (q.includes('academic')) return hay.includes('academic') || hay.includes('oam');
+        if (q.includes('student affairs')) return hay.includes('student affairs') || hay.includes('osa');
+        if (q.includes('placement')) return hay.includes('placement');
+        if (q.includes('transport')) return hay.includes('transport');
+        if (q.includes('administrative officer')) return hay.includes('administrative officer');
+        return hay.includes(q);
+      })
+    : fullStaffList;
+  const displayedStaffList = filteredStaffList.length > 0 ? filteredStaffList : fullStaffList;
 
   const tabs = [
     { key: 'vc', label: 'Vice-Chancellor', icon: Shield },
@@ -147,7 +164,7 @@ export default function AdministrationPage() {
                     {administration?.deansOfFaculty?.title || officialStructureData.administration.deansOfFaculty.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mb-6">
-                    Faculty deans coordinating engineering, agronomic, and post-graduate studies across ANGRAU colleges:
+                    University deans and statutory officers coordinating academic governance, examinations, postgraduate studies, and student affairs across ANGRAU:
                   </p>
                 </div>
 
@@ -170,6 +187,9 @@ export default function AdministrationPage() {
                       <div className="flex-1 text-center sm:text-left space-y-1.5">
                         <h4 className="font-bold text-navy-950 text-base">{dean.name}</h4>
                         <p className="text-xs font-extrabold text-[#854d0e]">{dean.designation}</p>
+                        {dean.qualification && (
+                          <p className="text-[11px] font-semibold text-slate-600">{dean.qualification}</p>
+                        )}
                         {dean.responsibilities && (
                           <p className="text-xs text-slate-600 leading-relaxed">{dean.responsibilities}</p>
                         )}
@@ -271,18 +291,45 @@ export default function AdministrationPage() {
             {/* SUBSECTION 4: SUPPORTING STAFF */}
             {activeTab === 'supporting-staff' && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
-                <div className="border-b border-slate-200 pb-4">
-                  <span className="badge badge-navy text-xs font-bold uppercase mb-1">Collegiate Officers In-Charge</span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950 mb-2">
-                    {administration?.supportingStaff?.title || officialStructureData.administration.supportingStaff.title}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    {administration?.supportingStaff?.description || officialStructureData.administration.supportingStaff.description}
-                  </p>
+                <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span className="badge badge-navy text-xs font-bold uppercase mb-1">Collegiate Officers In-Charge</span>
+                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-950 mb-2">
+                      {administration?.supportingStaff?.title || officialStructureData.administration.supportingStaff.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      {administration?.supportingStaff?.description || officialStructureData.administration.supportingStaff.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+                    <a
+                      href="/documents/administration/College_Administrative_Governance_and_Staff.docx"
+                      download="College_Administrative_Governance_and_Staff.docx"
+                      className="btn btn-outline btn-xs text-xs font-bold inline-flex items-center gap-1.5"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <FileText className="w-3.5 h-3.5 text-[#d4a72c]" />
+                      <span>Governance Profile (.docx)</span>
+                    </a>
+                    {staffFilter && (
+                      <>
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#fdf5df] text-[#854d0e] border border-[#fae4a4]">
+                          Filter: {staffFilter}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setSearchParams({ tab: 'supporting-staff' })}
+                          className="btn btn-outline btn-xs text-xs font-bold cursor-pointer"
+                        >
+                          Show All ({fullStaffList.length})
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {(administration?.supportingStaff?.staffList || officialStructureData.administration.supportingStaff.staffList || []).map((staff, idx) => (
+                  {displayedStaffList.map((staff, idx) => (
                     <div
                       key={idx}
                       className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between hover:shadow-lg hover:border-[#d4a72c]/60 transition-all duration-200 group"
