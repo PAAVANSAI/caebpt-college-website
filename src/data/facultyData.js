@@ -434,8 +434,9 @@ export const facultyData = [
       "Head of Department guiding undergraduate, postgraduate (M.Tech), and Ph.D. research programmes in Processing & Food Engineering.",
       "Executive leadership as Officer Incharge of Academic Matters (PG) for collegiate M.Tech and Ph.D. scholars.",
       "Coordinator for ICAR Accreditation Self-Study Report (Task Committee) for Ph.D. (Agricultural Engineering) - Processing & Food Engineering.",
-      "Research supervision for student projects: Pulse milling, Tribolium separator from rice, grain storage environment monitoring, and shelf-life enhancement of pomegranate arils (College SSR pp. 73–80).",
-      "Co-inventor on Indian Design Patent No. 500072-001 ('Auger Dosing System', Granted 03.09.2026) and key contributor to ELP food products (Instant Ragi Dosa Mix, Multi-Millet Atta, Gud Makhana, and Ragi Malt)."
+      "Research supervision for student thesis projects: Pulse milling, radiofrequency processing, grain storage environment monitoring, and shelf-life enhancement of pomegranate arils.",
+      "Key contributor to the establishment and commercial protocols for Experiential Learning Programme (ELP) food products: Instant Ragi Dosa Mix, Multi-Millet Atta, Gud Makhana, and Ragi Malt.",
+      "Co-inventor on Indian Design Patent No. 500072-001 ('Auger Dosing System', Granted 03.09.2026)."
     ],
     "publicationCounts": {
       "journals": 28,
@@ -469,7 +470,7 @@ export const facultyData = [
     "altEmail": "oam.caebpt@angrau.ac.in",
     "phone": "9440363112",
     "office": "Department of Renewable Energy Engineering, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D. (Agricultural Process & Food Engineering)",
+    "qualification": "Ph.D. (Agricultural Process & Food Engineering), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
     "experience": "18 Years Teaching, Research & Academic Leadership (ICAR SSR Section 6.5.2.3)",
     "administrativeRoles": [
       "Professor & Head i/c, Department of Renewable Energy Engineering",
@@ -479,7 +480,19 @@ export const facultyData = [
       {
         "degree": "Doctor of Philosophy (Ph.D.) in Agricultural Process & Food Engineering",
         "year": "",
-        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU) Faculty Cadre (per ICAR SSR Section 6.5.2.3)",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
+      },
+      {
+        "degree": "Master of Technology (M.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
+      },
+      {
+        "degree": "Bachelor of Technology (B.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
         "thesis": ""
       }
     ],
@@ -490,9 +503,11 @@ export const facultyData = [
       "Renewable energy systems for agro-processing"
     ],
     "notableContributions": [
-      "Professor & Head in-charge for Department of Renewable Energy Engineering and teaching Professor in Processing & Food Engineering.",
-      "Serves as Officer Incharge of Academic Matters (UG) and IT Wing Incharge (College Governance Doc).",
-      "Guided UG research on Ultrasonic Assisted Osmo-Convective Drying of Onion Slices, Loose Oil Palm Fruit Collector, and Freeze-Drying Bitterness Masking of Sweet Orange Juice (College SSR pp. 76–80).",
+      "Professor & Head in-charge for Department of Renewable Energy Engineering.",
+      "Guided student research on Ultrasonic Assisted Osmo-Convective Drying of Onion Slices (ICAR SSR).",
+      "Curricular delivery and practical training across solar, biomass, and renewable energy technologies.",
+      "Serves as Officer Incharge of Academic Matters (UG) and IT Wing Incharge at Dr. NTR CAE, Bapatla.",
+      "Guided B.Tech student research on Fabrication of Loose Oil Palm Fruit Collector (2024) and Carrier Material Bitterness Masking of Sweet Orange Juice through Freeze-Drying (2025).",
       "Co-inventor on Indian Design Patent No. 403517-001 for 'Chilli Compaction-Cum-Bagging Unit' (Granted 17.05.2024)."
     ],
     "publicationCounts": {},
@@ -520,7 +535,7 @@ export const facultyData = [
     "altEmail": "nss.caebpt@angrau.ac.in",
     "phone": "9182164437",
     "office": "Department of Basic Engineering and Applied Sciences, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D. (Processing & Food Engineering, ANGRAU 2022)",
+    "qualification": "Ph.D. (Processing & Food Engineering, ANGRAU 2022), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
     "experience": "18 Years Teaching & Research Experience (ICAR SSR Section 6.5.2.3)",
     "administrativeRoles": [
       "Associate Professor & Head of Department (BEAS)",
@@ -533,6 +548,18 @@ export const facultyData = [
         "year": "2022",
         "institution": "Dr. N.T.R. College of Agricultural Engineering, Bapatla (Acharya N.G. Ranga Agricultural University)",
         "thesis": "Design and Development of Low-Cost Ripening Chamber for Mango and Papaya"
+      },
+      {
+        "degree": "Master of Technology (M.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
+      },
+      {
+        "degree": "Bachelor of Technology (B.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
       }
     ],
     "specialization": "Processing & Food Engineering, Post-Harvest Ripening Systems & CFD Modeling, Basic Engineering & Applied Sciences",
@@ -543,8 +570,8 @@ export const facultyData = [
     ],
     "notableContributions": [
       "Head of Department (BEAS) and Associate Professor teaching UG, PG, and Ph.D. courses in Processing & Food Engineering.",
-      "Guided UG research on sesame oil extraction, foam-mat drying of tomato, carrot freeze-drying, ultrasonication of button mushrooms, and edible coatings on sapota (College SSR pp. 74–79).",
-      "NSS Programme Officer – II, Member of Women Protection Cell, and Chairperson of Anti-Ragging Squad V (College SSR Tables 9 & 10)."
+      "Guided UG research on sesame oil extraction kinetics, foam-mat drying of tomato, carrot freeze-drying, ultrasonication of button mushrooms, and edible coatings on sapota.",
+      "NSS Programme Officer – II, Member of Women Protection Cell, and Chairperson of Anti-Ragging Squad V at Dr. NTR CAE, Bapatla."
     ],
     "publicationCounts": {},
     "publications": "",
@@ -568,7 +595,7 @@ export const facultyData = [
     "email": "pravallikabogala@gmail.com",
     "phone": "9866486926",
     "office": "Department of Processing and Food Engineering, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D. (Processing & Food Engineering, ICAR-IARI New Delhi 2025)",
+    "qualification": "Ph.D. (Processing & Food Engineering, ICAR-IARI New Delhi 2025), M.Tech (Agricultural Process & Food Engineering)",
     "experience": "2 Years Teaching & Research Experience (ICAR SSR Section 6.5.2.3)",
     "administrativeRoles": [
       "Member, Anti-Ragging Squad V (Dr. NTR CAE, Bapatla)"
@@ -579,6 +606,12 @@ export const facultyData = [
         "year": "2025",
         "institution": "ICAR\u2013Indian Agricultural Research Institute (IARI), New Delhi (Research conducted at ICAR\u2013CIAE, Bhopal)",
         "thesis": "In-situ stabilization of rice bran with infrared heating of brown rice"
+      },
+      {
+        "degree": "Master of Technology (M.Tech) in Agricultural Process & Food Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
       }
     ],
     "specialization": "Processing & Food Engineering, Infrared Stabilization of Rice Bran, Grain Milling & Byproduct Valorization",
@@ -590,7 +623,7 @@ export const facultyData = [
     "notableContributions": [
       "Doctoral degree conferred at the 63rd Convocation of ICAR\u2013IARI, New Delhi (2025) for research conducted at ICAR\u2013CIAE, Bhopal.",
       "Contributes to undergraduate instruction and food processing laboratory practicals in Processing & Food Engineering at Dr. NTR CAE, Bapatla.",
-      "Member of Anti-Ragging Squad V at Dr. NTR CAE, Bapatla (College SSR Table 9)."
+      "Member of Anti-Ragging Squad V at Dr. NTR CAE, Bapatla."
     ],
     "publicationCounts": {},
     "publications": "",
@@ -609,7 +642,7 @@ export const facultyData = [
     "email": "dd.smith@angrau.ac.in",
     "phone": "9949906751",
     "office": "AICRP on PHET Scheme Facility, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D. (Post-Harvest & Food Process Engineering)",
+    "qualification": "Ph.D. (Post-Harvest & Food Process Engineering), M.Tech (Ag. Engg)",
     "experience": "Senior Professor, Principal Scientist & Former Associate Dean",
     "administrativeRoles": [
       "Principal Scientist & Head, ICAR-AICRP on Post Harvest Engineering & Technology (PHET), Bapatla Centre",
@@ -619,9 +652,15 @@ export const facultyData = [
     ],
     "education": [
       {
-        "degree": "Doctor of Philosophy (Ph.D.) in Agricultural / Food Process Engineering",
+        "degree": "Doctor of Philosophy (Ph.D.) in Agricultural Engineering (Post Harvest Engineering)",
         "year": "",
-        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU) Faculty Cadre",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
+      },
+      {
+        "degree": "Master of Technology (M.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
         "thesis": ""
       }
     ],
@@ -632,10 +671,10 @@ export const facultyData = [
       "Enzymatic processing of oilseeds and agricultural waste valorization"
     ],
     "notableContributions": [
-      "Heads the ICAR\u2013AICRP on Post Harvest Engineering & Technology (PHET) Bapatla Centre.",
+      "Heads the ICAR\u2013AICRP on Post Harvest Engineering & Technology (PHET), Bapatla Centre.",
       "Served as Associate Dean of Dr. NTR CAE, Bapatla (chairing the ICAR Accreditation SSR Task Committee) and formerly as Associate Dean, CFST Pulivendula.",
-      "Supervised Ph.D. dissertations on Continuous Ohmic Heating System for Rice Bran Stabilization (2022) and Computer Vision Classification System for Fruits (2022) (Ph.D. PFE SSR p.33).",
-      "Guided UG B.Tech research on PTO-operated Mobile Rice Mill and Jamun-Ginger RTS beverage (College SSR p.79)."
+      "Supervised Ph.D. dissertations on Continuous Ohmic Heating System for Rice Bran Stabilization (2022) and Computer Vision Classification System for Fruits (2022).",
+      "Guided UG B.Tech research on PTO-operated Mobile Rice Mill and Jamun-Ginger RTS beverage."
     ],
     "publicationCounts": {},
     "publications": "",
@@ -654,7 +693,7 @@ export const facultyData = [
     "email": "v.vasudevarao@angrau.ac.in",
     "phone": "9177101614",
     "office": "AICRP on PHET Scheme Facility, Dr. NTR CAE, Bapatla",
-    "qualification": "Ph.D. (Processing & Food Engineering, ANGRAU 2022)",
+    "qualification": "Ph.D. (Processing & Food Engineering, ANGRAU 2022), M.Tech (Ag. Engg)",
     "experience": "12 Years Academic & Research Experience (ICAR SSR Section 6.5.2.3)",
     "administrativeRoles": [
       "Scientist, ICAR - AICRP on PHET Bapatla Centre"
@@ -665,6 +704,12 @@ export const facultyData = [
         "year": "2022",
         "institution": "Dr. N.T.R. College of Agricultural Engineering, Bapatla (Acharya N.G. Ranga Agricultural University)",
         "thesis": "Development of Ohmic Heat-Assisted Vacuum Evaporation System for Selected Fruit Juices"
+      },
+      {
+        "degree": "Master of Technology (M.Tech) in Agricultural Engineering",
+        "year": "",
+        "institution": "Acharya N.G. Ranga Agricultural University (ANGRAU)",
+        "thesis": ""
       }
     ],
     "specialization": "Ohmic Heat-Assisted Vacuum Evaporation, Non-Destructive Food Quality Evaluation & Minor Millet Processing",
@@ -676,7 +721,7 @@ export const facultyData = [
     "notableContributions": [
       "Scientist / Senior Scientist in ICAR\u2013AICRP on Post Harvest Engineering & Technology (PHET), Bapatla Centre.",
       "Co-inventor on Indian Design Patent No. 403517-001 ('Chilli Compaction-Cum-Bagging Unit', Granted 17.05.2024).",
-      "Guided B.Tech research on Performance Evaluation of Accelerated Ageing Chamber for Paddy (College SSR p.78)."
+      "Guided B.Tech research on Performance Evaluation of Accelerated Ageing Chamber for Paddy."
     ],
     "publicationCounts": {},
     "publications": "",
@@ -1293,7 +1338,7 @@ export const facultyData = [
       "Value-added food products and grain flaking equipment design"
     ],
     "notableContributions": [
-      "Serving as executive and academic head of Dr. N.T.R. College of Agricultural Engineering, Bapatla (assumed office 07.08.2026, College SSR p.24).",
+      "Serving as executive and academic head of Dr. N.T.R. College of Agricultural Engineering, Bapatla (assumed office 07.08.2026).",
       "Previously served as Professor & Associate Dean at Dr. N.T.R. College of Food Science & Technology (CFST), Bapatla, establishing Food Processing Technology labs.",
       "Developed a low-capacity flaking machine for sorghum and led value-added millet product initiatives under RKVY."
     ],

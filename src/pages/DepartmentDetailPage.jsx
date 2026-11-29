@@ -258,6 +258,10 @@ export default function DepartmentDetailPage() {
                   ree: {
                     path: '/documents/departments/Department_Renewable_Energy_Engineering_Profile.docx',
                     name: 'Department_Renewable_Energy_Engineering_Profile.docx'
+                  },
+                  beas: {
+                    path: '/documents/departments/Department_Basic_Engineering_and_Applied_Sciences_Profile.docx',
+                    name: 'Department_Basic_Engineering_and_Applied_Sciences_Profile.docx'
                   }
                 };
                 const dDoc = deptDocs[(currentDept.id || '').toLowerCase()];
