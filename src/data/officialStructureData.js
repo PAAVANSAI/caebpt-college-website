@@ -1589,16 +1589,16 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_b_sreenivasula_reddy.webp",
           hodPhone: "9618800819",
           hodEmail: "b.sreenivasulareddy@angrau.ac.in",
-          hodQualifications: "Ph.D. (Univ. of Nebraska-Lincoln, USA 2015), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
+          hodQualifications: "Ph.D. (Agril. & Biological Systems Engg., Univ. of Nebraska-Lincoln, USA 2015), M.Tech (Post-Harvest Engg., IIT Kharagpur 2000)",
           hodSpecialization: "Post-Harvest Engineering, Radiofrequency Thermal Processing & Food Value Addition",
-          hodAwards: "State Best Teacher Award 2026 (Govt. of AP), ANGRAU Meritorious Teacher Award (2021–22), ISAE Best Paper Award 2025, Indian Design Patent on “Auger Dosing System” (Design No. 500072-001, 2026)",
+          hodAwards: "State Teacher Award 2026 (Govt. of AP), ANGRAU Meritorious Teacher Award (2017, presented 2022), ISAE Best JAEI Paper Award 2025, Tata Scholar (2012–13), Design Patent No. 500072-001",
           facultyMembers: [
             {
               id: "dr-s-vishnu-vardhan",
               name: "Dr. S. Vishnu Vardhan",
               designation: "Professor",
-              qual: "Ph.D. (Agricultural Process & Food Engineering), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
-              specialization: "Food Process Engineering, Drying Technologies & Renewable Energy Systems",
+              qual: "Ph.D. (Processing & Food Engg., ANGRAU 2018), M.E. (Agricultural Processing, TNAU Coimbatore 2001), B.Tech (Ag. Engg., ANGRAU Hyderabad 1999)",
+              specialization: "Food Process Engineering, Post-Harvest Processing & Machinery, Grain Storage Structures & Renewable Energy Engineering",
               photo: "/images/faculty/dr_s_vishnu_vardhan.webp",
               phone: "9440363112",
               email: "vishnuvardhans@angrau.ac.in"
@@ -1607,8 +1607,8 @@ export const officialStructureData = {
               id: "dr-k-lavanya",
               name: "Dr. K. Lavanya",
               designation: "Associate Professor",
-              qual: "Ph.D. (Processing & Food Engineering, ANGRAU 2022), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
-              specialization: "Processing & Food Engineering, Fruit Ripening Systems & CFD Modeling",
+              qual: "Ph.D. (Processing & Food Engg., ANGRAU 2022), M.Tech (Processing & Food Engg., IGKV Raipur 2006), B.Tech (Ag. Engg., ANGRAU Hyderabad 2003)",
+              specialization: "Processing of Cereals, Pulses, Oilseeds & Millets, Horticultural Crops, Ripening Systems & Value Addition",
               photo: "/images/faculty/dr_k_lavanya.webp",
               phone: "9182164437",
               email: "k.lavanya@angrau.ac.in"
@@ -1617,8 +1617,8 @@ export const officialStructureData = {
               id: "dr-b-pravallika",
               name: "Dr. B. Pravallika",
               designation: "Teaching Associate",
-              qual: "Ph.D. (Processing & Food Engineering, ICAR-IARI New Delhi 2025), M.Tech (Agricultural Process & Food Engineering)",
-              specialization: "Infrared Stabilization of Rice Bran, Grain Milling & Byproduct Valorization",
+              qual: "Ph.D. (Agril. Processing & Structures, ICAR-IARI New Delhi 2025), M.Tech (Agril. Processing & Food Engg., IGKV Raipur 2018), B.Tech (Ag. Engg., ANGRAU 2016)",
+              specialization: "Food Processing, By-product Utilization, Thermal & Non-Thermal Processing, Grain Storage & Food Packaging",
               photo: "/images/faculty/dr_b_pravallika.webp",
               phone: "9866486926",
               email: "pravallikabogala@gmail.com"
@@ -1802,9 +1802,9 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_s_vishnu_vardhan.webp",
           hodPhone: "9440363112",
           hodEmail: "vishnuvardhans@angrau.ac.in",
-          hodQualifications: "Ph.D. (Agricultural Process & Food Engineering), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
-          hodSpecialization: "Renewable Energy Engineering, Food Process Engineering & Drying Technologies",
-          hodAwards: "“State Best Teacher” Award (2024, Govt. of AP), ISAE Commendation Medal 2026, Indian Design Patent on “Chilli Compaction-Cum-Bagging Unit” (Design No. 403517-001, 2024)",
+          hodQualifications: "Ph.D. (Processing & Food Engg., ANGRAU 2018), M.E. (Agricultural Processing, TNAU Coimbatore 2001), B.Tech (Ag. Engg., ANGRAU Hyderabad 1999)",
+          hodSpecialization: "Renewable Energy Engineering, Food Process Engineering & Post-Harvest Machinery",
+          hodAwards: "State Best Teacher Award (2024, Govt. of AP), ISAE Commendation Medal 2026, Best Researcher Gold Medal (2019), ANGRAU Meritorious Research Scientist (2015), Design Patent No. 403517-001",
           facultyMembers: [
             {
               id: "dr-b-john-wesley",
@@ -2069,9 +2069,9 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_k_lavanya.webp",
           hodPhone: "9182164437",
           hodEmail: "k.lavanya@angrau.ac.in",
-          hodQualifications: "Ph.D. (Processing & Food Engineering, ANGRAU 2022), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
-          hodSpecialization: "Basic Engineering & Applied Sciences, Processing & Food Engineering",
-          hodAwards: "ANGRAU Meritorious Teacher Award (2023–24), Best Teacher Award 2025 (Glacier Journal Research Foundation)",
+          hodQualifications: "Ph.D. (Processing & Food Engg., ANGRAU 2022), M.Tech (Processing & Food Engg., IGKV Raipur 2006), B.Tech (Ag. Engg., ANGRAU Hyderabad 2003)",
+          hodSpecialization: "Basic Engineering & Applied Sciences, Processing of Cereals, Pulses, Oilseeds, Millets & Horticultural Crops",
+          hodAwards: "ANGRAU Meritorious Teacher Award 2025 (57th Annual Convocation) & (2023–24), Best Teacher Award 2025 (Glacier Journal Research Foundation)",
           facultyMembers: [
             {
               id: "er-kvs-kartheek",

@@ -356,8 +356,8 @@ export default function FacultyProfilePage() {
                         <span className="text-[10px] font-bold text-slate-600 uppercase">{faculty.publicationCounts.abstracts ? 'Abstracts' : 'Conferences'}</span>
                       </div>
                       <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                        <span className="text-2xl font-extrabold text-navy-950 block">{(faculty.publicationCounts.books || 0) + (faculty.publicationCounts.studyMaterials || 0) + (faculty.publicationCounts.technicalBulletins || 0) + (faculty.publicationCounts.trainingManuals || 0) + (faculty.publicationCounts.popularArticles || 0)}</span>
-                        <span className="text-[10px] font-bold text-slate-600 uppercase">Books, Bulletins & Articles</span>
+                        <span className="text-2xl font-extrabold text-navy-950 block">{(faculty.publicationCounts.books || 0) + (faculty.publicationCounts.studyMaterials || 0) + (faculty.publicationCounts.technicalBulletins || 0) + (faculty.publicationCounts.trainingManuals || 0) + (faculty.publicationCounts.practicalManuals || 0) + (faculty.publicationCounts.booklets || 0) + (faculty.publicationCounts.popularArticles || 0)}</span>
+                        <span className="text-[10px] font-bold text-slate-600 uppercase">Books, Manuals & Articles</span>
                       </div>
                       <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
                         <span className="text-2xl font-extrabold text-emerald-700 block">{faculty.publicationCounts.total || 0}+</span>
@@ -442,6 +442,59 @@ export default function FacultyProfilePage() {
                     <p className="text-xs text-slate-500 italic">No specific notable contributions recorded in current profile dossier.</p>
                   )}
                 </div>
+
+                {/* External Funded & Sponsored Research Projects */}
+                {faculty.fundedProjects && faculty.fundedProjects.length > 0 && (
+                  <div className="pt-5 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-[#d4a72c]" />
+                      <span>External Funded & Sponsored Research Projects ({faculty.fundedProjects.length})</span>
+                    </h4>
+                    <div className="space-y-2.5">
+                      {faculty.fundedProjects.map((proj, pIdx) => (
+                        <div key={pIdx} className="p-3.5 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <span>{proj}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Patents (Granted & Filed) */}
+                {faculty.patents && faculty.patents.length > 0 && (
+                  <div className="pt-5 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#d4a72c]" />
+                      <span>Patents (Granted & Filed) ({faculty.patents.length})</span>
+                    </h4>
+                    <div className="space-y-2.5">
+                      {faculty.patents.map((pat, ptIdx) => (
+                        <div key={ptIdx} className="p-3.5 bg-[#fdf5df]/50 rounded-xl border border-[#fae4a4] text-xs sm:text-sm text-slate-800 leading-relaxed flex items-start gap-2.5">
+                          <Award className="w-4 h-4 text-[#d4a72c] mt-0.5 flex-shrink-0" />
+                          <span>{pat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Research Guidance */}
+                {faculty.researchGuidance && faculty.researchGuidance.length > 0 && (
+                  <div className="pt-5 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <GraduationCap className="w-4 h-4 text-[#d4a72c]" />
+                      <span>PG & Ph.D. Research Guidance</span>
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {faculty.researchGuidance.map((rg, rgIdx) => (
+                        <div key={rgIdx} className="p-3 bg-navy-50/70 rounded-xl border border-navy-100 text-xs font-bold text-navy-950">
+                          {rg}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -485,7 +538,9 @@ export default function FacultyProfilePage() {
                           <tr>
                             <td className="py-2.5 px-4 font-medium text-slate-700">International & National Refereed Journals</td>
                             <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.journals}</td>
-                            <td className="py-2.5 px-4 text-emerald-700 font-semibold">Published in International & National Peer-Reviewed Journals</td>
+                            <td className="py-2.5 px-4 text-emerald-700 font-semibold">
+                              Published in Peer-Reviewed Journals{faculty.publicationCounts.naasAbove7 > 0 ? ` (${faculty.publicationCounts.naasAbove7} in NAAS Rating > 7.0)` : ''}
+                            </td>
                           </tr>
                         )}
                         {faculty.publicationCounts.conferences > 0 && (
@@ -514,6 +569,27 @@ export default function FacultyProfilePage() {
                             <td className="py-2.5 px-4 font-medium text-slate-700">Training Manuals</td>
                             <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.trainingManuals}</td>
                             <td className="py-2.5 px-4 text-slate-600">Technical Training & Practical Manuals</td>
+                          </tr>
+                        )}
+                        {faculty.publicationCounts.practicalManuals > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Practical Manuals (UG & PG Courses)</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.practicalManuals}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Laboratory & Course Practical Manuals</td>
+                          </tr>
+                        )}
+                        {faculty.publicationCounts.booklets > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Booklets</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.booklets}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Extension & Technical Booklets</td>
+                          </tr>
+                        )}
+                        {faculty.publicationCounts.keynoteLectures > 0 && (
+                          <tr>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Keynote Lectures</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.keynoteLectures}</td>
+                            <td className="py-2.5 px-4 text-slate-600">Invited Scientific Keynote Addresses</td>
                           </tr>
                         )}
                         {faculty.publicationCounts.abstracts > 0 && (
@@ -598,6 +674,21 @@ export default function FacultyProfilePage() {
                         <div key={mIdx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2 text-xs font-semibold text-slate-800">
                           <CheckCircle2 className="w-4 h-4 text-navy-700 flex-shrink-0" />
                           <span>{mem}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Professional Recognitions & Technical Committees */}
+                {faculty.professionalRecognitions && faculty.professionalRecognitions.length > 0 && (
+                  <div className="pt-4 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider">Professional Recognitions & Technical Committees:</h4>
+                    <div className="space-y-2">
+                      {faculty.professionalRecognitions.map((rec, prIdx) => (
+                        <div key={prIdx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-2.5 text-xs font-semibold text-slate-800">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <span>{rec}</span>
                         </div>
                       ))}
                     </div>
