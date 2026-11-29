@@ -112,6 +112,8 @@ export default function DepartmentDetailPage() {
   const currentDept = {
     ...officialDept,
     ...matchedDept,
+    courseCategories: officialDept?.courseCategories,
+    ugCourses: officialDept?.ugCourses,
     labPhotos: resolvedLabPhotos,
     hodAndFaculty: {
       ...defHod,
@@ -376,7 +378,9 @@ export default function DepartmentDetailPage() {
                 <span>Curricular Components</span>
               </div>
               <h2 className="font-heading text-2xl font-extrabold text-navy-950">
-                Academic Programmes & Courses Offered
+                {(currentDept.courseCategories || currentDept.ugCourses)
+                  ? 'Academic Programmes & Courses Offered'
+                  : 'Academic Programmes'}
               </h2>
 
               {currentDept.academicProgrammes && (
