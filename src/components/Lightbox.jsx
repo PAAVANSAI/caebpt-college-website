@@ -1,7 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 
 export default function Lightbox({ images, activeIndex, onClose, onPrev, onNext }) {
+  const [touchStartX, setTouchStartX] = useState(null);
+
   // Keyboard navigation (Esc to close, Left/Right arrows) — declared before early return to obey Rules of Hooks
   useEffect(() => {
     if (activeIndex === null) return undefined;
@@ -18,6 +20,22 @@ export default function Lightbox({ images, activeIndex, onClose, onPrev, onNext 
   if (activeIndex === null || !Array.isArray(images) || !images[activeIndex]) return null;
 
   const current = images[activeIndex];
+
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      setTouchStartX(e.touches[0].clientX);
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    setTouchStartX(null);
+    if (Math.abs(dx) > 45 && images.length > 1) {
+      if (dx < 0) onNext();
+      else onPrev();
+    }
+  };
 
   return (
     <div
@@ -48,10 +66,12 @@ export default function Lightbox({ images, activeIndex, onClose, onPrev, onNext 
         </button>
       </div>
 
-      {/* Main Image Viewport with Previous & Next controls */}
+      {/* Main Image Viewport with Previous & Next controls + Touch Swipe */}
       <div
-        className="lightbox-content-box"
+        className="lightbox-content-box touch-pan-y"
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
         <button
           type="button"

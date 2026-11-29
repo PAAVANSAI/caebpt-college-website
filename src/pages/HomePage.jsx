@@ -214,16 +214,16 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
                   </div>
                 </div>
 
-                <div className="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3.5 font-normal not-italic text-justify" style={{ textAlign: 'justify' }}>
+                <div className="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3.5 font-normal not-italic text-left sm:text-justify">
                   {(Array.isArray(deanMessage?.content)
                     ? deanMessage.content
                     : [deanMessage?.content || deanMessage?.message || officialStructureData.messages.dean.content[0]]
                   ).map((p, idx) => (
-                    <p key={idx} className="text-justify" style={{ textAlign: 'justify' }}>{p}</p>
+                    <p key={idx} className="text-left sm:text-justify">{p}</p>
                   ))}
                 </div>
 
-                <div className="pt-5 mt-auto border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="pt-5 mt-auto border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span className="font-semibold">Faculty of Agricultural Engineering & Technology</span>
                   <span className="badge badge-navy text-[10px] font-bold">Official Record</span>
                 </div>
@@ -272,16 +272,16 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
                   </div>
                 </div>
 
-                <div className="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3.5 font-normal not-italic text-justify" style={{ textAlign: 'justify' }}>
+                <div className="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3.5 font-normal not-italic text-left sm:text-justify">
                   {(Array.isArray(assocDeanMessage?.content)
                     ? assocDeanMessage.content
                     : [assocDeanMessage?.content || assocDeanMessage?.message || officialStructureData.messages.associateDean.content[0]]
                   ).map((p, idx) => (
-                    <p key={idx} className="text-justify" style={{ textAlign: 'justify' }}>{p}</p>
+                    <p key={idx} className="text-left sm:text-justify">{p}</p>
                   ))}
                 </div>
 
-                <div className="pt-5 mt-auto border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="pt-5 mt-auto border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span className="font-semibold">CAE Bapatla Administration</span>
                   <span className="badge badge-gold text-[10px] font-bold">Principal's Desk</span>
                 </div>

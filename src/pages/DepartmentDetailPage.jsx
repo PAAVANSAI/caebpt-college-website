@@ -129,6 +129,7 @@ export default function DepartmentDetailPage() {
 
   const deckPhotos = currentDept.labPhotos || [];
   const deckRef = useRef(null);
+  const deckRafRef = useRef(null);
   const [deckState, setDeckState] = useState({ page: 0, totalPages: 1, canPrev: false, canNext: false });
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -145,11 +146,26 @@ export default function DepartmentDetailPage() {
         : left >= maxScroll - 4
           ? pages - 1
           : Math.min(pages - 1, Math.round(left / step));
-    setDeckState({
-      page: curPage,
-      totalPages: pages,
-      canPrev: left > 4,
-      canNext: left < maxScroll - 4
+    setDeckState((prev) =>
+      prev.page === curPage &&
+      prev.totalPages === pages &&
+      prev.canPrev === (left > 4) &&
+      prev.canNext === (left < maxScroll - 4)
+        ? prev
+        : {
+            page: curPage,
+            totalPages: pages,
+            canPrev: left > 4,
+            canNext: left < maxScroll - 4
+          }
+    );
+  };
+
+  const handleDeckScroll = () => {
+    if (deckRafRef.current) return;
+    deckRafRef.current = requestAnimationFrame(() => {
+      deckRafRef.current = null;
+      syncDeckMetrics();
     });
   };
 
@@ -162,6 +178,7 @@ export default function DepartmentDetailPage() {
     window.addEventListener('resize', syncDeckMetrics);
     return () => {
       cancelAnimationFrame(rafId);
+      if (deckRafRef.current) cancelAnimationFrame(deckRafRef.current);
       window.removeEventListener('resize', syncDeckMetrics);
     };
   }, [currentDept.id, deckPhotos.length]);
@@ -738,10 +755,10 @@ export default function DepartmentDetailPage() {
                       {currentDept.hodAndFaculty.hodEmail && (
                         <a
                           href={`mailto:${currentDept.hodAndFaculty.hodEmail}`}
-                          className="inline-flex items-center gap-1 font-bold text-blue-700 hover:underline"
+                          className="inline-flex items-center gap-1 font-bold text-blue-700 hover:underline break-all"
                           style={{ textDecoration: 'none' }}
                         >
-                          <Mail className="w-3.5 h-3.5" />
+                          <Mail className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>{currentDept.hodAndFaculty.hodEmail}</span>
                         </a>
                       )}
@@ -787,14 +804,14 @@ export default function DepartmentDetailPage() {
 
                     <div className="space-y-2 pt-2 border-t border-slate-200/60">
                       {(fac.phone || fac.email) && (
-                        <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600">
+                        <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600 min-w-0">
                           {fac.phone && (
                             <span className="inline-flex items-center gap-1 font-semibold">
-                              <Phone className="w-3 h-3 text-[#d4a72c]" /> {fac.phone}
+                              <Phone className="w-3 h-3 text-[#d4a72c] flex-shrink-0" /> {fac.phone}
                             </span>
                           )}
                           {fac.email && (
-                            <a href={`mailto:${fac.email}`} className="text-blue-700 hover:underline">
+                            <a href={`mailto:${fac.email}`} className="text-blue-700 hover:underline break-all min-w-0">
                               {fac.email}
                             </a>
                           )}
@@ -804,7 +821,7 @@ export default function DepartmentDetailPage() {
                       {/* View Profile Action Link */}
                       <Link
                         to={`/faculty/${fac.id || fac.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                        className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0b1a2e] hover:text-[#854d0e] transition-colors"
+                        className="inline-flex items-center gap-1 py-1.5 text-xs font-extrabold text-[#0b1a2e] hover:text-[#854d0e] transition-colors"
                         style={{ textDecoration: 'none' }}
                       >
                         <span>View Profile</span>
@@ -819,7 +836,7 @@ export default function DepartmentDetailPage() {
 
           {/* DEPARTMENT LABORATORIES, EQUIPMENT & FIELD FACILITIES SLIDING DECK */}
           {deckPhotos.length > 0 && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-[#854d0e] text-xs font-extrabold uppercase tracking-wider">
@@ -844,7 +861,7 @@ export default function DepartmentDetailPage() {
                         onClick={() => slideDeckBy(-1)}
                         disabled={!deckState.canPrev}
                         aria-label="Previous facility photos"
-                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                        className={`w-10 h-10 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center transition-colors ${
                           deckState.canPrev
                             ? 'bg-[#0b1a2e] text-[#f5c84c] border-[#0b1a2e] hover:bg-[#132948] shadow-xs cursor-pointer'
                             : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
@@ -857,7 +874,7 @@ export default function DepartmentDetailPage() {
                         onClick={() => slideDeckBy(1)}
                         disabled={!deckState.canNext}
                         aria-label="Next facility photos"
-                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                        className={`w-10 h-10 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center transition-colors ${
                           deckState.canNext
                             ? 'bg-[#0b1a2e] text-[#f5c84c] border-[#0b1a2e] hover:bg-[#132948] shadow-xs cursor-pointer'
                             : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
@@ -870,18 +887,18 @@ export default function DepartmentDetailPage() {
                 </div>
               </div>
 
-              {/* Single-Row Sliding Deck (3 cards visible on desktop, horizontal scroll + snap) */}
+              {/* Single-Row Sliding Deck (3 cards visible on desktop, 86% mobile peek + snap) */}
               <div
                 ref={deckRef}
-                onScroll={syncDeckMetrics}
-                className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-1"
+                onScroll={handleDeckScroll}
+                className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-1 touch-pan-x"
               >
                 {deckPhotos.map((photo, pIdx) => (
                   <button
                     key={pIdx}
                     type="button"
                     onClick={() => setLightboxIndex(pIdx)}
-                    className="group shrink-0 snap-start w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:border-[#d4a72c]/70 transition-all flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
+                    className="group shrink-0 snap-start w-[86%] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:border-[#d4a72c]/70 transition-shadow flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
                       <img

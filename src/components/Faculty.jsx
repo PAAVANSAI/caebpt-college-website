@@ -52,9 +52,9 @@ export default function Faculty() {
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Department Filter Tabs */}
-          <div className="flex items-center flex-wrap gap-2">
+          <div className="filter-tabs-wrapper !mb-0 !justify-start flex-1">
             {deptFilters.map((f) => (
               <button
                 key={f.value}
@@ -70,7 +70,7 @@ export default function Faculty() {
           </div>
 
           {/* Search Input */}
-          <div className="relative w-full md:w-64">
+          <div className="relative w-full md:w-64 flex-shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"

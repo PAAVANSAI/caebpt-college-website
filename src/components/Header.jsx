@@ -68,6 +68,21 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Lock background scroll & close mobile drawer on Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const departmentsList = (currentStructure?.academics?.departments || officialStructureData.academics.departments || []).map((d) => ({
     label: d.name,
     path: `/departments/${d.slug}`,
@@ -532,8 +547,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 sm:p-2 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 border border-slate-200 transition-transform cursor-pointer"
                 aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#0b1a2e]" /> : <Menu className="w-5 h-5 text-slate-700" />}
               </button>
@@ -541,10 +557,19 @@ export default function Header() {
           </div>
         </div>
 
+        {/* Backdrop Dimmer Behind Mobile Drawer (Tap anywhere below drawer to close) */}
+        {mobileMenuOpen && (
+          <div
+            className="lg:hidden fixed inset-x-0 top-full h-screen bg-[#06101e]/45 backdrop-blur-xs z-40 animate-fadeIn"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         {/* Responsive Mobile Navigation Drawer (Attached dynamically to bottom of sticky navbar) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-full inset-x-0 z-50 bg-white border-b border-slate-200 shadow-2xl px-5 pt-3 pb-6 animate-slideUp">
-          <div className="flex flex-col gap-1 max-h-[75vh] overflow-y-auto">
+          <div className="lg:hidden absolute top-full inset-x-0 z-50 bg-white border-b border-slate-200 shadow-2xl px-4 sm:px-5 pt-3 pb-6 animate-slideUp">
+          <div className="flex flex-col gap-1 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain no-scrollbar">
             {/* Mobile Top Badge with ANGRAU and Admin shortcuts */}
             <div className="p-2.5 mb-2 bg-[#f2f7fc] rounded-xl flex items-center justify-between border border-[#c5d7ed]">
               <span className="text-xs font-bold text-[#0b1a2e]">
@@ -574,9 +599,9 @@ export default function Header() {
                       to={item.path}
                       end={item.path === '/'}
                       onClick={() => !hasSubmenus && setMobileMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex-1 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-between ${
-                          isActive
+                      className={({ isActive: isLinkActive }) =>
+                        `flex-1 min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-between ${
+                          isLinkActive
                             ? 'bg-[#0b1a2e] text-white'
                             : 'text-slate-800 hover:bg-slate-50'
                         }`
@@ -592,11 +617,12 @@ export default function Header() {
                         onClick={() =>
                           setMobileOpenSection(isSectionOpen ? null : item.label)
                         }
-                        className="p-2 text-slate-500 hover:text-navy-950 cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center text-slate-500 hover:text-navy-950 rounded-lg active:bg-slate-100 cursor-pointer"
                         aria-label={`Toggle ${item.label} Submenu`}
+                        aria-expanded={isSectionOpen}
                       >
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform ${
+                          className={`w-4 h-4 transition-transform duration-200 ${
                             isSectionOpen ? 'rotate-180 text-[#b88e22]' : ''
                           }`}
                         />

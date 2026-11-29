@@ -54,6 +54,7 @@ export default function Hero() {
     : DEFAULT_HERO_SLIDES;
 
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -62,6 +63,22 @@ export default function Hero() {
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
+
+  const handleHeroTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      setTouchStartX(e.touches[0].clientX);
+    }
+  };
+
+  const handleHeroTouchEnd = (e) => {
+    if (touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    setTouchStartX(null);
+    if (Math.abs(dx) > 45 && slides.length > 1) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  };
 
   // Guaranteed continuous auto-sliding every 4 seconds without stopping on hover
   useEffect(() => {
@@ -85,7 +102,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative bg-[#06101e] text-white overflow-hidden w-full min-h-[250px] aspect-[16/9] sm:aspect-[2/1] lg:aspect-[20/9] max-h-[864px] flex items-start"
+      onTouchStart={handleHeroTouchStart}
+      onTouchEnd={handleHeroTouchEnd}
+      className="relative bg-[#06101e] text-white overflow-hidden w-full min-h-[260px] sm:min-h-[280px] aspect-[16/10] sm:aspect-[2/1] lg:aspect-[20/9] max-h-[864px] flex items-start touch-pan-y"
     >
       {/* Background Campus Media: Sliding Carousel or Video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -177,11 +196,11 @@ export default function Hero() {
 
       {/* Slide Navigation Controls & Indicators */}
       {!isVideoMode && slides.length > 1 && (
-        <div className="absolute bottom-4 right-4 sm:right-8 z-[10] flex items-center gap-1.5 sm:gap-2 bg-[#06101e]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow-lg">
+        <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-8 z-[10] flex items-center gap-1 sm:gap-2 bg-[#06101e]/80 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/10 shadow-lg">
           <button
             type="button"
             onClick={prevSlide}
-            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer"
             aria-label="Previous slide"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -194,7 +213,7 @@ export default function Hero() {
                 onClick={() => setCurrentSlide(idx)}
                 className={`transition-all duration-300 rounded-full cursor-pointer ${
                   idx === currentSlide
-                    ? 'w-6 h-1.5 bg-[#ecc75f]'
+                    ? 'w-5 sm:w-6 h-1.5 bg-[#ecc75f]'
                     : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
@@ -204,7 +223,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={nextSlide}
-            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer"
             aria-label="Next slide"
           >
             <ChevronRight className="w-4 h-4" />
@@ -212,17 +231,17 @@ export default function Hero() {
         </div>
       )}
 
-      <div className="container relative z-10 pt-5 sm:pt-7 lg:pt-8 pb-6">
+      <div className="container relative z-10 pt-4 sm:pt-7 lg:pt-8 pb-12 sm:pb-8">
         {/* Floating Open Cinematic Layout */}
         <div className="w-full">
           {/* Institutional Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b1a2e]/90 border border-[#d4a72c]/50 text-[#fae4a4] text-xs font-bold mb-3 sm:mb-4 shadow-lg backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-[#ecc75f] flex-shrink-0" />
-            <span>{hero.badge || "ESTD. 1983 • Constituent of ANGRAU • Bapatla"}</span>
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#0b1a2e]/90 border border-[#d4a72c]/50 text-[#fae4a4] text-[10.5px] sm:text-xs font-bold mb-2.5 sm:mb-4 shadow-lg backdrop-blur-md max-w-full">
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ecc75f] flex-shrink-0" />
+            <span className="truncate">{hero.badge || "ESTD. 1983 • Constituent of ANGRAU • Bapatla"}</span>
           </div>
 
-          {/* Guaranteed Strict Single-Line Typography */}
-          <h1 className="font-heading text-[clamp(1.15rem,2.9vw,2.95rem)] font-black text-white tracking-tight leading-none whitespace-nowrap overflow-hidden text-ellipsis drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+          {/* Responsive Typography: wraps cleanly on narrow phones, single-line from sm+ */}
+          <h1 className="font-heading text-[clamp(1.2rem,5vw,1.65rem)] sm:text-[clamp(1.35rem,2.9vw,2.95rem)] font-black text-white tracking-tight leading-tight sm:leading-none sm:whitespace-nowrap drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
             {hero.titleMain || 'Excellence in'}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecc75f] via-[#fae4a4] to-[#ecc75f]">
               {hero.titleAccent || 'Agricultural Engineering'}

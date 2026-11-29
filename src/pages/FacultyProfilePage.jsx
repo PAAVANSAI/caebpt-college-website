@@ -195,14 +195,14 @@ export default function FacultyProfilePage() {
               )}
 
               {/* Quick Contact & Room Bar */}
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-600">
+              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 text-xs text-slate-600">
                 {faculty.email && (
                   <a
                     href={`mailto:${faculty.email}`}
-                    className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 hover:underline"
+                    className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-900 hover:underline break-all"
                     style={{ textDecoration: 'none' }}
                   >
-                    <Mail className="w-4 h-4 text-[#d4a72c]" />
+                    <Mail className="w-4 h-4 text-[#d4a72c] flex-shrink-0" />
                     <span>{faculty.email}</span>
                   </a>
                 )}
@@ -212,13 +212,13 @@ export default function FacultyProfilePage() {
                     className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-navy-950"
                     style={{ textDecoration: 'none' }}
                   >
-                    <Phone className="w-4 h-4 text-[#d4a72c]" />
+                    <Phone className="w-4 h-4 text-[#d4a72c] flex-shrink-0" />
                     <span>{faculty.phone}</span>
                   </a>
                 )}
                 {faculty.office && (
-                  <span className="inline-flex items-center gap-1.5 text-slate-500">
-                    <MapPin className="w-4 h-4 text-slate-400" />
+                  <span className="inline-flex items-center gap-1.5 text-slate-500 text-left">
+                    <MapPin className="w-4 h-4 text-slate-400 flex-shrink-0" />
                     <span>{faculty.office}</span>
                   </span>
                 )}
@@ -248,23 +248,26 @@ export default function FacultyProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* LEFT 2 COLUMNS: DETAILED TABS CONTENT */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Interactive Tab Headers */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-2 shadow-2xs flex flex-wrap gap-1">
+            {/* Interactive Tab Headers — Horizontal Touch Strip on Mobile, Balanced Grid on Tablet/Desktop */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-1.5 sm:p-2 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar flex-nowrap lg:grid lg:grid-cols-5">
               {tabs.map((tab) => {
                 const IconComponent = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={(e) => {
+                      setActiveTab(tab.id);
+                      e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }}
                     type="button"
-                    className={`flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+                    className={`flex-shrink-0 lg:flex-shrink whitespace-nowrap min-h-[42px] px-3.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 sm:gap-2 ${
                       isActive
                         ? 'bg-navy-950 text-white shadow-sm'
                         : 'text-slate-600 hover:text-navy-950 hover:bg-slate-50'
                     }`}
                   >
-                    <IconComponent className={`w-3.5 h-3.5 ${isActive ? 'text-[#fae4a4]' : 'text-slate-400'}`} />
+                    <IconComponent className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-[#fae4a4]' : 'text-slate-400'}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
