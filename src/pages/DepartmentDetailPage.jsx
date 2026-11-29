@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
+import Lightbox from '../components/Lightbox';
 import { useWebsite } from '../context/WebsiteContext';
 import { officialStructureData } from '../data/officialStructureData';
 import { facultyData, getFacultyById } from '../data/facultyData';
@@ -9,18 +10,19 @@ import {
   Layers,
   Users,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   ArrowLeft,
   Mail,
   Phone,
-  Award,
   BookOpen,
   Cpu,
   Compass,
   Sparkles,
   ExternalLink,
   Table as TableIcon,
-  Download
+  Download,
+  Maximize2
 } from 'lucide-react';
 
 export default function DepartmentDetailPage() {
@@ -101,9 +103,16 @@ export default function DepartmentDetailPage() {
       };
     });
 
+  const resolvedLabPhotos =
+    Array.isArray(officialDept?.labPhotos) &&
+    officialDept.labPhotos.length > (matchedDept?.labPhotos?.length || 0)
+      ? officialDept.labPhotos
+      : matchedDept?.labPhotos || officialDept?.labPhotos || [];
+
   const currentDept = {
     ...officialDept,
     ...matchedDept,
+    labPhotos: resolvedLabPhotos,
     hodAndFaculty: {
       ...defHod,
       ...userHod,
@@ -117,6 +126,68 @@ export default function DepartmentDetailPage() {
       facultyMembers: resolvedFacultyMembers
     }
   };
+
+  const deckPhotos = currentDept.labPhotos || [];
+  const deckRef = useRef(null);
+  const [deckState, setDeckState] = useState({ page: 0, totalPages: 1, canPrev: false, canNext: false });
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const syncDeckMetrics = () => {
+    const el = deckRef.current;
+    if (!el) return;
+    const step = (el.clientWidth || 1) + 16;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const left = el.scrollLeft;
+    const pages = Math.max(1, Math.ceil((el.scrollWidth + 16) / step - 0.05));
+    const curPage =
+      maxScroll <= 4
+        ? 0
+        : left >= maxScroll - 4
+          ? pages - 1
+          : Math.min(pages - 1, Math.round(left / step));
+    setDeckState({
+      page: curPage,
+      totalPages: pages,
+      canPrev: left > 4,
+      canNext: left < maxScroll - 4
+    });
+  };
+
+  useEffect(() => {
+    if (deckRef.current) {
+      deckRef.current.scrollLeft = 0;
+    }
+    setLightboxIndex(null);
+    const rafId = requestAnimationFrame(syncDeckMetrics);
+    window.addEventListener('resize', syncDeckMetrics);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', syncDeckMetrics);
+    };
+  }, [currentDept.id, deckPhotos.length]);
+
+  const slideDeckBy = (direction) => {
+    const el = deckRef.current;
+    if (!el) return;
+    const step = el.clientWidth + 16;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
+  const slideDeckToPage = (targetPage) => {
+    const el = deckRef.current;
+    if (!el) return;
+    const step = el.clientWidth + 16;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const targetLeft = Math.min(maxScroll, targetPage * step);
+    el.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  };
+
+  const lightboxImages = deckPhotos.map((p) => ({
+    image: p.image,
+    title: p.caption,
+    caption: p.subtext || p.caption,
+    category: `${currentDept.shortCode} Laboratory & Field Facility`
+  }));
 
   return (
     <div>
@@ -438,34 +509,6 @@ export default function DepartmentDetailPage() {
                 </div>
               </div>
             )}
-
-            {/* Laboratory Machinery & Facilities Photo Gallery */}
-            {currentDept.labPhotos && currentDept.labPhotos.length > 0 && (
-              <div className="pt-4 border-t border-slate-100 space-y-4">
-                <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#d4a72c]" />
-                  <span>Laboratory Facilities & Equipment Gallery:</span>
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {currentDept.labPhotos.map((photo, pIdx) => (
-                    <div key={pIdx} className="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md transition-all">
-                      <div className="aspect-[4/3] overflow-hidden bg-slate-900">
-                        <img
-                          src={photo.image}
-                          alt={photo.caption}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="p-3">
-                        <p className="text-xs font-bold text-[#0b1a2e] leading-snug">{photo.caption}</p>
-                        {photo.subtext && <p className="text-[11px] text-slate-500 mt-1 leading-tight">{photo.subtext}</p>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* FIELD RESEARCH & EXTENSION THRUSTS (If Present) */}
@@ -732,28 +775,9 @@ export default function DepartmentDetailPage() {
                       </div>
 
                       {fac.specialization && (
-                        <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-200/60 leading-relaxed">
+                        <p className="text-[11px] text-slate-600 pt-1.5 border-t border-slate-200/60 leading-relaxed line-clamp-2">
                           <strong>Focus: </strong>{fac.specialization}
                         </p>
-                      )}
-
-                      {fac.administrativeRoles && fac.administrativeRoles.length > 0 && (
-                        <p className="text-[11px] text-navy-900 font-medium leading-relaxed">
-                          <strong>Role: </strong>{fac.administrativeRoles.join(' • ')}
-                        </p>
-                      )}
-
-                      {fac.awards && fac.awards.length > 0 && (
-                        <div className="pt-1.5 border-t border-slate-200/60 space-y-1">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#854d0e]">
-                            <Award className="w-3 h-3 text-[#d4a72c]" /> Honors & Awards
-                          </span>
-                          <ul className="space-y-0.5 text-[11px] text-slate-700 leading-snug list-disc list-inside">
-                            {fac.awards.slice(0, 2).map((awd, aIdx) => (
-                              <li key={aIdx} className="line-clamp-2">{awd}</li>
-                            ))}
-                          </ul>
-                        </div>
                       )}
                     </div>
 
@@ -788,6 +812,148 @@ export default function DepartmentDetailPage() {
               </div>
             </div>
           </div>
+
+          {/* DEPARTMENT LABORATORIES, EQUIPMENT & FIELD FACILITIES SLIDING DECK */}
+          {deckPhotos.length > 0 && (
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-[#854d0e] text-xs font-extrabold uppercase tracking-wider">
+                    <Sparkles className="w-4 h-4 text-[#d4a72c]" />
+                    <span>Facilities & Field Gallery</span>
+                  </div>
+                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-navy-950">
+                    Laboratories, Equipment & Field Demonstrations
+                  </h2>
+                </div>
+
+                {/* Deck Counter + Prev / Next Controls */}
+                <div className="flex items-center gap-2.5 self-start sm:self-auto">
+                  <span className="text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg whitespace-nowrap">
+                    {deckPhotos.length} {deckPhotos.length === 1 ? 'photo' : 'photos'}
+                    {deckState.totalPages > 1 ? ` • Slide ${deckState.page + 1}/${deckState.totalPages}` : ''}
+                  </span>
+                  {deckState.totalPages > 1 && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => slideDeckBy(-1)}
+                        disabled={!deckState.canPrev}
+                        aria-label="Previous facility photos"
+                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                          deckState.canPrev
+                            ? 'bg-[#0b1a2e] text-[#f5c84c] border-[#0b1a2e] hover:bg-[#132948] shadow-xs cursor-pointer'
+                            : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                        }`}
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => slideDeckBy(1)}
+                        disabled={!deckState.canNext}
+                        aria-label="Next facility photos"
+                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                          deckState.canNext
+                            ? 'bg-[#0b1a2e] text-[#f5c84c] border-[#0b1a2e] hover:bg-[#132948] shadow-xs cursor-pointer'
+                            : 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                        }`}
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Single-Row Sliding Deck (3 cards visible on desktop, horizontal scroll + snap) */}
+              <div
+                ref={deckRef}
+                onScroll={syncDeckMetrics}
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-1"
+              >
+                {deckPhotos.map((photo, pIdx) => (
+                  <button
+                    key={pIdx}
+                    type="button"
+                    onClick={() => setLightboxIndex(pIdx)}
+                    className="group shrink-0 snap-start w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:border-[#d4a72c]/70 transition-all flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={photo.image}
+                        alt={photo.caption}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#0b1a2e]/80 backdrop-blur-xs text-[10px] font-bold text-[#f5c84c]">
+                        {pIdx + 1} / {deckPhotos.length}
+                      </span>
+                      <span className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-lg bg-[#0b1a2e]/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                    <div className="p-3.5 flex-1 flex flex-col justify-start">
+                      <p className="text-xs font-bold text-[#0b1a2e] leading-snug line-clamp-2">
+                        {photo.caption}
+                      </p>
+                      {photo.subtext && (
+                        <p className="text-[11px] text-slate-500 mt-1 leading-tight line-clamp-2">
+                          {photo.subtext}
+                        </p>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Pagination Bar / Clickable Dots */}
+              {deckState.totalPages > 1 && (
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  {deckState.totalPages <= 10 ? (
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {Array.from({ length: deckState.totalPages }).map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => slideDeckToPage(idx)}
+                          aria-label={`Go to slide ${idx + 1}`}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            deckState.page === idx
+                              ? 'w-7 bg-[#d4a72c]'
+                              : 'w-2 bg-slate-300 hover:bg-slate-400'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex-1 max-w-xs h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-[#d4a72c] rounded-full transition-all duration-300"
+                        style={{ width: `${((deckState.page + 1) / deckState.totalPages) * 100}%` }}
+                      />
+                    </div>
+                  )}
+                  <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
+                    Swipe, use arrows, or click any photo to enlarge
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Fullscreen Facility Photo Lightbox */}
+          <Lightbox
+            images={lightboxImages}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onPrev={() =>
+              setLightboxIndex((prev) => (prev > 0 ? prev - 1 : lightboxImages.length - 1))
+            }
+            onNext={() =>
+              setLightboxIndex((prev) => (prev < lightboxImages.length - 1 ? prev + 1 : 0))
+            }
+          />
 
           <div className="text-center pt-4">
             <Link

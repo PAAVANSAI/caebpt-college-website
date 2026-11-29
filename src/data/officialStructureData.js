@@ -825,6 +825,83 @@ export const officialStructureData = {
             equipment: "Rectangular and circular soil bins, Force analysis instrumentation, S Type load cells (1 ton and 3 ton capacity), Digital force gauge, Digital and analogue tachometers, Cone penetrometer, Strain gauge (cantilever type), Universal load cell (750 kg), Digital transducer indicator suitable for AG make universal load cell, Variable frequency drive motor (1.5 kW), etc."
           }
         ],
+        labPhotos: [
+          {
+            image: "/images/departments/fmpe/image1.jpeg",
+            caption: "Farm Machinery Laboratory",
+            subtext: "Agricultural implements, seed drills, planters and mechanized tillage setups"
+          },
+          {
+            image: "/images/departments/fmpe/image2.jpeg",
+            caption: "Farm Machinery Laboratory (Implement Bay)",
+            subtext: "Instructional machinery and equipment bay for UG and PG practicals"
+          },
+          {
+            image: "/images/departments/fmpe/image3.jpeg",
+            caption: "Farm Power Laboratory",
+            subtext: "Cut-section IC engines, tractor transmission, PTO and hydraulic systems"
+          },
+          {
+            image: "/images/departments/fmpe/image4.jpeg",
+            caption: "Ergonomics Laboratory",
+            subtext: "Human-machine drudgery, physiological workload and anthropometry instruments"
+          },
+          {
+            image: "/images/departments/fmpe/image5.jpeg",
+            caption: "Advanced Workshop",
+            subtext: "Precision fabrication bay and machine tools for agricultural engineering"
+          },
+          {
+            image: "/images/departments/fmpe/image6.jpeg",
+            caption: "Advanced Workshop (Metal Fabrication Facility)",
+            subtext: "Machining, welding and component manufacturing equipment"
+          },
+          {
+            image: "/images/departments/fmpe/image7.jpeg",
+            caption: "Advanced Workshop (Machine Tool Section)",
+            subtext: "Component machining and tool fabrication setups"
+          },
+          {
+            image: "/images/departments/fmpe/image8.jpeg",
+            caption: "Advanced Workshop (Prototype Development)",
+            subtext: "Assembly and fabrication of custom research implements"
+          },
+          {
+            image: "/images/departments/fmpe/image9.jpeg",
+            caption: "Soil Dynamics Laboratory",
+            subtext: "Rectangular and circular soil bins for soil-tool interaction testing"
+          },
+          {
+            image: "/images/departments/fmpe/image10.jpeg",
+            caption: "Soil Dynamics Laboratory (Instrumentation Setup)",
+            subtext: "Load cell, digital force indicator and variable frequency drive test rig"
+          },
+          {
+            image: "/images/departments/fmpe/image11.jpeg",
+            caption: "Field Testing of Developed Machinery",
+            subtext: "Live field performance evaluation of agricultural machinery and implements"
+          },
+          {
+            image: "/images/departments/fmpe/image12.jpeg",
+            caption: "ELP — Students Fabricating Agricultural Hand Tools",
+            subtext: "Experiential Learning Programme hands-on fabrication training"
+          },
+          {
+            image: "/images/departments/fmpe/image13.jpeg",
+            caption: "ELP — Agricultural Implement Fabrication Workshop",
+            subtext: "Student team welding and fabricating field implements"
+          },
+          {
+            image: "/images/departments/fmpe/image14.jpeg",
+            caption: "ELP — Farm Implement Prototyping by Students",
+            subtext: "Applied engineering fabrication under departmental ELP"
+          },
+          {
+            image: "/images/departments/fmpe/image15.jpeg",
+            caption: "ELP — Fabricated Agricultural Hand Tools & Implements",
+            subtext: "Student-built agricultural hand tools and field equipment"
+          }
+        ],
         fieldResearchAreas: [
           "Precision farming technologies and sensor instrumentation",
           "Traction mechanics and soil-tool interaction modeling",
@@ -950,6 +1027,108 @@ export const officialStructureData = {
         softwareSuite: [
           "AutoCAD", "ProE", "MATLAB", "Catia", "Statistical Software 'R'", "SAS", "CROPWAT", "CRIWAR", "SURFER", "SURDEV", "WINFLUME", "RS & GIS"
         ],
+        labPhotos: [
+          {
+            image: "/images/departments/swce/image1.webp",
+            caption: "CAE Model Watershed with All Component Features",
+            subtext: "Physical scale model demonstrating soil conservation and watershed structures"
+          },
+          {
+            image: "/images/departments/swce/image2.webp",
+            caption: "Digital Water Level Recorder",
+            subtext: "Automated hydrological water level monitoring instrumentation"
+          },
+          {
+            image: "/images/departments/swce/image3.webp",
+            caption: "Total Station",
+            subtext: "Electronic precision surveying equipment for topographic and watershed mapping"
+          },
+          {
+            image: "/images/departments/swce/image4.webp",
+            caption: "Soil Moisture Probe",
+            subtext: "In-situ root-zone soil moisture profiling device"
+          },
+          {
+            image: "/images/departments/swce/image5.webp",
+            caption: "Digital Planimeter",
+            subtext: "Catchment area and map measurement instrument"
+          },
+          {
+            image: "/images/departments/swce/image6.webp",
+            caption: "Polyhouses for UG, PG & Ph.D. Research Works",
+            subtext: "Protected cultivation structures for academic and doctoral trials"
+          },
+          {
+            image: "/images/departments/swce/image7.webp",
+            caption: "Linear (Horizontal) NFT Hydroponics Unit",
+            subtext: "Nutrient Film Technique horizontal channel hydroponics setup"
+          },
+          {
+            image: "/images/departments/swce/image8.webp",
+            caption: "Linear (Horizontal) NFT Hydroponics System — Field View",
+            subtext: "Recirculating nutrient bed hydroponic crop cultivation"
+          },
+          {
+            image: "/images/departments/swce/image9.webp",
+            caption: "Vertical NFT Hydroponics Unit",
+            subtext: "Multi-tier vertical Nutrient Film Technique hydroponics assembly"
+          },
+          {
+            image: "/images/departments/swce/image10.webp",
+            caption: "Ebb and Flow Hydroponics System",
+            subtext: "Controlled flood-and-drain bench hydroponics cultivation system"
+          },
+          {
+            image: "/images/departments/swce/image11.webp",
+            caption: "Deep Water Culture (DWC) Hydroponics System",
+            subtext: "Floating raft hydroponic system with continuous aeration"
+          },
+          {
+            image: "/images/departments/swce/image12.webp",
+            caption: "Nutri-Grow Aeroponics Towers",
+            subtext: "Vertical aeroponic towers for high-density soilless crop production"
+          },
+          {
+            image: "/images/departments/swce/image13.webp",
+            caption: "Aeroponics System Developed at Dr. NTR CAE, Bapatla",
+            subtext: "In-house engineered aeroponics unit for precision research"
+          },
+          {
+            image: "/images/departments/swce/image14.webp",
+            caption: "Aeroponics System — Root-Zone Mist Assembly",
+            subtext: "Pressurized atomized nutrient delivery chamber"
+          },
+          {
+            image: "/images/departments/swce/image15.webp",
+            caption: "Aeroponics Trials at Dr. NTR CAE, Bapatla",
+            subtext: "Protected aeroponic crop growth evaluation"
+          },
+          {
+            image: "/images/departments/swce/image16.webp",
+            caption: "Dutch Bucket Hydroponics System",
+            subtext: "Substrate bucket hydroponic unit with precision drip feed"
+          },
+          {
+            image: "/images/departments/swce/image17.webp",
+            caption: "Dutch Bucket Hydroponics — Protected Crop Setup",
+            subtext: "Individual container fertigation system under polyhouse"
+          },
+          {
+            image: "/images/departments/swce/image18.webp",
+            caption: "Grow Bag System with Drip Irrigation",
+            subtext: "Soilless grow-bag cultivation integrated with micro-irrigation"
+          },
+          {
+            image: "/images/departments/swce/image19.webp",
+            caption: "Irrigation Field Laboratory",
+            subtext: "Outdoor experimental station for irrigation and water management"
+          },
+          {
+            image: "/images/departments/swce/image20.webp",
+            caption: "Irrigation Field Laboratory — Experimental Plots",
+            subtext: "Field conservation and water-use efficiency demonstration plots"
+          }
+        ],
         fieldResearchAreas: [
           "Design and Installation of Controlled and Sub-Irrigation Systems",
           "Use of HYDRUS-3D for nutrient transport modelling",
@@ -1029,6 +1208,73 @@ export const officialStructureData = {
           {
             labName: "Well and Pumps Laboratory",
             equipment: "Cut models of different pumps, Different impellers, Pumps, Motors, Solar pumping system, Water level recorders"
+          }
+        ],
+        labPhotos: [
+          {
+            image: "/images/departments/ide/image1.webp",
+            caption: "Irrigation and Drainage Laboratory",
+            subtext: "Hydraulic benches, flow setups and pressurized irrigation instructional rigs"
+          },
+          {
+            image: "/images/departments/ide/image2.webp",
+            caption: "Field Experiments at Field Irrigation Lab",
+            subtext: "Practical irrigation scheduling and field evaluation trials"
+          },
+          {
+            image: "/images/departments/ide/image3.webp",
+            caption: "Field Irrigation Lab — Experimental Field View",
+            subtext: "Field test plots at Dr. NTR CAE, Bapatla"
+          },
+          {
+            image: "/images/departments/ide/image4.webp",
+            caption: "Cut Models of Various Pumps",
+            subtext: "Sectional centrifugal, submersible and impeller demonstration models"
+          },
+          {
+            image: "/images/departments/ide/image5.webp",
+            caption: "Soil Moisture Probe",
+            subtext: "Root-zone moisture profiling sensor for irrigation scheduling"
+          },
+          {
+            image: "/images/departments/ide/image6.webp",
+            caption: "Digital Planimeter",
+            subtext: "Catchment and irrigated command area planimetric instrument"
+          },
+          {
+            image: "/images/departments/ide/image7.webp",
+            caption: "Drip Experimental Plot at Field Irrigation Lab",
+            subtext: "Field plot under automated micro-irrigation testing"
+          },
+          {
+            image: "/images/departments/ide/image8.webp",
+            caption: "Harvesting of Bhendi from Experimental Plots",
+            subtext: "Crop yield evaluation from drip and fertigation experiments"
+          },
+          {
+            image: "/images/departments/ide/image9.webp",
+            caption: "Installation of Drainage System",
+            subtext: "Subsurface field drainage lateral layout and installation"
+          },
+          {
+            image: "/images/departments/ide/image10.webp",
+            caption: "Laying of Mulch in the Field",
+            subtext: "Mulching integrated with drip lines for moisture conservation"
+          },
+          {
+            image: "/images/departments/ide/image11.webp",
+            caption: "Fertigation Pump",
+            subtext: "Precision nutrient injection setup for pressurized irrigation"
+          },
+          {
+            image: "/images/departments/ide/image12.webp",
+            caption: "Water Level Indicator",
+            subtext: "Portable groundwater depth and observation well indicator"
+          },
+          {
+            image: "/images/departments/ide/image13.webp",
+            caption: "Hand Held GPS",
+            subtext: "Portable GNSS receiver for field layout and plot mapping"
           }
         ],
         fieldExperiments: [
@@ -1134,6 +1380,198 @@ export const officialStructureData = {
           {
             labName: "Extrusion Processing & Packaging Facilities",
             equipment: "Pilot scale twin screw extruder, Tray and cup seal packaging machine, Continuous band sealing machine"
+          }
+        ],
+        labPhotos: [
+          {
+            image: "/images/departments/pfe/image1.png",
+            caption: "Instrumentation Laboratory",
+            subtext: "Analytical and quality evaluation instrumentation facility"
+          },
+          {
+            image: "/images/departments/pfe/image2.png",
+            caption: "Food Engineering Laboratory",
+            subtext: "Thermal processing, size reduction and food unit operations equipment"
+          },
+          {
+            image: "/images/departments/pfe/image3.jpeg",
+            caption: "Process Engineering Laboratory",
+            subtext: "Grain handling, cleaning, grading and primary processing setups"
+          },
+          {
+            image: "/images/departments/pfe/image4.png",
+            caption: "Fruit Ripening Chamber",
+            subtext: "Controlled atmosphere chamber for post-harvest fruit ripening studies"
+          },
+          {
+            image: "/images/departments/pfe/image5.png",
+            caption: "Experiential Learning Unit (ELP)",
+            subtext: "Processing and packaging unit producing ANGRAU Foods value-added products"
+          },
+          {
+            image: "/images/departments/pfe/image6.jpeg",
+            caption: "Tray Dryer",
+            subtext: "Convective hot-air drying unit for fruits, vegetables and grains"
+          },
+          {
+            image: "/images/departments/pfe/image7.jpeg",
+            caption: "Freeze Dryer (Lyophilizer)",
+            subtext: "Low-temperature sublimation dehydration system for heat-sensitive foods"
+          },
+          {
+            image: "/images/departments/pfe/image8.jpeg",
+            caption: "Microwave Oven Dryer",
+            subtext: "Dielectric heating and rapid moisture removal setup"
+          },
+          {
+            image: "/images/departments/pfe/image9.jpeg",
+            caption: "IoT-Enabled Refractance Window Dryer",
+            subtext: "Film-based continuous dehydration system with automated monitoring"
+          },
+          {
+            image: "/images/departments/pfe/image10.jpeg",
+            caption: "BOD Incubator & Autoclave",
+            subtext: "Microbiological incubation and steam sterilization equipment"
+          },
+          {
+            image: "/images/departments/pfe/image11.jpeg",
+            caption: "Centrifuge",
+            subtext: "High-speed sample separation unit for food analysis"
+          },
+          {
+            image: "/images/departments/pfe/image12.jpeg",
+            caption: "Ice Flaking Machine",
+            subtext: "Cold-chain and process temperature control ice flaker"
+          },
+          {
+            image: "/images/departments/pfe/image13.jpeg",
+            caption: "Laminar Flow Chamber",
+            subtext: "Sterile microbiological inoculation and food safety cabinet"
+          },
+          {
+            image: "/images/departments/pfe/image14.png",
+            caption: "Binocular Biological Microscope",
+            subtext: "Microstructural and microbial characterization of food samples"
+          },
+          {
+            image: "/images/departments/pfe/image15.jpeg",
+            caption: "Laboratory Refrigerator",
+            subtext: "Cold storage preservation for perishable food and reagent samples"
+          },
+          {
+            image: "/images/departments/pfe/image16.jpeg",
+            caption: "Rice Processing Equipment — Rubber Roll Sheller",
+            subtext: "Paddy dehusking machinery in Process Engineering Lab"
+          },
+          {
+            image: "/images/departments/pfe/image17.jpeg",
+            caption: "Rice Processing Equipment — Aspirator & Polisher",
+            subtext: "Husk separation and rice polishing unit"
+          },
+          {
+            image: "/images/departments/pfe/image18.png",
+            caption: "Specific Gravity Separator",
+            subtext: "Density-based seed and grain grading separator"
+          },
+          {
+            image: "/images/departments/pfe/image19.jpeg",
+            caption: "Infrared Moisture Meter",
+            subtext: "Rapid thermo-gravimetric moisture content analyzer"
+          },
+          {
+            image: "/images/departments/pfe/image20.jpeg",
+            caption: "KelPlus Protein Analyzer",
+            subtext: "Kjeldahl digestion and distillation system for crude protein estimation"
+          },
+          {
+            image: "/images/departments/pfe/image21.jpeg",
+            caption: "Sonicator",
+            subtext: "Ultrasonic extraction and homogenization unit"
+          },
+          {
+            image: "/images/departments/pfe/image22.jpeg",
+            caption: "Soxhlet Apparatus",
+            subtext: "Solvent extraction bank for crude fat and oil determination"
+          },
+          {
+            image: "/images/departments/pfe/image23.jpeg",
+            caption: "Thermal Imaging Camera",
+            subtext: "Non-destructive surface temperature profiling instrument"
+          },
+          {
+            image: "/images/departments/pfe/image24.jpeg",
+            caption: "UV-Visible Spectrophotometer",
+            subtext: "Optical absorbance and phytochemical concentration analyzer"
+          },
+          {
+            image: "/images/departments/pfe/image25.jpeg",
+            caption: "Viscometer",
+            subtext: "Fluid rheology and apparent viscosity testing instrument"
+          },
+          {
+            image: "/images/departments/pfe/image26.png",
+            caption: "Colorimeter",
+            subtext: "Spectrophotometric surface colour measurement (L*a*b* values)"
+          },
+          {
+            image: "/images/departments/pfe/image27.jpeg",
+            caption: "Tray and Cup Seal Packaging Machine",
+            subtext: "Heat-sealing packaging unit for ready-to-eat products"
+          },
+          {
+            image: "/images/departments/pfe/image28.jpeg",
+            caption: "Pilot Scale Twin Screw Extruder",
+            subtext: "Thermomechanical extrusion unit for millet and snack products"
+          },
+          {
+            image: "/images/departments/pfe/image29.png",
+            caption: "ELP Product — Gud Makhana",
+            subtext: "Jaggery-coated lotus seeds developed under ANGRAU Foods ELP"
+          },
+          {
+            image: "/images/departments/pfe/image30.png",
+            caption: "ELP Product — Instant Ragi Dosa Mix",
+            subtext: "Millet value-added convenience mix from Departmental ELP Unit"
+          },
+          {
+            image: "/images/departments/pfe/image31.png",
+            caption: "ELP Product — Instant Foxtail & Little Millet Dosa Mix",
+            subtext: "Minor millet blend formulation produced by PFE students"
+          },
+          {
+            image: "/images/departments/pfe/image32.png",
+            caption: "ELP Product — Ragi Malt",
+            subtext: "Sprouted finger millet health beverage mix under ANGRAU Foods"
+          },
+          {
+            image: "/images/departments/pfe/image33.png",
+            caption: "ELP Product — Finger Millet Cookies",
+            subtext: "Nutritive bakery formulation developed at PFE ELP Unit"
+          },
+          {
+            image: "/images/departments/pfe/image34.png",
+            caption: "ELP Product — Multi Millet Atta",
+            subtext: "Blended whole-grain millet flour for therapeutic diets"
+          },
+          {
+            image: "/images/departments/pfe/image35.png",
+            caption: "ELP Product — Ragi Mixture",
+            subtext: "Extruded & roasted finger millet savoury snack"
+          },
+          {
+            image: "/images/departments/pfe/image36.png",
+            caption: "ELP Product — Black Gram Laddu",
+            subtext: "Traditional pulse-based sweet formulation from ELP Unit"
+          },
+          {
+            image: "/images/departments/pfe/image37.jpeg",
+            caption: "ELP Product — Chilli Powder",
+            subtext: "Hygienically milled and packed spice product from PFE ELP"
+          },
+          {
+            image: "/images/departments/pfe/image38.jpeg",
+            caption: "ELP Product — Turmeric Powder",
+            subtext: "Cured and ground turmeric spice pack produced under ELP"
           }
         ],
         fieldResearchAreas: [
@@ -1335,6 +1773,18 @@ export const officialStructureData = {
           "Government renewable-energy agencies & Research institutions",
           "Start-ups, technology incubators, Farmer Producer Organizations (FPOs), and NGOs (joint research, consultancy, internships, field demonstrations, technology validation, student projects, industrial training, and commercialization)"
         ],
+        labPhotos: [
+          {
+            image: "/images/departments/ree/image2.webp",
+            caption: "Solar Water Heating System — Field Demonstration",
+            subtext: "Hands-on demonstration of solar thermal water heating collector with students and faculty"
+          },
+          {
+            image: "/images/departments/ree/image3.webp",
+            caption: "Solar & Renewable Energy Rooftop Demonstration Setup",
+            subtext: "Field demonstration and performance evaluation of renewable energy units"
+          }
+        ],
         hodAndFaculty: {
           hodId: "dr-s-vishnu-vardhan",
           hodName: "Dr. S. Vishnu Vardhan",
@@ -1494,39 +1944,104 @@ export const officialStructureData = {
         ],
         labPhotos: [
           {
-            image: "/images/departments/beas_lab_shaping_machine.webp",
-            caption: "Mechanical Workshop: Shaping Machine & Fabrication Facility",
-            subtext: "Precision machining and metal shaping equipment"
+            image: "/images/departments/beas/image1.webp",
+            caption: "Workshop Machinery — Shaping Machine",
+            subtext: "Metal shaping and flat surface machining equipment"
           },
           {
-            image: "/images/departments/beas_lab_epicyclic_gear.webp",
-            caption: "Theory of Machines: Epicyclic Gear Train & Governor Apparatus",
-            subtext: "Mechanisms, gear dynamics, and governor speed analysis"
+            image: "/images/departments/beas/image2.webp",
+            caption: "Workshop Machinery — Lathe Machines",
+            subtext: "Centre lathe turning section for UG practicals"
           },
           {
-            image: "/images/departments/beas_lab_physics_optics.webp",
-            caption: "Engineering Physics Laboratory: Optical Spectrometer Benches",
-            subtext: "Spectrometry, diffraction gratings, and optical analysis setups"
+            image: "/images/departments/beas/image3.webp",
+            caption: "Workshop Machinery — CNC Milling Machine",
+            subtext: "Computer numerical control milling and automated machining unit"
           },
           {
-            image: "/images/departments/beas_lab_lathe_cnc.webp",
-            caption: "Machine Tools Lab: Lathe Machines & CNC Milling Facility",
-            subtext: "Hands-on component fabrication and turning operations"
+            image: "/images/departments/beas/image4.webp",
+            caption: "Workshop Machinery — Precision Lathe Machine",
+            subtext: "Threading, facing and cylindrical turning station"
           },
           {
-            image: "/images/departments/beas_lab_universal_governor.webp",
-            caption: "Machine Dynamics: Universal Governor & Cam Analysis Rig",
-            subtext: "Governor characteristics and cam follower kinematics"
+            image: "/images/departments/beas/image5.webp",
+            caption: "Workshop Machinery — Hydraulic Press with Centrifugal Nut Sheller",
+            subtext: "Applied fabrication and sheller prototyping equipment"
           },
           {
-            image: "/images/departments/beas_lab_electrical_machines.webp",
-            caption: "Electrical Engineering Laboratory: Control Panels & Machine Benches",
-            subtext: "Motor testing, electronics kits, and power utilization"
+            image: "/images/departments/beas/image6.webp",
+            caption: "Workshop Machinery — Sheet Metal Bending Machine",
+            subtext: "Sheet metal forming and fabrication facility"
           },
           {
-            image: "/images/departments/beas_lab_hydraulic_press.webp",
-            caption: "Mechanical Workshop: Hydraulic Press & Centrifugal Nut Sheller",
-            subtext: "Applied mechanics testing and fabrication equipment"
+            image: "/images/departments/beas/image7.webp",
+            caption: "Theory of Machines Lab — Epicyclic Gear Train Apparatus",
+            subtext: "Gear dynamics and torque ratio measurement rig"
+          },
+          {
+            image: "/images/departments/beas/image8.webp",
+            caption: "Theory of Machines Lab — Universal Governor Apparatus",
+            subtext: "Centrifugal governor characteristics and speed control testing"
+          },
+          {
+            image: "/images/departments/beas/image9.webp",
+            caption: "Theory of Machines Lab — Cam Analyser",
+            subtext: "Cam profile and follower displacement kinematics rig"
+          },
+          {
+            image: "/images/departments/beas/image10.webp",
+            caption: "Machine Design Lab — Diesel Engine Setup",
+            subtext: "Internal combustion engine demonstration assembly"
+          },
+          {
+            image: "/images/departments/beas/image11.webp",
+            caption: "Machine Design Lab — Engine Section Model",
+            subtext: "Cut-section engine mechanisms and kinematics model"
+          },
+          {
+            image: "/images/departments/beas/image12.webp",
+            caption: "Machine Design Lab — Couplings Setup",
+            subtext: "Shaft coupling alignment and mechanical power transmission models"
+          },
+          {
+            image: "/images/departments/beas/image15.webp",
+            caption: "Electrical Engineering Laboratory — Electronics Lab",
+            subtext: "Analog and digital electronics experimentation benches"
+          },
+          {
+            image: "/images/departments/beas/image14.webp",
+            caption: "Electrical Engineering Laboratory — Electronics Lab Apparatus-1",
+            subtext: "Circuit testing kits, oscilloscopes and power supplies"
+          },
+          {
+            image: "/images/departments/beas/image13.webp",
+            caption: "Electrical Engineering Laboratory — Electronics Lab Apparatus-2",
+            subtext: "Semiconductor and signal instrumentation setup"
+          },
+          {
+            image: "/images/departments/beas/image16.webp",
+            caption: "Electrical Engineering Laboratory — Machine Lab Apparatus-1",
+            subtext: "DC and AC motor-generator test benches"
+          },
+          {
+            image: "/images/departments/beas/image17.webp",
+            caption: "Electrical Engineering Laboratory — Machine Lab Apparatus-2",
+            subtext: "Transformer and electrical load testing panels"
+          },
+          {
+            image: "/images/departments/beas/image18.webp",
+            caption: "Electrical Engineering Laboratory — Machine Lab Apparatus-3",
+            subtext: "Motor starter and industrial electrical control setup"
+          },
+          {
+            image: "/images/departments/beas/image19.webp",
+            caption: "Engineering Physics Laboratory — Optics & Instrumentation Bench",
+            subtext: "Optical benches, diffraction gratings and foundational physics setups"
+          },
+          {
+            image: "/images/departments/beas/image20.webp",
+            caption: "Engineering Physics Laboratory — Optical Spectrometer Setup",
+            subtext: "Precision angular measurement and prism spectrometry bench"
           }
         ],
         fieldResearchAreas: [
