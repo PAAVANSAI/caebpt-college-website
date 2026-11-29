@@ -60,7 +60,7 @@ function hasAuthenticatedAdmin() {
   return Boolean(auth.currentUser);
 }
 
-const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_pfe_verified_v22';
+const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_pfe_verbatim_v23';
 
 function sanitizeOfficialStructure(data) {
   if (!data || typeof data !== 'object') return defaultOfficialStructure;

@@ -426,29 +426,72 @@ export default function FacultyProfilePage() {
                   <p className="text-xs text-slate-500">Laboratory installations, equipment innovations, curricular development, and extension services.</p>
                 </div>
 
-                <div className="space-y-3">
-                  {(faculty.notableContributions || []).map((contrib, cIdx) => (
-                    <div key={cIdx} className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-[#854d0e] flex items-center justify-center text-xs font-extrabold flex-shrink-0 mt-0.5">
-                        {cIdx + 1}
-                      </span>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                        {contrib}
-                      </p>
+                {faculty.notableContributions && faculty.notableContributions.length > 0 && (
+                  <div className="space-y-3">
+                    {faculty.notableContributions.map((contrib, cIdx) => (
+                      <div key={cIdx} className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
+                        <span className="w-6 h-6 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-[#854d0e] flex items-center justify-center text-xs font-extrabold flex-shrink-0 mt-0.5">
+                          {cIdx + 1}
+                        </span>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                          {contrib}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {(!faculty.notableContributions || faculty.notableContributions.length === 0) &&
+                  (!faculty.sponsoredProjects || faculty.sponsoredProjects.length === 0) &&
+                  (!faculty.consultancyMission || faculty.consultancyMission.length === 0) &&
+                  (!faculty.fundedProjects || faculty.fundedProjects.length === 0) &&
+                  (!faculty.patents || faculty.patents.length === 0) &&
+                  (!faculty.researchGuidance || faculty.researchGuidance.length === 0) && (
+                  <p className="text-xs text-slate-500 italic">No specific notable contributions recorded in current profile dossier.</p>
+                )}
+
+                {/* Sponsored Research Projects */}
+                {faculty.sponsoredProjects && faculty.sponsoredProjects.length > 0 && (
+                  <div className="pt-5 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-[#d4a72c]" />
+                      <span>Sponsored Research Projects ({faculty.sponsoredProjects.length})</span>
+                    </h4>
+                    <div className="space-y-2.5">
+                      {faculty.sponsoredProjects.map((proj, pIdx) => (
+                        <div key={pIdx} className="p-3.5 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <span>{proj}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                )}
 
-                  {(!faculty.notableContributions || faculty.notableContributions.length === 0) && (
-                    <p className="text-xs text-slate-500 italic">No specific notable contributions recorded in current profile dossier.</p>
-                  )}
-                </div>
+                {/* Consultancy Mission */}
+                {faculty.consultancyMission && faculty.consultancyMission.length > 0 && (
+                  <div className="pt-5 border-t border-slate-100 space-y-3">
+                    <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <Briefcase className="w-4 h-4 text-[#d4a72c]" />
+                      <span>Consultancy Mission ({faculty.consultancyMission.length})</span>
+                    </h4>
+                    <div className="space-y-2.5">
+                      {faculty.consultancyMission.map((proj, pIdx) => (
+                        <div key={pIdx} className="p-3.5 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <span>{proj}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-                {/* External Funded & Sponsored Research Projects */}
+                {/* External Funded Projects */}
                 {faculty.fundedProjects && faculty.fundedProjects.length > 0 && (
                   <div className="pt-5 border-t border-slate-100 space-y-3">
                     <h4 className="text-xs font-bold text-navy-950 uppercase tracking-wider flex items-center gap-1.5">
                       <Layers className="w-4 h-4 text-[#d4a72c]" />
-                      <span>External Funded & Sponsored Research Projects ({faculty.fundedProjects.length})</span>
+                      <span>External Funded Projects ({faculty.fundedProjects.length})</span>
                     </h4>
                     <div className="space-y-2.5">
                       {faculty.fundedProjects.map((proj, pIdx) => (
@@ -550,18 +593,26 @@ export default function FacultyProfilePage() {
                             <td className="py-2.5 px-4 text-slate-600">Presented at National & International Venues</td>
                           </tr>
                         )}
-                        {faculty.publicationCounts.books > 0 && (
+                        {(faculty.publicationCounts.books > 0 || faculty.publicationCounts.booksNote) && (
                           <tr>
-                            <td className="py-2.5 px-4 font-medium text-slate-700">Authored Books & Book Chapters</td>
-                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.books}</td>
-                            <td className="py-2.5 px-4 text-slate-600">Academic & Technical Reference Volumes</td>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Books and Book Chapters</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">
+                              {faculty.publicationCounts.booksNote || faculty.publicationCounts.books}
+                            </td>
+                            <td className="py-2.5 px-4 text-slate-600">
+                              {faculty.publicationCounts.booksNote ? 'Not mentioned in dossier' : 'Academic & Technical Reference Volumes'}
+                            </td>
                           </tr>
                         )}
-                        {faculty.publicationCounts.technicalBulletins > 0 && (
+                        {(faculty.publicationCounts.technicalBulletins > 0 || faculty.publicationCounts.technicalBulletinsNote) && (
                           <tr>
-                            <td className="py-2.5 px-4 font-medium text-slate-700">Technical Test Bulletins & Manuals</td>
-                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">{faculty.publicationCounts.technicalBulletins}</td>
-                            <td className="py-2.5 px-4 text-slate-600">Official Standards and Test Reports</td>
+                            <td className="py-2.5 px-4 font-medium text-slate-700">Technical Bulletins & Manuals</td>
+                            <td className="py-2.5 px-4 font-extrabold text-navy-950 text-center">
+                              {faculty.publicationCounts.technicalBulletinsNote || faculty.publicationCounts.technicalBulletins}
+                            </td>
+                            <td className="py-2.5 px-4 text-slate-600">
+                              {faculty.publicationCounts.technicalBulletinsNote ? 'Not mentioned in dossier' : 'Official Standards and Test Reports'}
+                            </td>
                           </tr>
                         )}
                         {faculty.publicationCounts.trainingManuals > 0 && (

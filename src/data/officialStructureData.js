@@ -1626,9 +1626,9 @@ export const officialStructureData = {
             {
               id: "dr-dd-smith",
               name: "Dr. D. D. Smith",
-              designation: "Principal Scientist & Head (AICRP on PHET)",
-              qual: "Ph.D. (Post-Harvest & Food Process Engineering), M.Tech (Ag. Engg)",
-              specialization: "Post-Harvest Engineering, Continuous Ohmic Heating & Computer Vision Fruit Grading",
+              designation: "PRINCIPAL SCIENTIST & HEAD",
+              qual: "",
+              specialization: "STAFF FROM ICAR- AICRP ON POST HARVEST ENGINEERING & TECHNOLOGY SCHEME",
               photo: "/images/faculty/dr_dd_smith.webp",
               phone: "9949906751",
               email: "dd.smith@angrau.ac.in"
@@ -1636,9 +1636,9 @@ export const officialStructureData = {
             {
               id: "dr-v-vasudeva-rao",
               name: "Dr. V. Vasudeva Rao",
-              designation: "Scientist (AICRP on PHET) / Senior Scientist",
-              qual: "Ph.D. (Processing & Food Engineering, ANGRAU 2022), M.Tech (Ag. Engg)",
-              specialization: "Ohmic Heat-Assisted Vacuum Evaporation, Fruit Juice & Millet Processing",
+              designation: "SCIENTIST",
+              qual: "",
+              specialization: "STAFF FROM ICAR- AICRP ON POST HARVEST ENGINEERING & TECHNOLOGY SCHEME",
               photo: "/images/faculty/dr_v_vasudeva_rao.webp",
               phone: "9177101614",
               email: "v.vasudevarao@angrau.ac.in"
