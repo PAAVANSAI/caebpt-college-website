@@ -1590,13 +1590,15 @@ export const officialStructureData = {
           hodPhone: "9618800819",
           hodEmail: "b.sreenivasulareddy@angrau.ac.in",
           hodQualifications: "Ph.D. (Univ. of Nebraska-Lincoln, USA 2015), M.Tech (Ag. Engg), B.Tech (Ag. Engg)",
-          hodSpecialization: "Agricultural Process and Food Engineering",
+          hodSpecialization: "Post-Harvest Engineering, Radiofrequency Thermal Processing & Food Value Addition",
           hodAwards: "State Best Teacher Award 2026 (Govt. of AP), ANGRAU Meritorious Teacher Award (2021–22), ISAE Best Paper Award 2025, Indian Design Patent on “Auger Dosing System” (Design No. 500072-001, 2026)",
           facultyMembers: [
             {
               id: "dr-s-vishnu-vardhan",
               name: "Dr. S. Vishnu Vardhan",
               designation: "Professor",
+              qual: "Ph.D. (Agricultural Process & Food Engineering)",
+              specialization: "Food Process Engineering, Drying Technologies & Renewable Energy Systems",
               photo: "/images/faculty/dr_s_vishnu_vardhan.webp",
               phone: "9440363112",
               email: "vishnuvardhans@angrau.ac.in"
@@ -1605,6 +1607,8 @@ export const officialStructureData = {
               id: "dr-k-lavanya",
               name: "Dr. K. Lavanya",
               designation: "Associate Professor",
+              qual: "Ph.D. (Processing & Food Engineering, ANGRAU 2022)",
+              specialization: "Processing & Food Engineering, Fruit Ripening Systems & CFD Modeling",
               photo: "/images/faculty/dr_k_lavanya.webp",
               phone: "9182164437",
               email: "k.lavanya@angrau.ac.in"
@@ -1613,6 +1617,8 @@ export const officialStructureData = {
               id: "dr-b-pravallika",
               name: "Dr. B. Pravallika",
               designation: "Teaching Associate",
+              qual: "Ph.D. (Processing & Food Engineering, ICAR-IARI New Delhi 2025)",
+              specialization: "Infrared Stabilization of Rice Bran, Grain Milling & Byproduct Valorization",
               photo: "/images/faculty/dr_b_pravallika.webp",
               phone: "9866486926",
               email: "pravallikabogala@gmail.com"
@@ -1621,6 +1627,8 @@ export const officialStructureData = {
               id: "dr-dd-smith",
               name: "Dr. D. D. Smith",
               designation: "Principal Scientist & Head (AICRP on PHET)",
+              qual: "Ph.D. (Post-Harvest & Food Process Engineering)",
+              specialization: "Post-Harvest Engineering, Continuous Ohmic Heating & Computer Vision Fruit Grading",
               photo: "/images/faculty/dr_dd_smith.webp",
               phone: "9949906751",
               email: "dd.smith@angrau.ac.in"
@@ -1628,7 +1636,9 @@ export const officialStructureData = {
             {
               id: "dr-v-vasudeva-rao",
               name: "Dr. V. Vasudeva Rao",
-              designation: "Scientist (AICRP on PHET)",
+              designation: "Scientist (AICRP on PHET) / Senior Scientist",
+              qual: "Ph.D. (Processing & Food Engineering, ANGRAU 2022)",
+              specialization: "Ohmic Heat-Assisted Vacuum Evaporation, Fruit Juice & Millet Processing",
               photo: "/images/faculty/dr_v_vasudeva_rao.webp",
               phone: "9177101614",
               email: "v.vasudevarao@angrau.ac.in"
@@ -1792,8 +1802,9 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_s_vishnu_vardhan.webp",
           hodPhone: "9440363112",
           hodEmail: "vishnuvardhans@angrau.ac.in",
-          hodSpecialization: "Renewable Energy Engineering",
-          hodAwards: "“State Best Teacher” Award (2024, Govt. of AP), ISAE Commendation Medal 2026, Indian Design Patent on “Mechanical dried chillies compaction cum bagging unit” (Design No. 403517-001, 2024)",
+          hodQualifications: "Ph.D. (Agricultural Process & Food Engineering)",
+          hodSpecialization: "Renewable Energy Engineering, Food Process Engineering & Drying Technologies",
+          hodAwards: "“State Best Teacher” Award (2024, Govt. of AP), ISAE Commendation Medal 2026, Indian Design Patent on “Chilli Compaction-Cum-Bagging Unit” (Design No. 403517-001, 2024)",
           facultyMembers: [
             {
               id: "dr-b-john-wesley",
@@ -2058,7 +2069,8 @@ export const officialStructureData = {
           hodPhoto: "/images/faculty/dr_k_lavanya.webp",
           hodPhone: "9182164437",
           hodEmail: "k.lavanya@angrau.ac.in",
-          hodSpecialization: "Basic Engineering & Applied Sciences",
+          hodQualifications: "Ph.D. (Processing & Food Engineering, ANGRAU 2022)",
+          hodSpecialization: "Basic Engineering & Applied Sciences, Processing & Food Engineering",
           hodAwards: "ANGRAU Meritorious Teacher Award (2023–24), Best Teacher Award 2025 (Glacier Journal Research Foundation)",
           facultyMembers: [
             {

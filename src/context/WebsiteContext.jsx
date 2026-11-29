@@ -60,7 +60,7 @@ function hasAuthenticatedAdmin() {
   return Boolean(auth.currentUser);
 }
 
-const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_dept_galleries_v19';
+const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_pfe_faculty_verified_v20';
 
 function sanitizeOfficialStructure(data) {
   if (!data || typeof data !== 'object') return defaultOfficialStructure;
