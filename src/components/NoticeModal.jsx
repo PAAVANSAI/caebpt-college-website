@@ -1,21 +1,39 @@
 import React from 'react';
 import { X, Calendar, Tag, FileText, Download, AlertTriangle } from 'lucide-react';
-import { escapeHtml } from '../utils/security';
+import { escapeHtml, sanitizeUrl } from '../utils/security';
 
 export default function NoticeModal({ notice, onClose }) {
   if (!notice) return null;
 
+  const safeUploadedPdfUrl = notice.fileUrl
+    ? sanitizeUrl(notice.fileUrl, { allowDataPdf: true, fallback: '' })
+    : '';
+
   const handleDownloadCircular = () => {
+    if (safeUploadedPdfUrl) {
+      const link = document.createElement('a');
+      link.href = safeUploadedPdfUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (notice.attachmentName) {
+        link.download = notice.attachmentName;
+      }
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
     const win = window.open('', '_blank');
     if (win) {
       win.opener = null;
       const safeTitle = escapeHtml(notice.attachmentName || notice.title);
       const safeNoticeTitle = escapeHtml(notice.title);
-      const safeId = escapeHtml(notice.id || 'CIR-01');
+      const safeId = escapeHtml(notice.refNo || notice.id || 'CIR-01');
       const safeDate = escapeHtml(notice.date || new Date().toLocaleDateString('en-IN'));
       const safeCategory = escapeHtml(notice.category);
       const safeSummary = escapeHtml(notice.summary);
       const safeContent = escapeHtml(notice.content);
+      const safeAuthority = escapeHtml(notice.issuingAuthority || 'Associate Dean & Head');
 
       win.document.write(`
         <!DOCTYPE html>
@@ -54,7 +72,7 @@ export default function NoticeModal({ notice, onClose }) {
             <p>${safeContent}</p>
           </div>
           <div class="sig">
-            <p><strong>Associate Dean & Head</strong><br>College of Agricultural Engineering<br>ANGRAU, Bapatla</p>
+            <p><strong>${safeAuthority}</strong><br>College of Agricultural Engineering<br>ANGRAU, Bapatla</p>
           </div>
         </body>
         </html>
@@ -87,7 +105,7 @@ export default function NoticeModal({ notice, onClose }) {
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
             <span className="badge badge-gold text-[10px] uppercase font-bold">
               {notice.category}
             </span>
@@ -96,17 +114,28 @@ export default function NoticeModal({ notice, onClose }) {
                 NEW
               </span>
             )}
+            {notice.refNo && (
+              <span className="text-[11px] font-mono text-[#fae4a4] bg-white/10 px-2 py-0.5 rounded">
+                Ref: {notice.refNo}
+              </span>
+            )}
           </div>
 
           <h3 id="notice-modal-title" className="font-heading text-lg sm:text-xl font-bold text-white mb-2 leading-snug">
             {notice.title}
           </h3>
 
-          <div className="flex items-center gap-2 text-xs text-slate-300">
+          <div className="flex items-center gap-2 text-xs text-slate-300 flex-wrap">
             <Calendar className="w-4 h-4 text-gold-400" />
-            <span>Published: <strong>{notice.date}</strong></span>
+            <span>Published: <strong>{notice.date || 'Official Notice'}</strong></span>
             <span className="text-slate-500">•</span>
-            <span>Administrative Office</span>
+            <span>{notice.issuingAuthority || 'Administrative Office'}</span>
+            {notice.deadline && (
+              <>
+                <span className="text-slate-500">•</span>
+                <span className="text-[#fae4a4] font-semibold">Deadline: {notice.deadline}</span>
+              </>
+            )}
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { collegeInfo as defaultCollegeInfo } from '../data/collegeInfo';
 import { officialStructureData as defaultOfficialStructure } from '../data/officialStructureData';
 import { programsData as defaultPrograms } from '../data/academicsData';
@@ -62,14 +62,14 @@ function hasAuthenticatedAdmin() {
 
 const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_beas_no_courses_v24';
 
-function sanitizeOfficialStructure(data) {
+export function sanitizeOfficialStructure(data) {
   if (!data || typeof data !== 'object') return defaultOfficialStructure;
 
   // Safe History object
   const historyObj = {
     ...defaultOfficialStructure.aboutUs.history,
     ...(data.aboutUs?.history || {}),
-    content: data.aboutUs?.history?.content && Array.isArray(data.aboutUs.history.content) && data.aboutUs.history.content.length >= 5
+    content: data.aboutUs?.history?.content && Array.isArray(data.aboutUs.history.content) && data.aboutUs.history.content.length > 0
       ? data.aboutUs.history.content
       : defaultOfficialStructure.aboutUs.history.content,
     foundationStone: defaultOfficialStructure.aboutUs.history.foundationStone,
@@ -229,16 +229,15 @@ function sanitizeOfficialStructure(data) {
 
   const isHeroHighlightsStale = !Array.isArray(data.hero?.highlights) ||
     data.hero.highlights.length < 4 ||
-    JSON.stringify(data.hero.highlights).includes('"5"') ||
-    !data.hero.highlights.some(h => h.label?.includes('Core Academic') || h.label?.includes('Departments'));
+    JSON.stringify(data.hero.highlights).includes('Core Departments (5)');
 
   return {
     ...defaultOfficialStructure,
     ...data,
-    collegeFullName: (data.collegeFullName && data.collegeFullName.includes('NTR'))
+    collegeFullName: (data.collegeFullName && String(data.collegeFullName).trim())
       ? data.collegeFullName
       : defaultOfficialStructure.collegeFullName,
-    collegeShortName: (data.collegeShortName && data.collegeShortName.includes('NTR'))
+    collegeShortName: (data.collegeShortName && String(data.collegeShortName).trim())
       ? data.collegeShortName
       : defaultOfficialStructure.collegeShortName,
     hero: {
@@ -586,10 +585,19 @@ export function WebsiteProvider({ children }) {
     activeRegion: "asia-south1 (Mumbai)"
   });
 
+  // Keep synchronous refs so consecutive edits & async Firestore writes never see stale snapshots
+  const structureRef = useRef(officialStructure);
+  structureRef.current = officialStructure;
+
+  const [cloudSyncError, setCloudSyncError] = useState('');
+
   // Persist to localStorage (fast local cache)
   useEffect(() => {
-    localStorage.setItem('caebpt_structure_version', STRUCTURE_CACHE_VERSION);
-    localStorage.setItem('caebpt_official_structure', JSON.stringify(officialStructure));
+    structureRef.current = officialStructure;
+    try {
+      localStorage.setItem('caebpt_structure_version', STRUCTURE_CACHE_VERSION);
+      localStorage.setItem('caebpt_official_structure', JSON.stringify(officialStructure));
+    } catch { }
   }, [officialStructure]);
 
   useEffect(() => {
@@ -817,36 +825,43 @@ export function WebsiteProvider({ children }) {
   // OFFICIAL STRUCTURE ADMIN ACTIONS (Control ALL sections)
   // ─────────────────────────────────────────────────────────────
 
-  // Helper: persist officialStructure to Firestore after state update
+  // Helper: persist officialStructure synchronously to React + localStorage and asynchronously to Firestore
   const persistStructure = (updater) => {
-    setOfficialStructure((prev) => {
-      const next = updater(prev);
+    const prev = structureRef.current || defaultOfficialStructure;
+    const next = updater(prev);
+    structureRef.current = next;
+    setOfficialStructure(next);
+    try {
+      localStorage.setItem('caebpt_structure_version', STRUCTURE_CACHE_VERSION);
+      localStorage.setItem('caebpt_official_structure', JSON.stringify(next));
+    } catch { }
+
+    return (async () => {
       try {
-        localStorage.setItem('caebpt_official_structure', JSON.stringify(next));
-      } catch { }
-      (async () => {
-        try {
-          if (!hasAuthenticatedAdmin()) return;
-          const cleaned = safeFirestoreData(next);
-          if (cleaned && typeof cleaned === 'object' && Object.keys(cleaned).length > 0) {
-            await setDoc(doc(db, 'content', 'officialStructure'), cleaned, { merge: true });
-          }
-        } catch (err) {
-          console.warn('Firestore officialStructure write notice:', err.message);
+        if (!hasAuthenticatedAdmin()) return { ok: false, reason: 'unauthenticated' };
+        const cleaned = safeFirestoreData(next);
+        if (cleaned && typeof cleaned === 'object' && Object.keys(cleaned).length > 0) {
+          await setDoc(doc(db, 'content', 'officialStructure'), cleaned);
+          setCloudSyncError('');
+          return { ok: true };
         }
-      })();
-      return next;
-    });
+        return { ok: false, reason: 'empty-payload' };
+      } catch (err) {
+        console.warn('Firestore officialStructure write notice:', err.message);
+        setCloudSyncError(err.message || 'Cloud sync failed');
+        return { ok: false, error: err.message };
+      }
+    })();
   };
 
   // 1. General College Details & Affiliation
   const updateGeneralDetails = (details) => {
-    persistStructure((prev) => ({ ...prev, ...details }));
+    return persistStructure((prev) => ({ ...prev, ...details }));
   };
 
   // 2. Hero Section
   const updateHero = (heroData) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       hero: { ...(prev.hero || defaultOfficialStructure.hero), ...heroData }
     }));
@@ -854,19 +869,31 @@ export function WebsiteProvider({ children }) {
 
   // 3. Leadership Messages (Dean / Associate Dean)
   const updateLeadershipMessage = (key, msgData) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const target = key === 'dean' ? 'dean' : 'associateDean';
       const currentMsg = prev.messages?.[target] || defaultOfficialStructure.messages[target];
       const img = msgData.photo || msgData.image || currentMsg.image;
-      const content = msgData.content || (msgData.message ? [msgData.message] : currentMsg.content);
+      const roleVal = msgData.role || msgData.designation || currentMsg.role;
+      const hasExplicitContent = Array.isArray(msgData.content);
+      const rawMessage = typeof msgData.message === 'string' ? msgData.message : '';
+      const resolvedContent = hasExplicitContent
+        ? msgData.content
+        : rawMessage.trim()
+          ? rawMessage.split('\n\n').map((p) => p.trim()).filter(Boolean)
+          : currentMsg.content;
+
       return {
         ...prev,
         messages: {
           ...prev.messages,
           [target]: {
-            ...currentMsg, ...msgData,
-            image: img, photo: img,
-            content: Array.isArray(content) ? content : [String(content)]
+            ...currentMsg,
+            ...msgData,
+            role: roleVal,
+            designation: roleVal,
+            image: img,
+            photo: img,
+            content: Array.isArray(resolvedContent) ? resolvedContent : [String(resolvedContent)]
           }
         }
       };
@@ -875,32 +902,42 @@ export function WebsiteProvider({ children }) {
 
   // 4. Announcements & Circulars (newsEvents, recruitment, tenders, circulars)
   const addAnnouncement = (category, item) => {
-    persistStructure((prev) => {
-      const currentList = prev.announcements[category] || [];
-      const newItem = { ...item, id: `${category}-${Date.now()}` };
-      return { ...prev, announcements: { ...prev.announcements, [category]: [newItem, ...currentList] } };
-    });
-  };
-
-  const updateAnnouncement = (category, id, updated) => {
-    persistStructure((prev) => {
-      const currentList = prev.announcements[category] || [];
+    const newItem = { ...item, id: `${category}-${Date.now()}` };
+    const promise = persistStructure((prev) => {
+      const currentList = prev.announcements?.[category] || [];
       return {
         ...prev,
         announcements: {
-          ...prev.announcements,
-          [category]: currentList.map((item) => (item.id === id ? { ...item, ...updated } : item))
+          ...(prev.announcements || defaultOfficialStructure.announcements),
+          [category]: [newItem, ...currentList]
+        }
+      };
+    });
+    return { item: newItem, syncPromise: promise };
+  };
+
+  const updateAnnouncement = (category, id, updated) => {
+    return persistStructure((prev) => {
+      const currentList = prev.announcements?.[category] || [];
+      return {
+        ...prev,
+        announcements: {
+          ...(prev.announcements || defaultOfficialStructure.announcements),
+          [category]: currentList.map((item) => (item.id === id ? { ...item, ...updated, id } : item))
         }
       };
     });
   };
 
   const deleteAnnouncement = (category, id) => {
-    persistStructure((prev) => {
-      const currentList = prev.announcements[category] || [];
+    return persistStructure((prev) => {
+      const currentList = prev.announcements?.[category] || [];
       return {
         ...prev,
-        announcements: { ...prev.announcements, [category]: currentList.filter((item) => item.id !== id) }
+        announcements: {
+          ...(prev.announcements || defaultOfficialStructure.announcements),
+          [category]: currentList.filter((item) => item.id !== id)
+        }
       };
     });
   };
@@ -1165,38 +1202,36 @@ export function WebsiteProvider({ children }) {
     } catch { }
   };
 
+  const siteSettingsRef = useRef(siteSettings);
+  siteSettingsRef.current = siteSettings;
+
   // 12. Site Settings
   const updateSiteSettings = (updated) => {
-    setSiteSettings((prev) => {
-      const next = { ...prev, ...updated };
+    const prev = siteSettingsRef.current || {};
+    const next = { ...prev, ...updated };
+    siteSettingsRef.current = next;
+    setSiteSettings(next);
+    try {
+      localStorage.setItem('caebpt_site_settings', JSON.stringify(next));
+    } catch { }
+    return (async () => {
       try {
-        localStorage.setItem('caebpt_site_settings', JSON.stringify(next));
-      } catch { }
-      (async () => {
-        try {
-          if (!hasAuthenticatedAdmin()) return;
-          const cleaned = safeFirestoreData(next);
-          await setDoc(doc(db, 'settings', 'siteSettings'), cleaned, { merge: true });
-        } catch (err) {
-          console.warn('Firestore siteSettings write notice:', err.message);
-        }
-      })();
-      return next;
-    });
+        if (!hasAuthenticatedAdmin()) return { ok: false, reason: 'unauthenticated' };
+        const cleaned = safeFirestoreData(next);
+        await setDoc(doc(db, 'settings', 'siteSettings'), cleaned, { merge: true });
+        setCloudSyncError('');
+        return { ok: true };
+      } catch (err) {
+        console.warn('Firestore siteSettings write notice:', err.message);
+        setCloudSyncError(err.message || 'Settings cloud sync failed');
+        return { ok: false, error: err.message };
+      }
+    })();
   };
 
-  // 13. Reset to original mock data
-  const resetToDefaultData = () => {
-    setOfficialStructure(defaultOfficialStructure);
-    setCollegeInfo(defaultCollegeInfo);
-    setNotices(defaultNotices);
-    setFaculty(defaultFaculty);
-    setPrograms(defaultPrograms);
-    setFacilities(defaultFacilities);
-    setDepartments(defaultDepartments);
-    setGallery(defaultGallery);
-    setEnquiries(initialEnquiries);
-    setSiteSettings({
+  // 13. Reset to original mock/default data (and persist reset to Firestore when signed in)
+  const resetToDefaultData = async () => {
+    const defaultSettings = {
       emergencyBannerActive: true,
       emergencyBannerText: "AP EAPCET & ICAR AIEEA Counseling Window: Official B.Tech (Agri Engg) admissions guidelines and verification schedules are active.",
       maintenanceMode: false,
@@ -1207,8 +1242,37 @@ export function WebsiteProvider({ children }) {
       showUniversityBanner: false,
       topBarTimings: "Mon - Sat: 9 AM - 5 PM",
       topBarPhone: "+91 8643 224025"
-    });
-    localStorage.clear();
+    };
+    structureRef.current = defaultOfficialStructure;
+    siteSettingsRef.current = defaultSettings;
+    setOfficialStructure(defaultOfficialStructure);
+    setCollegeInfo(defaultCollegeInfo);
+    setNotices(defaultNotices);
+    setFaculty(defaultFaculty);
+    setPrograms(defaultPrograms);
+    setFacilities(defaultFacilities);
+    setDepartments(defaultDepartments);
+    setGallery(defaultGallery);
+    setEnquiries(initialEnquiries);
+    setSiteSettings(defaultSettings);
+    try {
+      localStorage.clear();
+      localStorage.setItem('caebpt_structure_version', STRUCTURE_CACHE_VERSION);
+      localStorage.setItem('caebpt_official_structure', JSON.stringify(defaultOfficialStructure));
+      localStorage.setItem('caebpt_site_settings', JSON.stringify(defaultSettings));
+    } catch { }
+    if (hasAuthenticatedAdmin()) {
+      try {
+        await Promise.all([
+          setDoc(doc(db, 'content', 'officialStructure'), safeFirestoreData(defaultOfficialStructure)),
+          setDoc(doc(db, 'settings', 'siteSettings'), safeFirestoreData(defaultSettings))
+        ]);
+        setCloudSyncError('');
+      } catch (err) {
+        console.warn('Firestore reset sync notice:', err.message);
+        setCloudSyncError(err.message || 'Reset cloud sync failed');
+      }
+    }
   };
 
   return (
@@ -1259,6 +1323,7 @@ export function WebsiteProvider({ children }) {
         updateSiteSettings,
         trafficStats,
         setTrafficStats,
+        cloudSyncError,
         resetToDefaultData
       }}
     >

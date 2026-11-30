@@ -7,14 +7,40 @@ export default function NoticeTicker({ onSelectNotice }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { officialStructure } = useWebsite();
 
-  // Read live bulletins managed under Admin Panel -> "Announcements & Circulars"
-  const liveNews = officialStructure?.announcements?.newsEvents;
-  const bulletinList = (Array.isArray(liveNews) && liveNews.length > 0)
-    ? liveNews
-    : noticesData;
+  // Read live bulletins across all Admin announcement & circular categories + fallback noticesData
+  const ann = officialStructure?.announcements || {};
+  const liveBulletins = [
+    ...(Array.isArray(ann.circulars) ? ann.circulars.map((i) => ({ ...i, category: i.category || 'Circulars' })) : []),
+    ...(Array.isArray(ann.newsEvents) ? ann.newsEvents.map((i) => ({ ...i, category: i.category || 'Events' })) : []),
+    ...(Array.isArray(ann.recruitment) ? ann.recruitment.map((i) => ({ ...i, category: i.category || 'Recruitment' })) : []),
+    ...(Array.isArray(ann.tenders) ? ann.tenders.map((i) => ({ ...i, category: i.category || 'Tenders' })) : [])
+  ].map((item, idx) => ({
+    id: item.id || `ticker-${idx}`,
+    title: item.title || 'Official Notification',
+    date: item.date || '',
+    category: item.category || 'Official Notice',
+    isNew: Boolean(item.isNew),
+    summary: item.summary || item.description || item.title || '',
+    content: item.content || item.summary || item.description || '',
+    attachmentName: item.attachmentName || item.docName || item.pdfName || '',
+    fileUrl: item.fileUrl || '',
+    refNo: item.refNo || '',
+    deadline: item.deadline || '',
+    department: item.department || item.dept || '',
+    issuingAuthority: item.issuingAuthority || ''
+  }));
+
+  // Prioritize newly added / flagged NEW announcements first
+  const sortedLive = [
+    ...liveBulletins.filter((b) => b.isNew),
+    ...liveBulletins.filter((b) => !b.isNew)
+  ];
+
+  const bulletinList = sortedLive.length > 0 ? sortedLive : noticesData;
+  const safeIndex = bulletinList.length > 0 ? currentIndex % bulletinList.length : 0;
 
   const activeNotice = (Array.isArray(bulletinList) && bulletinList.length > 0)
-    ? (bulletinList[currentIndex] || bulletinList[0])
+    ? (bulletinList[safeIndex] || bulletinList[0])
     : { title: "Academic Admissions & Counseling Guidelines Active", date: "Official Notice", isNew: true };
 
   const handleNext = () => {
@@ -34,7 +60,7 @@ export default function NoticeTicker({ onSelectNotice }) {
             <span className="sm:hidden">Bulletins</span>
           </span>
           <span className="text-slate-400 text-xs hidden md:inline">
-            Notice #{currentIndex + 1} of {(bulletinList || []).length}
+            Notice #{safeIndex + 1} of {(bulletinList || []).length}
           </span>
         </div>
 

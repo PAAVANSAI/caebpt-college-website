@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, ZoomIn, Calendar, Sparkles } from 'lucide-react';
+import { Image as ImageIcon, ZoomIn, Calendar, Sparkles, Video as VideoIcon, ExternalLink, Play } from 'lucide-react';
 import { galleryData as defaultGalleryData } from '../data/galleryData';
 import { useWebsite } from '../context/WebsiteContext';
+import { sanitizeUrl } from '../utils/security';
 import Lightbox from './Lightbox';
 
 export default function Gallery() {
@@ -145,8 +146,69 @@ export default function Gallery() {
           ))}
         </div>
 
+        {/* Campus Video Highlights (managed via Admin Panel) */}
+        {Array.isArray(officialStructure?.galleries?.videos) && officialStructure.galleries.videos.length > 0 && (
+          <div className="mt-14 pt-12 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <span className="section-tag">
+                  <VideoIcon className="w-3.5 h-3.5" />
+                  Video Archives
+                </span>
+                <h3 className="font-heading font-bold text-2xl text-navy-950 mt-2">
+                  Campus Video Highlights
+                </h3>
+              </div>
+              <span className="text-xs text-slate-500 font-medium">
+                {officialStructure.galleries.videos.length} featured video{officialStructure.galleries.videos.length === 1 ? '' : 's'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {officialStructure.galleries.videos.map((vid, idx) => {
+                const safeVideoUrl = sanitizeUrl(vid.url, { fallback: '#' });
+                const safeThumb = sanitizeUrl(vid.thumbnail || '/images/gallery/video_thumb_1.webp', { allowDataImages: true, fallback: '/images/gallery/video_thumb_1.webp' });
+                return (
+                  <a
+                    key={vid.id || idx}
+                    href={safeVideoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="academic-card group overflow-hidden border border-slate-200 hover:border-gold-400/80 transition-all bg-white flex flex-col"
+                  >
+                    <div className="relative h-48 overflow-hidden bg-slate-900">
+                      <img
+                        src={safeThumb}
+                        alt={vid.title}
+                        className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-navy-950/35 flex items-center justify-center">
+                        <span className="w-12 h-12 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <Play className="w-5 h-5 fill-current ml-0.5" />
+                        </span>
+                      </div>
+                      {vid.duration && (
+                        <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-white text-[11px] font-bold">
+                          {vid.duration}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-4 flex items-center justify-between gap-2 bg-white">
+                      <h4 className="font-semibold text-navy-950 text-sm line-clamp-2 group-hover:text-navy-700">
+                        {vid.title}
+                      </h4>
+                      <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-gold-600 flex-shrink-0" />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Gallery Archive Notice */}
-        <div className="text-center text-xs text-slate-500">
+        <div className="text-center text-xs text-slate-500 mt-10">
           Photographic archives documenting campus developments, student initiatives, convocation ceremonies, and regional agricultural conventions.
         </div>
       </div>

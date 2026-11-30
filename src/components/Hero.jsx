@@ -49,9 +49,24 @@ export default function Hero() {
     intro: "Pioneering academic distinction, farm mechanization, micro-irrigation systems, and agro-processing engineering to drive sustainable agrarian advancement under ANGRAU.",
   };
 
-  const slides = Array.isArray(hero.slides) && hero.slides.length > 0
+  const customBgImage =
+    hero.bgImage &&
+    hero.bgImage !== '/images/campus_hero.jpg' &&
+    hero.bgImage !== '/images/campus_hero.webp'
+      ? {
+          image: sanitizeUrl(hero.bgImage, { allowDataImages: true, fallback: '/images/hero/slide_1_workshop.jpg' }),
+          title: hero.headline || 'Dr. NTR College of Agricultural Engineering Campus',
+          alt: 'Dr. NTR College of Agricultural Engineering, Bapatla Campus'
+        }
+      : null;
+
+  const baseSlides = Array.isArray(hero.slides) && hero.slides.length > 0
     ? hero.slides
     : DEFAULT_HERO_SLIDES;
+
+  const slides = customBgImage
+    ? [customBgImage, ...baseSlides.filter((s) => s.image !== customBgImage.image)]
+    : baseSlides;
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);

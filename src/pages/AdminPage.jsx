@@ -47,7 +47,8 @@ import {
   ArrowDown,
   Upload,
   Edit,
-  X
+  X,
+  Search
 } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 
@@ -82,6 +83,7 @@ export default function AdminPage() {
     siteSettings,
     updateSiteSettings,
     trafficStats,
+    cloudSyncError,
     resetToDefaultData
   } = useWebsite();
 
@@ -114,6 +116,17 @@ export default function AdminPage() {
   const triggerToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(''), 3500);
+  };
+
+  // Surface accurate cloud persistence outcome after async Firestore writes
+  const notifySave = async (syncPromise, successMsg) => {
+    triggerToast(successMsg);
+    try {
+      const res = await syncPromise;
+      if (res && res.ok === false && res.error) {
+        triggerToast(`⚠️ Saved locally, but cloud sync failed: ${res.error}`);
+      }
+    } catch { }
   };
 
   // Login handler — Strict Firebase Authentication
@@ -250,87 +263,49 @@ export default function AdminPage() {
   const [deanForm, setDeanForm] = useState({
     name: currentStructure.messages?.dean?.name || officialStructureData.messages.dean.name,
     title: currentStructure.messages?.dean?.title || officialStructureData.messages.dean.title,
-    designation: currentStructure.messages?.dean?.designation || officialStructureData.messages.dean.role,
+    role: currentStructure.messages?.dean?.role || currentStructure.messages?.dean?.designation || officialStructureData.messages.dean.role,
     photo: currentStructure.messages?.dean?.photo || currentStructure.messages?.dean?.image || officialStructureData.messages.dean.image,
-    excerpt: currentStructure.messages?.dean?.excerpt || officialStructureData.messages.dean.excerpt,
+    excerpt: currentStructure.messages?.dean?.excerpt || officialStructureData.messages.dean.excerpt || '',
     message: currentStructure.messages?.dean?.message || (Array.isArray(currentStructure.messages?.dean?.content) ? currentStructure.messages.dean.content.join('\n\n') : "")
   });
 
   const [assocDeanForm, setAssocDeanForm] = useState({
     name: currentStructure.messages?.associateDean?.name || currentStructure.messages?.assocDean?.name || officialStructureData.messages.associateDean.name,
     title: currentStructure.messages?.associateDean?.title || currentStructure.messages?.assocDean?.title || officialStructureData.messages.associateDean.title,
-    designation: currentStructure.messages?.associateDean?.designation || currentStructure.messages?.associateDean?.role || officialStructureData.messages.associateDean.role,
+    role: currentStructure.messages?.associateDean?.role || currentStructure.messages?.associateDean?.designation || officialStructureData.messages.associateDean.role,
     photo: currentStructure.messages?.associateDean?.photo || currentStructure.messages?.assocDean?.photo || currentStructure.messages?.associateDean?.image || officialStructureData.messages.associateDean.image,
-    excerpt: currentStructure.messages?.associateDean?.excerpt || currentStructure.messages?.assocDean?.excerpt || officialStructureData.messages.associateDean.excerpt,
+    excerpt: currentStructure.messages?.associateDean?.excerpt || currentStructure.messages?.assocDean?.excerpt || officialStructureData.messages.associateDean.excerpt || '',
     message: currentStructure.messages?.associateDean?.message || (Array.isArray(currentStructure.messages?.associateDean?.content) ? currentStructure.messages.associateDean.content.join('\n\n') : "")
   });
 
-  // Reactive Sync: When officialStructure loads from Context, populate all forms seamlessly
-  useEffect(() => {
-    if (currentStructure) {
-      if (currentStructure.collegeFullName) {
-        setIdentityForm((prev) => ({
-          ...prev,
-          collegeFullName: currentStructure.collegeFullName,
-          collegeShortName: currentStructure.collegeShortName || prev.collegeShortName,
-          estd: currentStructure.estd || prev.estd,
-          domain: currentStructure.domain || prev.domain,
-          angrauUrl: currentStructure.angrauUrl || prev.angrauUrl
-        }));
-      }
-      if (currentStructure.hero) {
-        setHeroForm((prev) => ({
-          ...prev,
-          badge: currentStructure.hero.badge || prev.badge,
-          titleMain: currentStructure.hero.titleMain || prev.titleMain,
-          titleAccent: currentStructure.hero.titleAccent || prev.titleAccent,
-          titleSuffix: currentStructure.hero.titleSuffix || prev.titleSuffix,
-          intro: currentStructure.hero.intro || currentStructure.hero.subtitle || prev.intro,
-          mediaType: currentStructure.hero.mediaType || prev.mediaType,
-          bgVideo: currentStructure.hero.bgVideo || prev.bgVideo,
-          bgImage: currentStructure.hero.bgImage || prev.bgImage,
-          highlights: Array.isArray(currentStructure.hero.highlights) && currentStructure.hero.highlights.length >= 4
-            ? currentStructure.hero.highlights
-            : prev.highlights
-        }));
-      }
-      if (currentStructure.messages?.dean) {
-        setDeanForm((prev) => ({
-          ...prev,
-          name: currentStructure.messages.dean.name || prev.name,
-          title: currentStructure.messages.dean.title || prev.title,
-          designation: currentStructure.messages.dean.designation || currentStructure.messages.dean.role || prev.designation,
-          photo: currentStructure.messages.dean.image || currentStructure.messages.dean.photo || prev.photo,
-          excerpt: currentStructure.messages.dean.excerpt || prev.excerpt,
-          message: Array.isArray(currentStructure.messages.dean.content) ? currentStructure.messages.dean.content.join('\n\n') : (currentStructure.messages.dean.message || prev.message)
-        }));
-      }
-      if (currentStructure.messages?.associateDean) {
-        setAssocDeanForm((prev) => ({
-          ...prev,
-          name: currentStructure.messages.associateDean.name || prev.name,
-          title: currentStructure.messages.associateDean.title || prev.title,
-          designation: currentStructure.messages.associateDean.designation || currentStructure.messages.associateDean.role || prev.designation,
-          photo: currentStructure.messages.associateDean.image || currentStructure.messages.associateDean.photo || prev.photo,
-          excerpt: currentStructure.messages.associateDean.excerpt || prev.excerpt,
-          message: Array.isArray(currentStructure.messages.associateDean.content) ? currentStructure.messages.associateDean.content.join('\n\n') : (currentStructure.messages.associateDean.message || prev.message)
-        }));
-      }
-    }
-  }, [currentStructure]);
+  // 4. Announcements & Circulars State
+  const defaultCategoryForType = {
+    newsEvents: 'Events',
+    recruitment: 'Recruitment',
+    tenders: 'Tenders',
+    circulars: 'Academic'
+  };
 
-  // 4. Announcements Form State
-  const [selectedAnnouncementType, setSelectedAnnouncementType] = useState('newsEvents');
-  const [newAnnouncement, setNewAnnouncement] = useState({
+  const makeBlankAnnouncement = (type = 'newsEvents') => ({
     title: '',
     date: new Date().toISOString().split('T')[0],
-    category: 'Academic',
+    category: defaultCategoryForType[type] || 'Academic',
     description: '',
     pdfName: 'Official_Notice.pdf',
+    fileUrl: '',
     deadline: '',
     refNo: '',
-    dept: 'FMPE'
+    dept: 'FMPE',
+    issuingAuthority: 'Office of the Associate Dean',
+    isNew: true
   });
+
+  const [selectedAnnouncementType, setSelectedAnnouncementType] = useState('newsEvents');
+  const [newAnnouncement, setNewAnnouncement] = useState(() => makeBlankAnnouncement('newsEvents'));
+  const [editingAnnouncementId, setEditingAnnouncementId] = useState(null);
+  const [announcementSearch, setAnnouncementSearch] = useState('');
+  const [announcementError, setAnnouncementError] = useState('');
+  const [announcementPdfUploading, setAnnouncementPdfUploading] = useState(false);
 
   // 5. Selected Department for Editing
   const [selectedDeptSlug, setSelectedDeptSlug] = useState(
@@ -342,11 +317,11 @@ export default function AdminPage() {
     hodName: activeDept?.hodAndFaculty?.hodName || activeDept?.hod?.name || '',
     hodDesignation: activeDept?.hodAndFaculty?.hodDesignation || activeDept?.hod?.designation || '',
     hodEmail: activeDept?.hodAndFaculty?.hodEmail || activeDept?.hod?.email || '',
+    hodSpecialization: activeDept?.hodAndFaculty?.hodSpecialization || '',
     hodPhoto: activeDept?.hodAndFaculty?.hodPhoto || activeDept?.hod?.photo || '',
     newLabName: ''
   });
 
-  // Update dept form when active dept changes
   const handleSelectDept = (slug) => {
     setSelectedDeptSlug(slug);
     const d = currentStructure.academics?.departments?.find((item) => item.slug === slug);
@@ -356,11 +331,18 @@ export default function AdminPage() {
         hodName: d.hodAndFaculty?.hodName || d.hod?.name || '',
         hodDesignation: d.hodAndFaculty?.hodDesignation || d.hod?.designation || '',
         hodEmail: d.hodAndFaculty?.hodEmail || d.hod?.email || '',
+        hodSpecialization: d.hodAndFaculty?.hodSpecialization || '',
         hodPhoto: d.hodAndFaculty?.hodPhoto || d.hod?.photo || '',
         newLabName: ''
       });
     }
   };
+
+  // 5B. Vice-Chancellor Controlled State
+  const [vcForm, setVcForm] = useState({
+    name: currentStructure.administration?.viceChancellor?.name || officialStructureData.administration.viceChancellor.name,
+    designation: currentStructure.administration?.viceChancellor?.designation || officialStructureData.administration.viceChancellor.designation
+  });
 
   // 6. Selected Welfare Activity for Editing
   const [selectedWelfareSlug, setSelectedWelfareSlug] = useState(
@@ -410,6 +392,104 @@ export default function AdminPage() {
     mandateIntro: currentStructure.aboutUs?.visionMandate?.mandates?.[0] || '',
     accreditationText: currentStructure.aboutUs?.accreditation?.statusStatement || currentStructure.aboutUs?.accreditation?.status || ''
   });
+
+  // 9. Enquiries Filter & Search State
+  const [enquirySearch, setEnquirySearch] = useState('');
+  const [enquiryStatusFilter, setEnquiryStatusFilter] = useState('All');
+
+  // Reactive Sync: Populate forms when currentStructure updates from Context/Firestore
+  useEffect(() => {
+    if (!currentStructure) return;
+    if (currentStructure.collegeFullName) {
+      setIdentityForm((prev) => ({
+        ...prev,
+        collegeFullName: currentStructure.collegeFullName,
+        collegeShortName: currentStructure.collegeShortName || prev.collegeShortName,
+        estd: currentStructure.estd || prev.estd,
+        domain: currentStructure.domain || prev.domain,
+        angrauUrl: currentStructure.angrauUrl || prev.angrauUrl
+      }));
+    }
+    if (currentStructure.hero) {
+      setHeroForm((prev) => ({
+        ...prev,
+        badge: currentStructure.hero.badge || prev.badge,
+        titleMain: currentStructure.hero.titleMain || prev.titleMain,
+        titleAccent: currentStructure.hero.titleAccent || prev.titleAccent,
+        titleSuffix: currentStructure.hero.titleSuffix || prev.titleSuffix,
+        intro: currentStructure.hero.intro || currentStructure.hero.subtitle || prev.intro,
+        mediaType: currentStructure.hero.mediaType || prev.mediaType,
+        bgVideo: currentStructure.hero.bgVideo || prev.bgVideo,
+        bgImage: currentStructure.hero.bgImage || prev.bgImage,
+        highlights: Array.isArray(currentStructure.hero.highlights) && currentStructure.hero.highlights.length >= 4
+          ? currentStructure.hero.highlights
+          : prev.highlights
+      }));
+    }
+    if (currentStructure.messages?.dean) {
+      setDeanForm((prev) => ({
+        ...prev,
+        name: currentStructure.messages.dean.name || prev.name,
+        title: currentStructure.messages.dean.title || prev.title,
+        role: currentStructure.messages.dean.role || currentStructure.messages.dean.designation || prev.role,
+        photo: currentStructure.messages.dean.image || currentStructure.messages.dean.photo || prev.photo,
+        excerpt: currentStructure.messages.dean.excerpt ?? prev.excerpt,
+        message: Array.isArray(currentStructure.messages.dean.content)
+          ? currentStructure.messages.dean.content.join('\n\n')
+          : (currentStructure.messages.dean.message || prev.message)
+      }));
+    }
+    if (currentStructure.messages?.associateDean) {
+      setAssocDeanForm((prev) => ({
+        ...prev,
+        name: currentStructure.messages.associateDean.name || prev.name,
+        title: currentStructure.messages.associateDean.title || prev.title,
+        role: currentStructure.messages.associateDean.role || currentStructure.messages.associateDean.designation || prev.role,
+        photo: currentStructure.messages.associateDean.image || currentStructure.messages.associateDean.photo || prev.photo,
+        excerpt: currentStructure.messages.associateDean.excerpt ?? prev.excerpt,
+        message: Array.isArray(currentStructure.messages.associateDean.content)
+          ? currentStructure.messages.associateDean.content.join('\n\n')
+          : (currentStructure.messages.associateDean.message || prev.message)
+      }));
+    }
+    const d = currentStructure.academics?.departments?.find((item) => item.slug === selectedDeptSlug);
+    if (d) {
+      setDeptForm((prev) => ({
+        ...prev,
+        about: d.about || '',
+        hodName: d.hodAndFaculty?.hodName || d.hod?.name || '',
+        hodDesignation: d.hodAndFaculty?.hodDesignation || d.hod?.designation || '',
+        hodEmail: d.hodAndFaculty?.hodEmail || d.hod?.email || '',
+        hodSpecialization: d.hodAndFaculty?.hodSpecialization || '',
+        hodPhoto: d.hodAndFaculty?.hodPhoto || d.hod?.photo || ''
+      }));
+    }
+    if (currentStructure.administration?.viceChancellor) {
+      setVcForm({
+        name: currentStructure.administration.viceChancellor.name || officialStructureData.administration.viceChancellor.name,
+        designation: currentStructure.administration.viceChancellor.designation || officialStructureData.administration.viceChancellor.designation
+      });
+    }
+    const w = currentStructure.welfare?.find((item) => item.slug === selectedWelfareSlug);
+    if (w) {
+      setWelfareForm({
+        incharge: w.incharge || '',
+        phone: w.phone || '',
+        email: w.email || '',
+        summary: w.summary || '',
+        description: w.description || w.summary || ''
+      });
+    }
+    if (currentStructure.aboutUs) {
+      setAboutForm({
+        history: Array.isArray(currentStructure.aboutUs.history?.content)
+          ? currentStructure.aboutUs.history.content.join('\n\n')
+          : (typeof currentStructure.aboutUs.history === 'string' ? currentStructure.aboutUs.history : ''),
+        mandateIntro: currentStructure.aboutUs.visionMandate?.mandates?.[0] || '',
+        accreditationText: currentStructure.aboutUs.accreditation?.statusStatement || currentStructure.aboutUs.accreditation?.status || ''
+      });
+    }
+  }, [currentStructure, selectedDeptSlug, selectedWelfareSlug]);
 
   // 8B. Official Documents & Accreditation Documents Management State
   const defaultDocForm = {
@@ -771,10 +851,12 @@ export default function AdminPage() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
-              onClick={() => {
+              onClick={async () => {
                 if (window.confirm('Reset ALL website content, announcements, departments, and settings back to original college defaults?')) {
-                  resetToDefaultData();
-                  triggerToast('All data reset to official college defaults!');
+                  await notifySave(
+                    resetToDefaultData(),
+                    'All data reset to official college defaults!'
+                  );
                 }
               }}
               className="px-3 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-900 text-red-200 border border-red-700/50 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
@@ -844,6 +926,14 @@ export default function AdminPage() {
 
       {/* Main Tab Content */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
+        {cloudSyncError && (
+          <div className="mb-5 p-3.5 bg-red-50 border border-red-300 text-red-900 rounded-xl text-xs font-semibold flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-red-600 flex-shrink-0" />
+            <span>
+              <strong>Cloud Database Sync Warning:</strong> {cloudSyncError}. Changes are cached locally; ensure you are signed in with an authorized administrator account.
+            </span>
+          </div>
+        )}
         {/* ─────────────────────────────────────────────────────────────
             TAB 1: OVERVIEW & SYSTEM CONTROLS
         ───────────────────────────────────────────────────────────── */}
@@ -910,8 +1000,10 @@ export default function AdminPage() {
                     checked={Boolean(siteSettings.emergencyBannerActive)}
                     onChange={(e) => {
                       const checked = e.target.checked;
-                      updateSiteSettings({ emergencyBannerActive: checked });
-                      triggerToast(`Emergency alert banner ${checked ? 'activated' : 'deactivated'} in realtime cloud!`);
+                      notifySave(
+                        updateSiteSettings({ emergencyBannerActive: checked }),
+                        `Emergency alert banner ${checked ? 'activated' : 'deactivated'} in realtime cloud!`
+                      );
                     }}
                     className="sr-only peer"
                   />
@@ -934,8 +1026,14 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      updateSiteSettings({ emergencyBannerText: broadcastMessage });
-                      triggerToast('Broadcast Alert Message updated in Firebase cloud database!');
+                      if (!broadcastMessage.trim()) {
+                        triggerToast('⚠️ Please enter a broadcast alert message before saving.');
+                        return;
+                      }
+                      notifySave(
+                        updateSiteSettings({ emergencyBannerText: broadcastMessage.trim() }),
+                        'Broadcast Alert Message updated in Firebase cloud database!'
+                      );
                     }}
                     className="btn btn-navy text-xs font-bold px-4 py-2.5 flex items-center justify-center gap-1.5 flex-shrink-0"
                   >
@@ -962,8 +1060,10 @@ export default function AdminPage() {
                     checked={Boolean(siteSettings.maintenanceMode)}
                     onChange={(e) => {
                       const checked = e.target.checked;
-                      updateSiteSettings({ maintenanceMode: checked });
-                      triggerToast(`Maintenance mode ${checked ? 'enabled' : 'disabled'} in realtime cloud!`);
+                      notifySave(
+                        updateSiteSettings({ maintenanceMode: checked }),
+                        `Maintenance mode ${checked ? 'enabled' : 'disabled'} in realtime cloud!`
+                      );
                     }}
                     className="sr-only peer"
                   />
@@ -1388,6 +1488,7 @@ export default function AdminPage() {
                             disabled={imageUploading}
                             onChange={(e) => {
                               const f = e.target.files?.[0];
+                              e.target.value = '';
                               if (f) uploadImageFile(f, (url) => setHeroForm((prev) => ({ ...prev, bgImage: url })));
                             }}
                             className="hidden"
@@ -1466,13 +1567,15 @@ export default function AdminPage() {
 
             <button
               onClick={() => {
-                updateHero({
-                  ...heroForm,
-                  headline: `${heroForm.titleMain || ''} ${heroForm.titleAccent || ''} ${heroForm.titleSuffix || ''}`.trim(),
-                  subtitle: heroForm.intro,
-                  badgeText: heroForm.badge
-                });
-                triggerToast('Hero Section updated on Home page!');
+                notifySave(
+                  updateHero({
+                    ...heroForm,
+                    headline: `${heroForm.titleMain || ''} ${heroForm.titleAccent || ''} ${heroForm.titleSuffix || ''}`.trim(),
+                    subtitle: heroForm.intro,
+                    badgeText: heroForm.badge
+                  }),
+                  'Hero Section updated on Home page!'
+                );
               }}
               className="btn btn-navy text-xs font-bold px-5 py-2.5 flex items-center gap-2 cursor-pointer shadow-xs"
             >
@@ -1494,9 +1597,9 @@ export default function AdminPage() {
                 <span>Dean of Agricultural Engineering Message</span>
               </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Dean's Full Name</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Dean's Full Name *</label>
                   <input
                     type="text"
                     value={deanForm.name}
@@ -1506,16 +1609,28 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Official Designation</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Official Role / Designation</label>
                   <input
                     type="text"
-                    value={deanForm.title}
-                    onChange={(e) => setDeanForm({ ...deanForm, title: e.target.value })}
+                    value={deanForm.role}
+                    onChange={(e) => setDeanForm({ ...deanForm, role: e.target.value })}
+                    placeholder="Dean of Agricultural Engineering & Technology (ANGRAU)"
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900"
                   />
                 </div>
 
-                <div className="md:col-span-2">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Section Card Heading</label>
+                  <input
+                    type="text"
+                    value={deanForm.title}
+                    onChange={(e) => setDeanForm({ ...deanForm, title: e.target.value })}
+                    placeholder="Message from the Dean"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900"
+                  />
+                </div>
+
+                <div className="md:col-span-3">
                   <label className="block text-xs font-bold text-slate-700 mb-1">Dean Official Photo</label>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <input
@@ -1534,6 +1649,7 @@ export default function AdminPage() {
                         disabled={imageUploading}
                         onChange={(e) => {
                           const f = e.target.files?.[0];
+                          e.target.value = '';
                           if (f) uploadImageFile(f, (url) => setDeanForm((prev) => ({ ...prev, photo: url })));
                         }}
                         className="hidden"
@@ -1545,8 +1661,8 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Key Quote / Excerpt</label>
+                <div className="md:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Key Quote / Excerpt (Optional)</label>
                   <input
                     type="text"
                     value={deanForm.excerpt}
@@ -1555,8 +1671,8 @@ export default function AdminPage() {
                   />
                 </div>
 
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Official Address / Message (Separate paragraphs with a blank line)</label>
+                <div className="md:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Official Address / Message * (Separate paragraphs with a blank line)</label>
                   <textarea
                     rows={6}
                     value={deanForm.message}
@@ -1568,13 +1684,19 @@ export default function AdminPage() {
               </div>
 
               <button
+                type="button"
                 onClick={() => {
-                  const contentParagraphs = deanForm.message ? deanForm.message.split('\n\n').map(p => p.trim()).filter(Boolean) : [];
-                  updateLeadershipMessage('dean', {
+                  if (!deanForm.name.trim() || !deanForm.message.trim()) {
+                    triggerToast("⚠️ Please enter both the Dean's name and message body.");
+                    return;
+                  }
+                  const contentParagraphs = deanForm.message.split('\n\n').map((p) => p.trim()).filter(Boolean);
+                  const syncPromise = updateLeadershipMessage('dean', {
                     ...deanForm,
-                    ...(contentParagraphs.length > 0 ? { content: contentParagraphs } : {})
+                    designation: deanForm.role,
+                    content: contentParagraphs
                   });
-                  triggerToast("Dean's message updated successfully!");
+                  notifySave(syncPromise, "Dean's message updated and published!");
                 }}
                 className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5"
               >
@@ -1590,9 +1712,9 @@ export default function AdminPage() {
                 <span>Associate Dean (Head of College) Message</span>
               </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Associate Dean Name</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Associate Dean Name *</label>
                   <input
                     type="text"
                     value={assocDeanForm.name}
@@ -1602,16 +1724,28 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Official Designation</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Official Role / Designation</label>
                   <input
                     type="text"
-                    value={assocDeanForm.title}
-                    onChange={(e) => setAssocDeanForm({ ...assocDeanForm, title: e.target.value })}
+                    value={assocDeanForm.role}
+                    onChange={(e) => setAssocDeanForm({ ...assocDeanForm, role: e.target.value })}
+                    placeholder="Associate Dean, CAE Bapatla"
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900"
                   />
                 </div>
 
-                <div className="md:col-span-2">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Section Card Heading</label>
+                  <input
+                    type="text"
+                    value={assocDeanForm.title}
+                    onChange={(e) => setAssocDeanForm({ ...assocDeanForm, title: e.target.value })}
+                    placeholder="Message from the Associate Dean"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900"
+                  />
+                </div>
+
+                <div className="md:col-span-3">
                   <label className="block text-xs font-bold text-slate-700 mb-1">Associate Dean Official Photo</label>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <input
@@ -1630,6 +1764,7 @@ export default function AdminPage() {
                         disabled={imageUploading}
                         onChange={(e) => {
                           const f = e.target.files?.[0];
+                          e.target.value = '';
                           if (f) uploadImageFile(f, (url) => setAssocDeanForm((prev) => ({ ...prev, photo: url })));
                         }}
                         className="hidden"
@@ -1641,8 +1776,8 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Key Quote / Excerpt</label>
+                <div className="md:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Key Quote / Excerpt (Optional)</label>
                   <input
                     type="text"
                     value={assocDeanForm.excerpt}
@@ -1651,8 +1786,8 @@ export default function AdminPage() {
                   />
                 </div>
 
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Official Address / Message (Separate paragraphs with a blank line)</label>
+                <div className="md:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Official Address / Message * (Separate paragraphs with a blank line)</label>
                   <textarea
                     rows={6}
                     value={assocDeanForm.message}
@@ -1664,13 +1799,19 @@ export default function AdminPage() {
               </div>
 
               <button
+                type="button"
                 onClick={() => {
-                  const contentParagraphs = assocDeanForm.message ? assocDeanForm.message.split('\n\n').map(p => p.trim()).filter(Boolean) : [];
-                  updateLeadershipMessage('associateDean', {
+                  if (!assocDeanForm.name.trim() || !assocDeanForm.message.trim()) {
+                    triggerToast("⚠️ Please enter both the Associate Dean's name and message body.");
+                    return;
+                  }
+                  const contentParagraphs = assocDeanForm.message.split('\n\n').map((p) => p.trim()).filter(Boolean);
+                  const syncPromise = updateLeadershipMessage('associateDean', {
                     ...assocDeanForm,
-                    ...(contentParagraphs.length > 0 ? { content: contentParagraphs } : {})
+                    designation: assocDeanForm.role,
+                    content: contentParagraphs
                   });
-                  triggerToast("Associate Dean's message updated successfully!");
+                  notifySave(syncPromise, "Associate Dean's message updated and published!");
                 }}
                 className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5"
               >
@@ -1693,12 +1834,12 @@ export default function AdminPage() {
                     Announcements, Recruitment, Tenders & Circulars
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Manage all 4 official communication categories with attachments and deadlines.
+                    Create, edit, publish, search, and manage official notices across Homepage, Ticker, and Notices archive.
                   </p>
                 </div>
 
-                {/* Subcategory Picker */}
-                <div className="flex gap-1.5 bg-slate-200 p-1.5 rounded-xl text-xs border border-slate-300">
+                {/* Subcategory Picker with Live Counts */}
+                <div className="flex flex-wrap gap-1.5 bg-slate-200 p-1.5 rounded-xl text-xs border border-slate-300">
                   {[
                     { id: 'newsEvents', label: 'News & Events' },
                     { id: 'recruitment', label: 'Recruitment' },
@@ -1706,55 +1847,131 @@ export default function AdminPage() {
                     { id: 'circulars', label: 'Circulars' },
                   ].map((sub) => {
                     const isSelected = selectedAnnouncementType === sub.id;
+                    const count = (currentStructure.announcements?.[sub.id] || []).length;
                     return (
                       <button
                         key={sub.id}
                         type="button"
-                        onClick={() => setSelectedAnnouncementType(sub.id)}
+                        onClick={() => {
+                          setSelectedAnnouncementType(sub.id);
+                          setEditingAnnouncementId(null);
+                          setAnnouncementError('');
+                          setNewAnnouncement(makeBlankAnnouncement(sub.id));
+                        }}
                         style={{
                           backgroundColor: isSelected ? '#0b1a2e' : 'transparent',
                           color: isSelected ? '#ffffff' : '#0f172a',
                         }}
-                        className={`px-3.5 py-1.5 rounded-lg font-extrabold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg font-extrabold transition-all cursor-pointer ${
                           isSelected
                             ? 'shadow-xs'
                             : 'hover:text-[#0b1a2e] hover:bg-slate-300/60'
                         }`}
                       >
-                        {sub.label}
+                        {sub.label} ({count})
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Add New Announcement Form */}
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                <span className="font-bold text-xs text-slate-800 uppercase tracking-wider block">
-                  Add New Item to {selectedAnnouncementType.toUpperCase()}
-                </span>
+              {/* Add / Edit Announcement & Circular Form */}
+              <div className={`p-4 rounded-xl border space-y-3 ${editingAnnouncementId ? 'bg-amber-50/70 border-[#d4a72c]' : 'bg-slate-50 border-slate-200'}`}>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-bold text-xs text-slate-900 uppercase tracking-wider block">
+                    {editingAnnouncementId
+                      ? `Editing Item in ${selectedAnnouncementType.toUpperCase()}`
+                      : `Add New Item to ${selectedAnnouncementType.toUpperCase()}`}
+                  </span>
+                  {editingAnnouncementId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingAnnouncementId(null);
+                        setAnnouncementError('');
+                        setNewAnnouncement(makeBlankAnnouncement(selectedAnnouncementType));
+                      }}
+                      className="text-xs font-bold text-slate-700 hover:text-slate-950 bg-white border border-slate-300 px-2.5 py-1 rounded-lg cursor-pointer"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
+
+                {announcementError && (
+                  <div className="p-2.5 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs font-semibold flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+                    <span>{announcementError}</span>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="md:col-span-2">
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Title / Notification</label>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Title / Notification *</label>
                     <input
                       type="text"
                       value={newAnnouncement.title}
-                      onChange={(e) => setNewAnnouncement({ ...newAnnouncement, title: e.target.value })}
-                      placeholder="e.g. Walk-in-interview for Project Assistant position..."
+                      onChange={(e) => {
+                        setAnnouncementError('');
+                        setNewAnnouncement({ ...newAnnouncement, title: e.target.value });
+                      }}
+                      placeholder="e.g. Academic Calendar & Examination Schedule Circular..."
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Date</label>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Published Date</label>
                     <input
-                      type="date"
+                      type="text"
                       value={newAnnouncement.date}
                       onChange={(e) => setNewAnnouncement({ ...newAnnouncement, date: e.target.value })}
+                      placeholder="YYYY-MM-DD or Month DD, YYYY"
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Public Category</label>
+                    <select
+                      value={newAnnouncement.category}
+                      onChange={(e) => setNewAnnouncement({ ...newAnnouncement, category: e.target.value })}
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold"
+                    >
+                      <option value="Academic">Academic</option>
+                      <option value="Examinations">Examinations</option>
+                      <option value="Admissions">Admissions</option>
+                      <option value="Events">Events</option>
+                      <option value="News">News</option>
+                      <option value="Recruitment">Recruitment</option>
+                      <option value="Tenders">Tenders</option>
+                    </select>
+                  </div>
+
+                  {selectedAnnouncementType === 'circulars' && (
+                    <>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">Issuing Authority</label>
+                        <input
+                          type="text"
+                          value={newAnnouncement.issuingAuthority}
+                          onChange={(e) => setNewAnnouncement({ ...newAnnouncement, issuingAuthority: e.target.value })}
+                          placeholder="e.g. Office of the Associate Dean / OAM"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">Circular Ref No.</label>
+                        <input
+                          type="text"
+                          value={newAnnouncement.refNo}
+                          onChange={(e) => setNewAnnouncement({ ...newAnnouncement, refNo: e.target.value })}
+                          placeholder="e.g. CAEBPT/CIR/2026/12"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                        />
+                      </div>
+                    </>
+                  )}
 
                   {selectedAnnouncementType === 'recruitment' && (
                     <>
@@ -1774,7 +1991,7 @@ export default function AdminPage() {
                           type="text"
                           value={newAnnouncement.deadline}
                           onChange={(e) => setNewAnnouncement({ ...newAnnouncement, deadline: e.target.value })}
-                          placeholder="e.g. 15-Nov-2025"
+                          placeholder="e.g. 15-Dec-2026"
                           className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                         />
                       </div>
@@ -1789,7 +2006,7 @@ export default function AdminPage() {
                           type="text"
                           value={newAnnouncement.refNo}
                           onChange={(e) => setNewAnnouncement({ ...newAnnouncement, refNo: e.target.value })}
-                          placeholder="e.g. CAE/TNDR/2025/08"
+                          placeholder="e.g. CAE/TNDR/2026/08"
                           className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                         />
                       </div>
@@ -1799,15 +2016,28 @@ export default function AdminPage() {
                           type="text"
                           value={newAnnouncement.deadline}
                           onChange={(e) => setNewAnnouncement({ ...newAnnouncement, deadline: e.target.value })}
-                          placeholder="e.g. 20-Nov-2025, 4:00 PM"
+                          placeholder="e.g. 20-Dec-2026, 4:00 PM"
                           className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                         />
                       </div>
                     </>
                   )}
 
+                  {selectedAnnouncementType === 'newsEvents' && (
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">Reference No. (Optional)</label>
+                      <input
+                        type="text"
+                        value={newAnnouncement.refNo}
+                        onChange={(e) => setNewAnnouncement({ ...newAnnouncement, refNo: e.target.value })}
+                        placeholder="e.g. CAE/EVT/2026/01"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                      />
+                    </div>
+                  )}
+
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">PDF Attachment File</label>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">PDF Attachment File Name</label>
                     <input
                       type="text"
                       value={newAnnouncement.pdfName}
@@ -1816,88 +2046,280 @@ export default function AdminPage() {
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Attachment PDF URL or Upload PDF (Optional)</label>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        value={newAnnouncement.fileUrl}
+                        onChange={(e) => setNewAnnouncement({ ...newAnnouncement, fileUrl: e.target.value })}
+                        placeholder="/documents/... or https://..."
+                        className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono"
+                      />
+                      <label className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${announcementPdfUploading ? 'bg-slate-200 text-slate-600' : 'bg-[#0b1a2e] text-white hover:bg-[#153258]'}`}>
+                        <Upload className="w-3.5 h-3.5 text-[#f5c84c]" />
+                        <span>{announcementPdfUploading ? 'Uploading...' : 'Upload PDF'}</span>
+                        <input
+                          type="file"
+                          accept=".pdf,.doc,.docx"
+                          disabled={announcementPdfUploading}
+                          onChange={async (e) => {
+                            const f = e.target.files?.[0];
+                            e.target.value = '';
+                            if (!f) return;
+                            const validation = validateUploadFile(f, {
+                              allowedMimes: ALLOWED_DOC_MIME_TYPES,
+                              allowedExtensions: ALLOWED_DOC_EXTENSIONS,
+                              maxSizeBytes: 25 * 1024 * 1024
+                            });
+                            if (!validation.valid) {
+                              setAnnouncementError(validation.error);
+                              return;
+                            }
+                            setAnnouncementPdfUploading(true);
+                            try {
+                              const url = await uploadFileToStorage(f, `announcements/${Date.now()}_${validation.safeName}`);
+                              setNewAnnouncement((prev) => ({
+                                ...prev,
+                                fileUrl: url,
+                                pdfName: validation.safeName
+                              }));
+                              triggerToast(`PDF "${validation.safeName}" attached!`);
+                            } catch (err) {
+                              setAnnouncementError(`PDF upload failed: ${err.message}`);
+                            } finally {
+                              setAnnouncementPdfUploading(false);
+                            }
+                          }}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="flex items-end pb-1">
+                    <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-300 w-full">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(newAnnouncement.isNew)}
+                        onChange={(e) => setNewAnnouncement({ ...newAnnouncement, isNew: e.target.checked })}
+                        className="rounded border-slate-300"
+                      />
+                      <span>Mark with "NEW" badge</span>
+                    </label>
+                  </div>
+
                   <div className="md:col-span-3">
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Summary / Official Details</label>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Summary / Official Details *</label>
                     <textarea
                       rows={2}
                       value={newAnnouncement.description}
-                      onChange={(e) => setNewAnnouncement({ ...newAnnouncement, description: e.target.value })}
+                      onChange={(e) => {
+                        setAnnouncementError('');
+                        setNewAnnouncement({ ...newAnnouncement, description: e.target.value });
+                      }}
                       placeholder="Brief summary of the notice, circular, recruitment, or tender..."
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                     />
                   </div>
                 </div>
 
-                <button
-                  onClick={() => {
-                    if (!newAnnouncement.title.trim()) {
-                      alert('Please provide a title');
-                      return;
-                    }
-                    addAnnouncement(selectedAnnouncementType, {
-                      ...newAnnouncement,
-                      summary: newAnnouncement.description || newAnnouncement.title,
-                      docName: newAnnouncement.pdfName,
-                      department: newAnnouncement.dept
-                    });
-                    setNewAnnouncement({
-                      title: '',
-                      date: new Date().toISOString().split('T')[0],
-                      category: 'Academic',
-                      description: '',
-                      pdfName: 'Official_Notice.pdf',
-                      deadline: '',
-                      refNo: '',
-                      dept: 'FMPE'
-                    });
-                    triggerToast(`Added new item to ${selectedAnnouncementType}!`);
-                  }}
-                  className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="w-4 h-4 text-[#f5c84c]" />
-                  <span>Publish Announcement</span>
-                </button>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!newAnnouncement.title.trim()) {
+                        setAnnouncementError('Please provide a Title / Notification before publishing.');
+                        return;
+                      }
+                      if (newAnnouncement.fileUrl && newAnnouncement.fileUrl.trim()) {
+                        const safeFile = sanitizeUrl(newAnnouncement.fileUrl, { allowDataPdf: true, fallback: '' });
+                        if (!safeFile) {
+                          setAnnouncementError('Please enter a valid http(s):// or / relative attachment URL.');
+                          return;
+                        }
+                      }
+                      const payload = {
+                        title: newAnnouncement.title.trim(),
+                        date: newAnnouncement.date.trim() || new Date().toISOString().split('T')[0],
+                        category: newAnnouncement.category || defaultCategoryForType[selectedAnnouncementType],
+                        description: newAnnouncement.description.trim(),
+                        summary: newAnnouncement.description.trim() || newAnnouncement.title.trim(),
+                        content: newAnnouncement.description.trim() || newAnnouncement.title.trim(),
+                        pdfName: newAnnouncement.pdfName.trim() || 'Official_Notice.pdf',
+                        docName: newAnnouncement.pdfName.trim() || 'Official_Notice.pdf',
+                        attachmentName: newAnnouncement.pdfName.trim() || 'Official_Notice.pdf',
+                        fileUrl: newAnnouncement.fileUrl ? sanitizeUrl(newAnnouncement.fileUrl, { allowDataPdf: true, fallback: '' }) : '',
+                        deadline: newAnnouncement.deadline.trim(),
+                        refNo: newAnnouncement.refNo.trim(),
+                        dept: newAnnouncement.dept.trim(),
+                        department: newAnnouncement.dept.trim(),
+                        issuingAuthority: newAnnouncement.issuingAuthority.trim() || 'Office of the Associate Dean',
+                        isNew: Boolean(newAnnouncement.isNew)
+                      };
+
+                      if (editingAnnouncementId) {
+                        const syncPromise = updateAnnouncement(selectedAnnouncementType, editingAnnouncementId, payload);
+                        setEditingAnnouncementId(null);
+                        setNewAnnouncement(makeBlankAnnouncement(selectedAnnouncementType));
+                        notifySave(syncPromise, `Updated "${payload.title}" and synced to live portal!`);
+                      } else {
+                        const { syncPromise } = addAnnouncement(selectedAnnouncementType, payload);
+                        setNewAnnouncement(makeBlankAnnouncement(selectedAnnouncementType));
+                        notifySave(syncPromise, `Published "${payload.title}" to live portal!`);
+                      }
+                    }}
+                    className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {editingAnnouncementId ? <Save className="w-4 h-4 text-[#f5c84c]" /> : <Plus className="w-4 h-4 text-[#f5c84c]" />}
+                    <span>{editingAnnouncementId ? 'Save Changes' : 'Publish Announcement'}</span>
+                  </button>
+
+                  {editingAnnouncementId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingAnnouncementId(null);
+                        setAnnouncementError('');
+                        setNewAnnouncement(makeBlankAnnouncement(selectedAnnouncementType));
+                      }}
+                      className="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Search Filter Bar for Published Items */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={announcementSearch}
+                    onChange={(e) => setAnnouncementSearch(e.target.value)}
+                    placeholder={`Search ${selectedAnnouncementType} by title, ref no, date...`}
+                    className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:border-[#0b1a2e] focus:outline-none"
+                  />
+                  {announcementSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setAnnouncementSearch('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                      aria-label="Clear announcement search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Existing Announcements Table */}
-              <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#0b1a2e] text-white">
-                    <tr className="border-b border-[#1b3459] text-white font-extrabold uppercase tracking-wider text-[11px]">
-                      <th className="py-3 px-4 text-white">Date</th>
-                      <th className="py-3 px-4 text-white">Title / Notice</th>
-                      <th className="py-3 px-4 text-white">PDF / Details</th>
-                      <th className="py-3 px-4 text-right text-white">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 bg-white">
-                    {(currentStructure.announcements?.[selectedAnnouncementType] || []).map((item) => (
-                      <tr key={item.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="py-3 px-4 text-slate-600 font-medium whitespace-nowrap">{item.date}</td>
-                        <td className="py-3 px-4 font-bold text-slate-900">{item.title}</td>
-                        <td className="py-3 px-4 text-slate-600 font-medium">
-                          {item.pdfName || item.deadline || item.refNo || '—'}
-                        </td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (window.confirm(`Delete announcement "${item.title}"?`)) {
-                                deleteAnnouncement(selectedAnnouncementType, item.id);
-                                triggerToast('Announcement deleted.');
-                              }
-                            }}
-                            className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer transition-colors"
-                            title="Delete Announcement"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              {(() => {
+                const rawList = currentStructure.announcements?.[selectedAnnouncementType] || [];
+                const q = announcementSearch.trim().toLowerCase();
+                const filteredList = q
+                  ? rawList.filter((item) =>
+                      `${item.title || ''} ${item.summary || ''} ${item.refNo || ''} ${item.date || ''} ${item.issuingAuthority || ''} ${item.department || ''}`
+                        .toLowerCase()
+                        .includes(q)
+                    )
+                  : rawList;
+
+                return (
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead className="bg-[#0b1a2e] text-white">
+                        <tr className="border-b border-[#1b3459] text-white font-extrabold uppercase tracking-wider text-[11px]">
+                          <th className="py-3 px-4 text-white">Date</th>
+                          <th className="py-3 px-4 text-white">Title / Notice</th>
+                          <th className="py-3 px-4 text-white">Details / Attachment</th>
+                          <th className="py-3 px-4 text-right text-white">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 bg-white">
+                        {filteredList.length === 0 ? (
+                          <tr>
+                            <td colSpan={4} className="py-8 text-center text-slate-500 font-medium">
+                              {q ? `No matching entries found for "${announcementSearch}".` : `No items currently listed under ${selectedAnnouncementType}.`}
+                            </td>
+                          </tr>
+                        ) : (
+                          filteredList.map((item) => (
+                            <tr key={item.id} className={`transition-colors ${editingAnnouncementId === item.id ? 'bg-amber-50/70' : 'hover:bg-slate-50'}`}>
+                              <td className="py-3 px-4 text-slate-600 font-medium whitespace-nowrap">
+                                <div>{item.date}</div>
+                                {item.isNew && <span className="badge badge-new text-[9px] py-0 px-1 mt-1">NEW</span>}
+                              </td>
+                              <td className="py-3 px-4">
+                                <div className="font-bold text-slate-900">{item.title}</div>
+                                <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{item.summary}</div>
+                              </td>
+                              <td className="py-3 px-4 text-slate-600 font-medium">
+                                <div>{item.docName || item.pdfName || item.deadline || item.refNo || '—'}</div>
+                                {(item.issuingAuthority || item.refNo) && (
+                                  <div className="text-[10.5px] text-slate-400">
+                                    {[item.refNo, item.issuingAuthority].filter(Boolean).join(' • ')}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="py-3 px-4 text-right whitespace-nowrap">
+                                <div className="inline-flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingAnnouncementId(item.id);
+                                      setAnnouncementError('');
+                                      setNewAnnouncement({
+                                        title: item.title || '',
+                                        date: item.date || new Date().toISOString().split('T')[0],
+                                        category: item.category || defaultCategoryForType[selectedAnnouncementType],
+                                        description: item.summary || item.description || '',
+                                        pdfName: item.docName || item.pdfName || 'Official_Notice.pdf',
+                                        fileUrl: item.fileUrl || '',
+                                        deadline: item.deadline || '',
+                                        refNo: item.refNo || '',
+                                        dept: item.department || item.dept || 'FMPE',
+                                        issuingAuthority: item.issuingAuthority || 'Office of the Associate Dean',
+                                        isNew: Boolean(item.isNew)
+                                      });
+                                    }}
+                                    className="p-1.5 rounded-lg text-[#0b1a2e] hover:bg-[#fdf5df] cursor-pointer transition-colors"
+                                    title="Edit Item"
+                                    aria-label={`Edit ${item.title}`}
+                                  >
+                                    <Edit className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (window.confirm(`Delete announcement "${item.title}"?`)) {
+                                        const syncPromise = deleteAnnouncement(selectedAnnouncementType, item.id);
+                                        if (editingAnnouncementId === item.id) {
+                                          setEditingAnnouncementId(null);
+                                          setNewAnnouncement(makeBlankAnnouncement(selectedAnnouncementType));
+                                        }
+                                        notifySave(syncPromise, 'Announcement deleted.');
+                                      }
+                                    }}
+                                    className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer transition-colors"
+                                    title="Delete Announcement"
+                                    aria-label={`Delete ${item.title}`}
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
@@ -2092,13 +2514,17 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => {
                       if (!newDeptForm.name.trim()) {
-                        alert('Please enter a department name.');
+                        triggerToast('⚠️ Please enter a department name.');
                         return;
                       }
-                      const created = addDepartment(newDeptForm);
+                      const { created, syncPromise } = (() => {
+                        const res = addDepartment(newDeptForm);
+                        // Support either direct dept return or { created, syncPromise }
+                        return res?.created ? res : { created: res, syncPromise: Promise.resolve({ ok: true }) };
+                      })();
                       setIsAddingDept(false);
                       handleSelectDept(created.slug);
-                      triggerToast(`Created new department: ${created.name}!`);
+                      notifySave(syncPromise, `Created new department: ${created.name}!`);
                     }}
                     className="btn btn-navy text-xs font-bold px-5 py-2.5 flex items-center gap-2 cursor-pointer shadow-sm"
                   >
@@ -2171,6 +2597,52 @@ export default function AdminPage() {
                       />
                     </div>
                   </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">HoD Specialization</label>
+                      <input
+                        type="text"
+                        value={deptForm.hodSpecialization}
+                        onChange={(e) => setDeptForm({ ...deptForm, hodSpecialization: e.target.value })}
+                        placeholder="e.g. Farm Power & Agricultural Machinery"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">HoD Photo URL or Upload</label>
+                      <div className="flex gap-2 items-center">
+                        <input
+                          type="text"
+                          value={deptForm.hodPhoto}
+                          onChange={(e) => setDeptForm({ ...deptForm, hodPhoto: e.target.value })}
+                          placeholder="/images/faculty/... or https://..."
+                          className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                        />
+                        <label className="px-3 py-2 bg-[#0b1a2e] hover:bg-[#153258] text-white text-[11px] font-bold rounded-lg flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap shadow-xs transition-all">
+                          <Upload className="w-3 h-3 text-[#f5c84c]" />
+                          <span>{imageUploading ? '...' : 'Upload'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={imageUploading}
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              e.target.value = '';
+                              if (f) uploadImageFile(f, (url) => setDeptForm((prev) => ({ ...prev, hodPhoto: url })));
+                            }}
+                            className="hidden"
+                          />
+                        </label>
+                        {deptForm.hodPhoto && (
+                          <img
+                            src={sanitizeUrl(deptForm.hodPhoto, { allowDataImages: true, fallback: '/images/faculty/dean_1.jpg' })}
+                            alt="HoD Preview"
+                            className="w-9 h-9 rounded-lg object-cover border border-slate-200 flex-shrink-0"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Laboratories List */}
@@ -2190,8 +2662,10 @@ export default function AdminPage() {
                           onClick={() => {
                             const allLabs = activeDept.labs || activeDept.laboratories || [];
                             const updatedLabs = allLabs.filter((_, i) => i !== lIdx);
-                            updateDepartment(selectedDeptSlug, { labs: updatedLabs, laboratories: updatedLabs });
-                            triggerToast('Laboratory removed.');
+                            notifySave(
+                              updateDepartment(selectedDeptSlug, { labs: updatedLabs, laboratories: updatedLabs }),
+                              'Laboratory removed.'
+                            );
                           }}
                           className="hover:text-red-400 cursor-pointer font-bold text-sm"
                         >
@@ -2212,15 +2686,20 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        if (!deptForm.newLabName.trim()) return;
+                        if (!deptForm.newLabName.trim()) {
+                          triggerToast('⚠️ Please enter a laboratory name.');
+                          return;
+                        }
                         const currentLabs = activeDept.labs || activeDept.laboratories || [];
                         const updated = [...currentLabs, deptForm.newLabName.trim()];
-                        updateDepartment(selectedDeptSlug, {
-                          labs: updated,
-                          laboratories: updated
-                        });
                         setDeptForm({ ...deptForm, newLabName: '' });
-                        triggerToast('Laboratory added!');
+                        notifySave(
+                          updateDepartment(selectedDeptSlug, {
+                            labs: updated,
+                            laboratories: updated
+                          }),
+                          'Laboratory added!'
+                        );
                       }}
                       className="btn btn-navy text-xs font-bold px-4 py-2 cursor-pointer"
                     >
@@ -2233,23 +2712,28 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      updateDepartment(selectedDeptSlug, {
-                        about: deptForm.about,
-                        hod: {
-                          ...(activeDept.hod || {}),
-                          name: deptForm.hodName,
-                          designation: deptForm.hodDesignation,
-                          email: deptForm.hodEmail
-                        },
-                        hodAndFaculty: {
-                          ...(activeDept.hodAndFaculty || {}),
-                          hodName: deptForm.hodName,
-                          hodDesignation: deptForm.hodDesignation,
-                          hodEmail: deptForm.hodEmail || activeDept.hodAndFaculty?.hodEmail || '',
-                          hodSpecialization: deptForm.hodSpecialization || activeDept.hodAndFaculty?.hodSpecialization || ''
-                        }
-                      });
-                      triggerToast(`Updated ${activeDept.name}!`);
+                      const cleanPhoto = sanitizeUrl(deptForm.hodPhoto, { allowDataImages: true, fallback: '' });
+                      notifySave(
+                        updateDepartment(selectedDeptSlug, {
+                          about: deptForm.about,
+                          hod: {
+                            ...(activeDept.hod || {}),
+                            name: deptForm.hodName.trim(),
+                            designation: deptForm.hodDesignation.trim(),
+                            email: deptForm.hodEmail.trim(),
+                            photo: cleanPhoto || activeDept.hod?.photo || ''
+                          },
+                          hodAndFaculty: {
+                            ...(activeDept.hodAndFaculty || {}),
+                            hodName: deptForm.hodName.trim(),
+                            hodDesignation: deptForm.hodDesignation.trim(),
+                            hodEmail: deptForm.hodEmail.trim() || activeDept.hodAndFaculty?.hodEmail || '',
+                            hodSpecialization: deptForm.hodSpecialization.trim(),
+                            hodPhoto: cleanPhoto || activeDept.hodAndFaculty?.hodPhoto || ''
+                          }
+                        }),
+                        `Updated ${activeDept.name}!`
+                      );
                     }}
                     className="btn btn-navy text-xs font-bold px-5 py-2.5 flex items-center gap-2 cursor-pointer shadow-sm"
                   >
@@ -2262,12 +2746,15 @@ export default function AdminPage() {
                       type="button"
                       onClick={() => {
                         if (window.confirm(`Are you sure you want to delete the department "${activeDept.name}"?`)) {
-                          deleteDepartment(activeDept.slug);
+                          const removedName = activeDept.name;
                           const remaining = (currentStructure.academics?.departments || []).filter(d => d.slug !== activeDept.slug);
+                          notifySave(
+                            deleteDepartment(activeDept.slug),
+                            `Deleted department "${removedName}".`
+                          );
                           if (remaining.length > 0) {
                             handleSelectDept(remaining[0].slug);
                           }
-                          triggerToast(`Deleted department "${activeDept.name}".`);
                         }
                       }}
                       className="px-3.5 py-2 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 border border-red-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
@@ -2306,8 +2793,8 @@ export default function AdminPage() {
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Name</label>
                   <input
                     type="text"
-                    defaultValue={currentStructure.administration?.viceChancellor?.name || currentStructure.administration?.vc?.name || 'Dr. P.V. SATYANARAYANA'}
-                    onBlur={(e) => updateAdministration('viceChancellor', { name: e.target.value })}
+                    value={vcForm.name}
+                    onChange={(e) => setVcForm({ ...vcForm, name: e.target.value })}
                     className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                   />
                 </div>
@@ -2315,11 +2802,33 @@ export default function AdminPage() {
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Designation</label>
                   <input
                     type="text"
-                    defaultValue={currentStructure.administration?.viceChancellor?.designation || currentStructure.administration?.vc?.designation || "Hon'ble Vice-Chancellor, ANGRAU"}
-                    onBlur={(e) => updateAdministration('viceChancellor', { designation: e.target.value })}
+                    value={vcForm.designation}
+                    onChange={(e) => setVcForm({ ...vcForm, designation: e.target.value })}
                     className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
                   />
                 </div>
+              </div>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!vcForm.name.trim()) {
+                      triggerToast('⚠️ Please enter the Vice-Chancellor name.');
+                      return;
+                    }
+                    notifySave(
+                      updateAdministration('viceChancellor', {
+                        name: vcForm.name.trim(),
+                        designation: vcForm.designation.trim()
+                      }),
+                      'Vice-Chancellor details updated!'
+                    );
+                  }}
+                  className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5 text-[#f5c84c]" />
+                  <span>Save Vice-Chancellor Details</span>
+                </button>
               </div>
             </div>
 
@@ -2347,28 +2856,32 @@ export default function AdminPage() {
             </div>
 
             {/* Supporting Staff Roles */}
-            <div>
-              <span className="font-bold text-xs text-slate-900 uppercase tracking-wider block mb-2">
-                Supporting Staff Roles (6 Divisions)
-              </span>
-              <div className="space-y-2">
-                {(Array.isArray(currentStructure.administration?.supportingStaff?.staffList) && currentStructure.administration.supportingStaff.staffList.length > 0
-                  ? currentStructure.administration.supportingStaff.staffList
-                  : officialStructureData.administration.supportingStaff.staffList
-                ).map((staff, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs"
-                  >
-                    <div>
-                      <span className="font-bold text-slate-900">{staff.role}</span>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{staff.name} • {staff.designation || staff.qualification || staff.email}</p>
-                    </div>
-                    <span className="badge badge-gold text-[10px] py-0.5 px-2">{staff.phone}</span>
+            {(() => {
+              const staffItems = Array.isArray(currentStructure.administration?.supportingStaff?.staffList) && currentStructure.administration.supportingStaff.staffList.length > 0
+                ? currentStructure.administration.supportingStaff.staffList
+                : officialStructureData.administration.supportingStaff.staffList;
+              return (
+                <div>
+                  <span className="font-bold text-xs text-slate-900 uppercase tracking-wider block mb-2">
+                    Supporting Staff & Key Officers ({staffItems.length} Roles)
+                  </span>
+                  <div className="space-y-2">
+                    {staffItems.map((staff, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs"
+                      >
+                        <div>
+                          <span className="font-bold text-slate-900">{staff.role}</span>
+                          <p className="text-[11px] text-slate-500 mt-0.5">{staff.name} • {staff.designation || staff.qualification || staff.email}</p>
+                        </div>
+                        {staff.phone && <span className="badge badge-gold text-[10px] py-0.5 px-2">{staff.phone}</span>}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              );
+            })()}
           </div>
         )}
 
@@ -2449,14 +2962,17 @@ export default function AdminPage() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => {
-                    updateWelfareActivity(selectedWelfareSlug, {
-                      ...welfareForm,
-                      summary: welfareForm.description || welfareForm.summary
-                    });
-                    triggerToast(`Saved ${activeWelfare.name} details!`);
+                    notifySave(
+                      updateWelfareActivity(selectedWelfareSlug, {
+                        ...welfareForm,
+                        summary: welfareForm.description || welfareForm.summary
+                      }),
+                      `Saved ${activeWelfare.name} details!`
+                    );
                   }}
-                  className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5"
+                  className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5 text-[#f5c84c]" />
                   <span>Save Welfare Division</span>
@@ -2519,6 +3035,7 @@ export default function AdminPage() {
                         disabled={imageUploading}
                         onChange={(e) => {
                           const f = e.target.files?.[0];
+                          e.target.value = '';
                           if (f) uploadImageFile(f, (url) => setNewPhotoForm((prev) => ({ ...prev, url })));
                         }}
                         className="hidden"
@@ -2528,13 +3045,25 @@ export default function AdminPage() {
                 </div>
                 <div className="md:col-span-3">
                   <button
+                    type="button"
                     onClick={() => {
-                      if (!newPhotoForm.title.trim()) return;
-                      addGalleryPhoto(newPhotoForm);
+                      const cleanTitle = newPhotoForm.title.trim();
+                      const cleanUrl = sanitizeUrl(newPhotoForm.url, { allowDataImages: true, fallback: '' });
+                      if (!cleanTitle) {
+                        triggerToast('⚠️ Please enter a photo title.');
+                        return;
+                      }
+                      if (!cleanUrl) {
+                        triggerToast('⚠️ Please provide a valid image URL or upload an image.');
+                        return;
+                      }
+                      notifySave(
+                        addGalleryPhoto({ ...newPhotoForm, title: cleanTitle, url: cleanUrl }),
+                        'Photo added to gallery!'
+                      );
                       setNewPhotoForm({ title: '', category: 'Campus', url: '' });
-                      triggerToast('Photo added to gallery!');
                     }}
-                    className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5"
+                    className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5 text-[#f5c84c]" />
                     <span>Upload / Add Photo</span>
@@ -2550,9 +3079,9 @@ export default function AdminPage() {
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity p-2 flex flex-col justify-between text-white text-[11px]">
                       <span className="font-semibold line-clamp-2">{photo.title}</span>
                       <button
+                        type="button"
                         onClick={() => {
-                          deleteGalleryPhoto(photo.id);
-                          triggerToast('Photo removed.');
+                          notifySave(deleteGalleryPhoto(photo.id), 'Photo removed.');
                         }}
                         className="self-end p-1 rounded bg-red-600 hover:bg-red-700 text-white cursor-pointer"
                       >
@@ -2561,6 +3090,155 @@ export default function AdminPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Video Gallery */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <h3 className="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                <Video className="w-5 h-5 text-[#b88e22]" />
+                <span>Video Gallery ({currentStructure.galleries?.videos?.length || 0})</span>
+              </h3>
+
+              {/* Add Video Form */}
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Video Title *</label>
+                  <input
+                    type="text"
+                    value={newVideoForm.title}
+                    onChange={(e) => setNewVideoForm({ ...newVideoForm, title: e.target.value })}
+                    placeholder="e.g. Campus Tour & Drone Showcase"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Video URL (YouTube / MP4) *</label>
+                  <input
+                    type="text"
+                    value={newVideoForm.url}
+                    onChange={(e) => setNewVideoForm({ ...newVideoForm, url: e.target.value })}
+                    placeholder="https://youtube.com/watch?v=..."
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Duration</label>
+                  <input
+                    type="text"
+                    value={newVideoForm.duration}
+                    onChange={(e) => setNewVideoForm({ ...newVideoForm, duration: e.target.value })}
+                    placeholder="e.g. 04:15"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Thumbnail URL or Upload</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newVideoForm.thumbnail}
+                      onChange={(e) => setNewVideoForm({ ...newVideoForm, thumbnail: e.target.value })}
+                      placeholder="/images/gallery/video_thumb_1.webp"
+                      className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                    />
+                    <label className="px-3 py-2 bg-[#0b1a2e] hover:bg-[#153258] text-white text-[11px] font-bold rounded-lg flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap shadow-xs transition-all">
+                      <Upload className="w-3 h-3 text-[#f5c84c]" />
+                      <span>{imageUploading ? '...' : 'Upload'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        disabled={imageUploading}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          e.target.value = '';
+                          if (f) uploadImageFile(f, (url) => setNewVideoForm((prev) => ({ ...prev, thumbnail: url })));
+                        }}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+                <div className="lg:col-span-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const cleanTitle = newVideoForm.title.trim();
+                      const cleanUrl = sanitizeUrl(newVideoForm.url, { fallback: '' });
+                      const cleanThumb = sanitizeUrl(newVideoForm.thumbnail, { allowDataImages: true, fallback: '/images/gallery/video_thumb_1.webp' });
+                      if (!cleanTitle) {
+                        triggerToast('⚠️ Please enter a video title.');
+                        return;
+                      }
+                      if (!cleanUrl) {
+                        triggerToast('⚠️ Please provide a valid http(s) or relative video URL.');
+                        return;
+                      }
+                      notifySave(
+                        addGalleryVideo({
+                          title: cleanTitle,
+                          url: cleanUrl,
+                          duration: newVideoForm.duration.trim() || '03:00',
+                          thumbnail: cleanThumb
+                        }),
+                        'Video added to gallery!'
+                      );
+                      setNewVideoForm({ title: '', url: '', duration: '04:15', thumbnail: '/images/gallery/video_thumb_1.webp' });
+                    }}
+                    className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#f5c84c]" />
+                    <span>Add Video Highlight</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Video list */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {(currentStructure.galleries?.videos || []).length === 0 ? (
+                  <p className="text-xs text-slate-500 col-span-full py-4 text-center">
+                    No videos added yet. Use the form above to add campus highlight videos.
+                  </p>
+                ) : (
+                  (currentStructure.galleries?.videos || []).map((video) => (
+                    <div key={video.id} className="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                      <div className="relative h-28 bg-slate-900">
+                        <img
+                          src={sanitizeUrl(video.thumbnail || '/images/gallery/video_thumb_1.webp', { allowDataImages: true, fallback: '/images/gallery/video_thumb_1.webp' })}
+                          alt={video.title}
+                          className="w-full h-full object-cover opacity-85"
+                        />
+                        {video.duration && (
+                          <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold">
+                            {video.duration}
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-3 flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h4 className="font-bold text-xs text-slate-900 line-clamp-2">{video.title}</h4>
+                          <a
+                            href={sanitizeUrl(video.url, { fallback: '#' })}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-navy-700 hover:underline inline-flex items-center gap-1 mt-1 truncate max-w-full"
+                          >
+                            <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                            <span>Open Video</span>
+                          </a>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => notifySave(deleteGalleryVideo(video.id), 'Video removed.')}
+                          className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer flex-shrink-0"
+                          title="Delete video"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -3104,14 +3782,16 @@ export default function AdminPage() {
             </div>
 
             <button
+              type="button"
               onClick={() => {
-                updateAboutUs('history', {
-                  content: aboutForm.history.split('\n\n').filter(Boolean)
-                });
-                updateAboutUs('accreditation', {
-                  statusStatement: aboutForm.accreditationText
-                });
-                triggerToast('About College details updated!');
+                const historyParagraphs = aboutForm.history.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+                notifySave(
+                  Promise.all([
+                    updateAboutUs('history', { content: historyParagraphs }),
+                    updateAboutUs('accreditation', { statusStatement: aboutForm.accreditationText.trim() })
+                  ]).then((results) => results.find((r) => r && !r.ok) || { ok: true }),
+                  'About College details updated!'
+                );
               }}
               className="btn btn-navy text-xs font-bold px-5 py-2.5 flex items-center gap-2 cursor-pointer shadow-xs"
             >
@@ -3124,114 +3804,192 @@ export default function AdminPage() {
         {/* ─────────────────────────────────────────────────────────────
             TAB 11: STUDENT ENQUIRIES & APPLICATIONS
         ───────────────────────────────────────────────────────────── */}
-        {activeTab === 'enquiries' && (
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <h3 className="font-heading font-bold text-lg text-slate-900">
-                  Student Admissions & Counseling Applications
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Total {enquiries.length} prospective student submissions received.
-                </p>
+        {activeTab === 'enquiries' && (() => {
+          const query = enquirySearch.trim().toLowerCase();
+          const filteredEnquiries = enquiries.filter((enq) => {
+            const matchesStatus = enquiryStatusFilter === 'All' || enq.status === enquiryStatusFilter;
+            if (!matchesStatus) return false;
+            if (!query) return true;
+            return [enq.fullName, enq.email, enq.phone, enq.course, enq.city, enq.message]
+              .filter(Boolean)
+              .some((v) => String(v).toLowerCase().includes(query));
+          });
+
+          return (
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="font-heading font-bold text-lg text-slate-900">
+                    Student Admissions & Counseling Applications
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Showing {filteredEnquiries.length} of {enquiries.length} prospective student submissions.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={exportEnquiriesCSV}
+                  className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-4 h-4 text-[#f5c84c]" />
+                  <span>Export Applications (CSV)</span>
+                </button>
               </div>
 
-              <button
-                onClick={exportEnquiriesCSV}
-                className="btn btn-navy text-xs font-bold px-4 py-2 flex items-center gap-1.5 cursor-pointer"
-              >
-                <Download className="w-4 h-4 text-[#f5c84c]" />
-                <span>Export Applications (CSV)</span>
-              </button>
-            </div>
+              {/* Search & Status Filters */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="relative flex-1 min-w-[220px]">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={enquirySearch}
+                    onChange={(e) => setEnquirySearch(e.target.value)}
+                    placeholder="Search student name, email, phone, program, city..."
+                    className="w-full pl-8 pr-8 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#0b1a2e]"
+                  />
+                  {enquirySearch && (
+                    <button
+                      type="button"
+                      onClick={() => setEnquirySearch('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                      aria-label="Clear enquiry search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
 
-            {/* Applications Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-[#0b1a2e] text-white">
-                  <tr className="border-b border-[#1b3459] text-white font-extrabold uppercase tracking-wider text-[11px]">
-                    <th className="py-3 px-4 text-white">Date</th>
-                    <th className="py-3 px-4 text-white">Student Name</th>
-                    <th className="py-3 px-4 text-white">Contact Info</th>
-                    <th className="py-3 px-4 text-white">Selected Program</th>
-                    <th className="py-3 px-4 text-white">Status</th>
-                    <th className="py-3 px-4 text-right text-white">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
-                  {enquiries.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-10 text-center text-slate-500 font-medium">
-                        No student admissions applications submitted yet.
-                      </td>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {['All', 'New', 'In Review', 'Contacted', 'Admitted', 'Closed'].map((statusOpt) => {
+                    const count = statusOpt === 'All'
+                      ? enquiries.length
+                      : enquiries.filter((e) => e.status === statusOpt).length;
+                    const active = enquiryStatusFilter === statusOpt;
+                    return (
+                      <button
+                        key={statusOpt}
+                        type="button"
+                        onClick={() => setEnquiryStatusFilter(statusOpt)}
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                          active
+                            ? 'bg-[#0b1a2e] text-white shadow-xs'
+                            : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
+                        }`}
+                      >
+                        {statusOpt} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Applications Table */}
+              <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead className="bg-[#0b1a2e] text-white">
+                    <tr className="border-b border-[#1b3459] text-white font-extrabold uppercase tracking-wider text-[11px]">
+                      <th className="py-3 px-4 text-white">Date</th>
+                      <th className="py-3 px-4 text-white">Student Name</th>
+                      <th className="py-3 px-4 text-white">Contact Info</th>
+                      <th className="py-3 px-4 text-white">Program & Message</th>
+                      <th className="py-3 px-4 text-white">Status</th>
+                      <th className="py-3 px-4 text-right text-white">Actions</th>
                     </tr>
-                  ) : (
-                    enquiries.map((enq) => (
-                      <tr key={enq.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="py-3 px-4 text-slate-600 font-medium whitespace-nowrap">{enq.date}</td>
-                        <td className="py-3 px-4 font-bold text-slate-900">{enq.fullName}</td>
-                        <td className="py-3 px-4 text-slate-700">
-                          <div className="font-semibold">{enq.phone}</div>
-                          <div className="text-[11px] text-slate-500">{enq.email}</div>
-                        </td>
-                        <td className="py-3 px-4 text-slate-800 font-semibold">{enq.course}</td>
-                        <td className="py-3 px-4">
-                          <select
-                            value={enq.status}
-                            onChange={(e) => {
-                              updateEnquiryStatus(enq.id, e.target.value);
-                              triggerToast(`Updated ${enq.fullName}'s status to ${e.target.value}`);
-                            }}
-                            style={{
-                              backgroundColor:
-                                enq.status === 'New'
-                                  ? '#fef3c7'
-                                  : enq.status === 'Contacted'
-                                  ? '#dbeafe'
-                                  : enq.status === 'In Review'
-                                  ? '#f3e8ff'
-                                  : '#d1fae5',
-                              color:
-                                enq.status === 'New'
-                                  ? '#78350f'
-                                  : enq.status === 'Contacted'
-                                  ? '#1e3a8a'
-                                  : enq.status === 'In Review'
-                                  ? '#581c87'
-                                  : '#065f46',
-                            }}
-                            className="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 cursor-pointer"
-                          >
-                            <option value="New">New</option>
-                            <option value="In Review">In Review</option>
-                            <option value="Contacted">Contacted</option>
-                            <option value="Admitted">Admitted</option>
-                            <option value="Closed">Closed</option>
-                          </select>
-                        </td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (window.confirm(`Delete application for ${enq.fullName}?`)) {
-                                deleteEnquiry(enq.id);
-                                triggerToast('Application deleted.');
-                              }
-                            }}
-                            className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer transition-colors"
-                            title="Delete Application"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    {filteredEnquiries.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="py-10 text-center text-slate-500 font-medium">
+                          {enquiries.length === 0
+                            ? 'No student admissions applications submitted yet.'
+                            : 'No applications match the active search or status filter.'}
                         </td>
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    ) : (
+                      filteredEnquiries.map((enq) => (
+                        <tr key={enq.id} className="hover:bg-slate-50 transition-colors align-top">
+                          <td className="py-3 px-4 text-slate-600 font-medium whitespace-nowrap">{enq.date}</td>
+                          <td className="py-3 px-4">
+                            <div className="font-bold text-slate-900">{enq.fullName}</div>
+                            {enq.city && <div className="text-[11px] text-slate-500">{enq.city}</div>}
+                          </td>
+                          <td className="py-3 px-4 text-slate-700">
+                            <div className="font-semibold">{enq.phone}</div>
+                            <div className="text-[11px] text-slate-500">{enq.email}</div>
+                          </td>
+                          <td className="py-3 px-4 text-slate-800 max-w-xs">
+                            <div className="font-semibold">{enq.course}</div>
+                            {enq.message && (
+                              <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2" title={enq.message}>
+                                {enq.message}
+                              </p>
+                            )}
+                          </td>
+                          <td className="py-3 px-4">
+                            <select
+                              value={enq.status}
+                              onChange={(e) => {
+                                const nextStatus = e.target.value;
+                                notifySave(
+                                  updateEnquiryStatus(enq.id, nextStatus),
+                                  `Updated ${enq.fullName}'s status to ${nextStatus}`
+                                );
+                              }}
+                              style={{
+                                backgroundColor:
+                                  enq.status === 'New'
+                                    ? '#fef3c7'
+                                    : enq.status === 'Contacted'
+                                    ? '#dbeafe'
+                                    : enq.status === 'In Review'
+                                    ? '#f3e8ff'
+                                    : enq.status === 'Closed'
+                                    ? '#f1f5f9'
+                                    : '#d1fae5',
+                                color:
+                                  enq.status === 'New'
+                                    ? '#78350f'
+                                    : enq.status === 'Contacted'
+                                    ? '#1e3a8a'
+                                    : enq.status === 'In Review'
+                                    ? '#581c87'
+                                    : enq.status === 'Closed'
+                                    ? '#334155'
+                                    : '#065f46',
+                              }}
+                              className="px-2.5 py-1 rounded-md text-xs font-bold border border-slate-300 cursor-pointer"
+                            >
+                              <option value="New">New</option>
+                              <option value="In Review">In Review</option>
+                              <option value="Contacted">Contacted</option>
+                              <option value="Admitted">Admitted</option>
+                              <option value="Closed">Closed</option>
+                            </select>
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (window.confirm(`Delete application for ${enq.fullName}?`)) {
+                                  notifySave(deleteEnquiry(enq.id), 'Application deleted.');
+                                }
+                              }}
+                              className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer transition-colors"
+                              title="Delete Application"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Document Preview Modal in Admin Page */}
         {previewDocModal && (

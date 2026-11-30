@@ -31,11 +31,16 @@ export default function Notices({ onSelectNotice }) {
           isNew: Boolean(item.isNew),
           summary: item.summary || item.description || 'Official institutional announcement.',
           content: item.content || item.summary || item.description || 'Official notification recorded in the CAE Bapatla administrative portal.',
-          attachmentName: item.attachmentName || item.docName || item.pdfName || ''
+          attachmentName: item.attachmentName || item.docName || item.pdfName || '',
+          fileUrl: item.fileUrl || '',
+          refNo: item.refNo || '',
+          deadline: item.deadline || '',
+          department: item.department || item.dept || '',
+          issuingAuthority: item.issuingAuthority || ''
         });
       });
     });
-    return [...baseNotices, ...adminItems];
+    return [...adminItems, ...baseNotices];
   }, [baseNotices, officialStructure?.announcements]);
 
   const [selectedCategory, setSelectedCategory] = useState('All');

@@ -7,7 +7,7 @@ const Lightbox = lazy(() => import('../components/Lightbox'));
 import { officialStructureData } from '../data/officialStructureData';
 import { collegeInfo as defaultCollegeInfo } from '../data/collegeInfo';
 import { useWebsite } from '../context/WebsiteContext';
-import { escapeHtml } from '../utils/security';
+import { escapeHtml, sanitizeUrl } from '../utils/security';
 import {
   Quote,
   Bell,
@@ -70,6 +70,20 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
   const [activePhotoIndex, setActivePhotoIndex] = useState(null);
 
   const handleDownloadDoc = (item, type = 'Notification') => {
+    const safePdfUrl = item.fileUrl
+      ? sanitizeUrl(item.fileUrl, { allowDataPdf: true, fallback: '' })
+      : '';
+    if (safePdfUrl) {
+      const link = document.createElement('a');
+      link.href = safePdfUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+
     const win = window.open('', '_blank');
     if (win) {
       win.opener = null;
@@ -80,7 +94,7 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
       const safeHeading = escapeHtml(item.title || 'Official Document');
       const safeBody = escapeHtml(item.summary || item.content || 'This document has been officially issued and entered into the institutional administrative records.');
       const safeDeadline = escapeHtml(item.deadline);
-      const safeDocName = escapeHtml(item.docName || 'Official Notification');
+      const safeDocName = escapeHtml(item.docName || item.pdfName || 'Official Notification');
 
       win.document.write(`
         <!DOCTYPE html>
@@ -415,7 +429,10 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
-                      <span className="badge badge-gold text-[10px] font-extrabold">{item.category}</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="badge badge-gold text-[10px] font-extrabold">{item.category || 'Events'}</span>
+                        {item.isNew && <span className="badge badge-new text-[10px] font-extrabold">NEW</span>}
+                      </div>
                       <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-[#b88e22]" />
                         {item.date}
@@ -428,14 +445,17 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
                       {item.summary}
                     </p>
                   </div>
-                  <Link
-                    to="/notices"
-                    className="text-xs font-bold text-navy-800 hover:text-[#b88e22] inline-flex items-center gap-1.5 mt-auto pt-3 border-t border-slate-100 transition-colors"
-                    style={{ textDecoration: 'none' }}
+                  <button
+                    type="button"
+                    onClick={() => onSelectNotice?.({
+                      ...item,
+                      attachmentName: item.attachmentName || item.docName || item.pdfName || ''
+                    })}
+                    className="w-full text-left text-xs font-bold text-navy-800 hover:text-[#b88e22] inline-flex items-center gap-1.5 mt-auto pt-3 border-t border-slate-100 transition-colors bg-transparent border-x-0 border-b-0 cursor-pointer"
                   >
                     <span>Read Full Notification</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  </button>
                 </div>
               ))}
             </div>
@@ -524,7 +544,9 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
                         <Calendar className="w-3.5 h-3.5 text-[#b88e22]" />
                         {cir.date}
                       </span>
-                      <span className="text-xs text-slate-600 font-bold bg-slate-100 px-2.5 py-0.5 rounded-md">Issued by: {cir.issuingAuthority}</span>
+                      <span className="text-xs text-slate-600 font-bold bg-slate-100 px-2.5 py-0.5 rounded-md">
+                        Issued by: {cir.issuingAuthority || 'Office of the Associate Dean'}
+                      </span>
                     </div>
                     <h3 className="font-heading font-extrabold text-navy-950 text-base leading-snug group-hover:text-navy-700 transition-colors">
                       {cir.title}
