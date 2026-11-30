@@ -19,11 +19,30 @@ const WebsiteContext = createContext();
 const initialEnquiries = [];
 
 /**
- * Deeply sanitizes data before writing to Firestore.
- * Removes all undefined properties, converts undefined in arrays to null/omits them,
- * and ensures 100% compliant JSON-serializable payloads for Firestore setDoc().
+ * Recursively unwraps `{ __fsNestedArray: true, items: [...] }` wrappers back into
+ * native nested JS arrays after loading snapshots from Firestore.
  */
-function safeFirestoreData(data) {
+export function restoreFirestoreData(obj) {
+  if (obj === null || typeof obj !== 'object') return obj;
+  if (Array.isArray(obj)) {
+    return obj.map((item) => restoreFirestoreData(item));
+  }
+  if (obj.__fsNestedArray === true && Array.isArray(obj.items)) {
+    return obj.items.map((item) => restoreFirestoreData(item));
+  }
+  const res = {};
+  for (const [k, v] of Object.entries(obj)) {
+    res[k] = restoreFirestoreData(v);
+  }
+  return res;
+}
+
+/**
+ * Deeply sanitizes data before writing to Firestore.
+ * Removes all undefined properties, converts nested arrays (e.g. table rows[][])
+ * into Firestore-safe wrapper maps, and guarantees valid setDoc() payloads.
+ */
+export function safeFirestoreData(data) {
   if (data === undefined) return {};
   try {
     const jsonStr = JSON.stringify(data, (key, value) => {
@@ -33,23 +52,29 @@ function safeFirestoreData(data) {
     if (!jsonStr) return {};
     const parsed = JSON.parse(jsonStr);
 
-    function removeUndefinedAndCleanArrays(obj) {
+    function encodeForFirestore(obj) {
       if (obj === undefined) return null;
       if (obj === null || typeof obj !== 'object') return obj;
       if (Array.isArray(obj)) {
         return obj
           .filter((item) => item !== undefined)
-          .map((item) => (item === undefined ? null : removeUndefinedAndCleanArrays(item)));
+          .map((item) => {
+            if (Array.isArray(item)) {
+              // Firestore forbids arrays directly inside arrays; wrap cleanly for round-trip sync
+              return { __fsNestedArray: true, items: encodeForFirestore(item) };
+            }
+            return encodeForFirestore(item);
+          });
       }
       const res = {};
       for (const [k, v] of Object.entries(obj)) {
         if (v !== undefined) {
-          res[k] = removeUndefinedAndCleanArrays(v);
+          res[k] = encodeForFirestore(v);
         }
       }
       return res;
     }
-    return removeUndefinedAndCleanArrays(parsed);
+    return encodeForFirestore(parsed);
   } catch (err) {
     console.warn("safeFirestoreData serialization notice:", err);
     return {};
@@ -62,8 +87,9 @@ function hasAuthenticatedAdmin() {
 
 const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_beas_no_courses_v24';
 
-export function sanitizeOfficialStructure(data) {
-  if (!data || typeof data !== 'object') return defaultOfficialStructure;
+export function sanitizeOfficialStructure(rawData) {
+  if (!rawData || typeof rawData !== 'object') return defaultOfficialStructure;
+  const data = restoreFirestoreData(rawData);
 
   // Safe History object
   const historyObj = {
@@ -639,7 +665,7 @@ export function WebsiteProvider({ children }) {
       const docRef = doc(db, 'settings', 'siteSettings');
       const unsubscribe = onSnapshot(docRef, (docSnap) => {
         if (docSnap.exists() && !docSnap.metadata.hasPendingWrites) {
-          const remoteSettings = docSnap.data();
+          const remoteSettings = restoreFirestoreData(docSnap.data());
           setSiteSettings((prev) => ({ ...prev, ...remoteSettings }));
         }
       }, (err) => {

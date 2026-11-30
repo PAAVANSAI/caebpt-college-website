@@ -189,7 +189,11 @@ export default function StudentWelfarePage() {
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200 bg-white">
-                              {table.rows.map((row, rIdx) => (
+                              {(Array.isArray(table.rows) ? table.rows : []).map((rawRow, rIdx) => {
+                                const row = Array.isArray(rawRow)
+                                  ? rawRow
+                                  : (Array.isArray(rawRow?.items) ? rawRow.items : Array.isArray(rawRow?.cells) ? rawRow.cells : []);
+                                return (
                                 <tr
                                   key={rIdx}
                                   className={rIdx % 2 === 0 ? 'bg-white hover:bg-slate-50' : 'bg-slate-50/70 hover:bg-slate-100/70'}
@@ -205,7 +209,8 @@ export default function StudentWelfarePage() {
                                     </td>
                                   ))}
                                 </tr>
-                              ))}
+                                );
+                              })}
                             </tbody>
                           </table>
                         </div>
