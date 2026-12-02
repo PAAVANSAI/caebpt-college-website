@@ -187,7 +187,7 @@ function AppContent() {
               <Route path="/facilities" element={<FacilitiesPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/admissions" element={<AdmissionsPage />} />
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/cae-admin-panel" element={<AdminPage />} />
 
               {/* 404 Fallback */}
               <Route

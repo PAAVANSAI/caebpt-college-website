@@ -96,6 +96,17 @@ export default function AdminPage() {
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState('');
 
+  // Ensure Admin Portal routes are never indexed by search engines
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    return () => {
+      if (meta.parentNode) meta.parentNode.removeChild(meta);
+    };
+  }, []);
+
   // Persist login across page refreshes via Firebase Auth session
   useEffect(() => {
     try {
@@ -139,9 +150,13 @@ export default function AdminPage() {
       setAuthError('Please enter both email and password.');
       return;
     }
+    if (!rawEmail.includes('@')) {
+      setAuthError('Please enter your full administrator email address.');
+      return;
+    }
     setAuthError('');
 
-    const email = rawEmail.includes('@') ? rawEmail : `${rawEmail}@caebpt.ac.in`;
+    const email = rawEmail;
 
     try {
       await signInWithEmailAndPassword(auth, email, pass);
@@ -775,7 +790,7 @@ export default function AdminPage() {
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="p-6 sm:p-8 space-y-4">
+          <form onSubmit={handleLogin} noValidate className="p-6 sm:p-8 space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Administrator Email
