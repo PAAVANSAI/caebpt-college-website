@@ -7,6 +7,11 @@ import { sanitizeUrl } from '../utils/security';
 
 const DEFAULT_HERO_SLIDES = [
   {
+    image: "/images/campus_hero.webp",
+    title: "Dr. NTR College of Agricultural Engineering, Bapatla Campus",
+    alt: "Main entrance and Visvesvaraya Bhavan facade of Dr. NTR College of Agricultural Engineering, Bapatla"
+  },
+  {
     image: "/images/hero/slide_1_workshop.jpg",
     title: "Mechanical Workshop & Fabrication Lab",
     alt: "Agricultural engineering students in mechanical workshop laboratory"
@@ -54,7 +59,7 @@ export default function Hero() {
     hero.bgImage !== '/images/campus_hero.jpg' &&
     hero.bgImage !== '/images/campus_hero.webp'
       ? {
-          image: sanitizeUrl(hero.bgImage, { allowDataImages: true, fallback: '/images/hero/slide_1_workshop.jpg' }),
+          image: sanitizeUrl(hero.bgImage, { allowDataImages: true, fallback: '/images/campus_hero.webp' }),
           title: hero.headline || 'Dr. NTR College of Agricultural Engineering Campus',
           alt: 'Dr. NTR College of Agricultural Engineering, Bapatla Campus'
         }
@@ -141,13 +146,13 @@ export default function Hero() {
               muted
               playsInline
               preload="auto"
-              poster={slides[0]?.image || "/images/hero/slide_1_workshop.jpg"}
+              poster={slides[0]?.image || "/images/campus_hero.webp"}
               className="w-full h-full object-cover object-center scale-105 filter blur-[1.5px]"
             >
               <source src={sanitizeUrl(hero.bgVideo, { fallback: '' })} type="video/mp4" />
               <source src={sanitizeUrl(hero.bgVideo, { fallback: '' })} type="video/webm" />
               <img
-                src={slides[0]?.image || "/images/hero/slide_1_workshop.jpg"}
+                src={slides[0]?.image || "/images/campus_hero.webp"}
                 alt="Dr NTR College of Agricultural Engineering, Bapatla Campus"
                 className="w-full h-full object-cover"
               />
