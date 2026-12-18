@@ -106,7 +106,7 @@ export default function Header() {
       path: '/administration',
       submenus: [
         { label: 'Vice-Chancellor', path: '/administration?tab=vc' },
-        { label: 'Deans of Faculty', path: '/administration?tab=deans' },
+        { label: 'University Officers & Deans', path: '/administration?tab=deans' },
         { label: 'Associate Dean', path: '/administration?tab=associate-dean' },
         {
           label: 'Supporting Staff',

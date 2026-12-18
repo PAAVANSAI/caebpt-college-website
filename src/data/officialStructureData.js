@@ -499,7 +499,7 @@ export const officialStructureData = {
       message: "ANGRAU remains steadfast in advancing technological self-reliance, farm productivity, and scientific education across Andhra Pradesh through its constituent colleges."
     },
     deansOfFaculty: {
-      title: "Deans of Faculty",
+      title: "University Officers & Deans of Faculty",
       facultyDeans: [
         {
           name: "Dr. P.V.K. JAGANNADHA RAO",
@@ -510,37 +510,61 @@ export const officialStructureData = {
           photo: "/images/administration/dr_pvk_jagannadha_rao.webp"
         },
         {
-          name: "Dr. K. Hemalatha",
+          name: "Dr. P. MUNIRATHNAM",
           designation: "Dean of Post Graduate Studies, ANGRAU",
-          responsibilities: "Supervises M.Tech, M.Sc., and Ph.D. dissertation evaluations and university doctoral fellowships.",
-          email: "dean.pgs@angrau.ac.in",
-          photo: null
+          responsibilities: "Supervises M.Tech, M.Sc., and Ph.D. academic regulations, dissertation evaluations, and university postgraduate programmes.",
+          email: "deanpgs@angrau.ac.in",
+          photo: "/images/administration/dr_p_munirathnam.webp"
         },
         {
-          name: "Dr. A. Mani",
-          designation: "Registrar (I/c), ANGRAU",
-          qualification: "Ph.D. (IIT Delhi), M.Tech. (IARI, New Delhi)",
-          responsibilities: "Statutory University Officer overseeing correspondence, University records, Board & Academic Council meetings, elections, degree registration, and campus administration. Expertise in water management, hydrological modelling, RS & GIS (65 journal articles, 30 conference papers); formerly Dean of Agricultural Engineering & Technology & Associate Dean, Dr. NTR CAE Bapatla.",
-          phone: "0863-2347101",
-          email: "registrar@angrau.ac.in",
-          photo: "/images/administration/dr_a_mani.webp"
+          name: "Dr. D. SAMPATH KUMAR",
+          designation: "Dean of Student Affairs, ANGRAU",
+          qualification: "Senior Professor (Agronomy) — Groundnut Agronomy & Cropping Systems",
+          responsibilities: "Heads Student Affairs Section managing student conduct & discipline, fellowships & scholarships, healthcare, hostel & mess welfare, sports, cultural/literary events, NSS/NCC, study tours, and placements. Developed 9 groundnut varieties and 35+ agro-techniques (48 NAAS journal papers; State Meritorious Research Scientist Award).",
+          phone: "78935 20988",
+          email: "dsa@angrau.ac.in",
+          photo: "/images/administration/dr_d_sampath_kumar.webp"
         },
         {
-          name: "Dr. D. Mohan Reddy",
-          designation: "Controller of Examinations (I/c), ANGRAU",
+          name: "Dr. D. MOHAN REDDY",
+          designation: "Controller of Examinations, ANGRAU",
           qualification: "Post Doctoral Fellow in Genomics (National University of Singapore)",
           responsibilities: "Oversees UG online admissions, academic calendars, question paper sourcing, mid-semester and final practical/theory examinations, spot valuation, GPA/marks statements, transcripts, and convocations. Expertise in Genetics & Plant Breeding, Biotechnology & Genomics (211 journal papers, 35 conference papers).",
           email: "coe@angrau.ac.in",
           photo: "/images/administration/dr_d_mohan_reddy.webp"
         },
         {
-          name: "Dr. D. Sampath Kumar",
-          designation: "Dean of Student Affairs (I/c) & Senior Professor (Agronomy), ANGRAU",
-          qualification: "Senior Professor (Agronomy) — Groundnut Agronomy & Cropping Systems",
-          responsibilities: "Heads Student Affairs Section managing student conduct & discipline, fellowships & scholarships, healthcare, hostel & mess welfare, sports, cultural/literary events, NSS/NCC, study tours, and placements. Developed 9 groundnut varieties and 35+ agro-techniques (48 NAAS journal papers; State Meritorious Research Scientist Award).",
-          phone: "7893520988",
-          email: "dsa@angrau.ac.in",
-          photo: "/images/administration/dr_d_sampath_kumar.webp"
+          name: "Dr. B. NARASINGA RAO",
+          designation: "Estate Officer, ANGRAU",
+          responsibilities: "Oversees university campus infrastructure, civil works, estate maintenance, utilities, and physical asset development across ANGRAU constituent campuses.",
+          phone: "90001 73158",
+          email: "estateofficer@angrau.ac.in",
+          photo: "/images/administration/dr_b_narasinga_rao.webp"
+        },
+        {
+          name: "Dr. M.V.S. NAIDU",
+          designation: "University Librarian, ANGRAU",
+          responsibilities: "Directs ANGRAU Central Library network, digital knowledge repositories, journal subscriptions, and academic e-resource access across university colleges.",
+          phone: "0863-2347102",
+          email: "Univ.librarian@angrau.ac.in",
+          photo: "/images/administration/dr_mvs_naidu.webp"
+        },
+        {
+          name: "Dr. B. MUKUNDA RAO",
+          designation: "Comptroller, ANGRAU",
+          responsibilities: "Manages university financial planning, institutional budgeting, grant allocations, auditing, and accounts administration across ANGRAU.",
+          phone: "0863-2347102",
+          email: "deanaet@angrau.ac.in",
+          photo: "/images/administration/dr_b_mukunda_rao.webp"
+        },
+        {
+          name: "Dr. A. MANI",
+          designation: "Registrar, ANGRAU",
+          qualification: "Ph.D. (IIT Delhi), M.Tech. (IARI, New Delhi)",
+          responsibilities: "Statutory University Officer overseeing correspondence, University records, Board & Academic Council meetings, elections, degree registration, and campus administration. Expertise in water management, hydrological modelling, RS & GIS (65 journal articles, 30 conference papers); formerly Dean of Agricultural Engineering & Technology & Associate Dean, Dr. NTR CAE Bapatla.",
+          phone: "0863-2347101",
+          email: "registrar@angrau.ac.in",
+          photo: "/images/administration/dr_a_mani.webp"
         }
       ]
     },
@@ -559,16 +583,16 @@ export const officialStructureData = {
       description: "Key collegiate officers responsible for day-to-day administrative functions, academic records, student welfare, hostels, and campus operations:",
       staffList: [
         {
-          role: "Academic In-Charge (UG)",
+          role: "Officer Incharge of Academic Matters (UG)",
           name: "Dr. S. VISHNU VARDHAN",
-          designation: "Officer Incharge of Academic Matters (UG) & IT Wing Incharge",
+          designation: "Officer Incharge of Academic Matters (UG)",
           phone: "9440363112",
           email: "oam.caebpt@angrau.ac.in",
           photo: "/images/administration/dr_s_vishnu_vardhan.webp",
-          duties: "Undergraduate curriculum coordination, semester course registrations, timetables, and campus IT infrastructure."
+          duties: "Undergraduate curriculum coordination, semester course registrations, timetables, and academic records."
         },
         {
-          role: "Academic In-Charge (PG)",
+          role: "Officer Incharge of Academic Matters (PG)",
           name: "Dr. B. SREENIVASULA REDDY",
           designation: "Officer Incharge of Academic Matters (PG)",
           phone: "9618800819",
@@ -577,25 +601,25 @@ export const officialStructureData = {
           duties: "Postgraduate academic schedules, M.Tech/Ph.D. research thesis progress, examinations, and seminar evaluations."
         },
         {
-          role: "Additional OAM & Library",
+          role: "Additional OAM (UG)",
           name: "Dr. N. ASHOK KUMAR",
-          designation: "Additional OAM (UG) & Library Incharge",
+          designation: "Additional OAM (UG)",
           phone: "8099479129",
           email: "lib.caebpt@angrau.ac.in",
           photo: "/images/administration/dr_n_ashok_kumar.webp",
-          duties: "Academic records assistance and supervision of Central Library, digital e-resources, and book bank facilities."
+          duties: "Assisting undergraduate academic matters, student registrations, attendance, and examination coordination."
         },
         {
-          role: "Boys Hostel Warden",
+          role: "Warden (Boys Hostel)",
           name: "Dr. D. VIJAY KUMAR",
-          designation: "Warden (Boys Hostel) & Labour Incharge",
+          designation: "Warden (Boys Hostel)",
           phone: "9492686634",
           email: "wardenboys.caebpt@angrau.ac.in",
           photo: "/images/administration/dr_d_vijay_kumar.webp",
-          duties: "Residential boys hostel management, mess facilities, student discipline, security, and campus maintenance labour."
+          duties: "Residential boys hostel management, mess facilities, student discipline, security, and residential welfare."
         },
         {
-          role: "Girls Hostel Warden",
+          role: "Warden (Girls Hostel)",
           name: "Dr. K. KRUPAVATHI",
           designation: "Warden (Girls Hostel)",
           phone: "9533877666",
@@ -604,7 +628,7 @@ export const officialStructureData = {
           duties: "Resident girls hostel administration, student safety, mess operations, dining hygiene, and welfare supervision."
         },
         {
-          role: "Student Affairs (OSA)",
+          role: "Officer Incharge of Student Affairs",
           name: "Dr. A. ASHOK KUMAR",
           designation: "Officer Incharge of Student Affairs",
           phone: "9177522213",
@@ -613,7 +637,7 @@ export const officialStructureData = {
           duties: "Student co-curricular activities, cultural symposia, sports meets, grievance redressal, and collegiate welfare clubs."
         },
         {
-          role: "Training & Placement",
+          role: "Training and Placement Officer",
           name: "Dr. G. RAVIBABU",
           designation: "Training and Placement Officer",
           phone: "9848186842",
@@ -631,25 +655,61 @@ export const officialStructureData = {
           duties: "College vehicle fleet coordination, student field trips, bus schedules, and mechanical transport maintenance."
         },
         {
-          role: "NSS Unit - I",
+          role: "NSS Programme Officer - I",
           name: "Dr. KVS RAMI REDDY",
-          designation: "NSS Programme Officer - I",
+          designation: "NSS Programme Officer-I",
           phone: "9490845917",
           email: "nss.caebpt@angrau.ac.in",
           photo: "/images/administration/dr_kvs_rami_reddy.webp",
           duties: "Community outreach campaigns, rural development camps, voluntary blood donation camps, and national service initiatives."
         },
         {
-          role: "NSS Unit - II & WPC",
+          role: "NSS Programme Officer - II",
           name: "Dr. K. LAVANYA",
-          designation: "NSS Programme Officer - II & Women Protection Cell",
+          designation: "NSS Programme Officer-II",
+          phone: "9295350600",
+          email: "nss.caebpt@angrau.ac.in",
+          photo: "/images/administration/dr_k_lavanya.webp",
+          duties: "NSS student unit coordination, environmental & literacy drives, and community engagement camps."
+        },
+        {
+          role: "Library Incharge",
+          name: "Dr. N. ASHOK KUMAR",
+          designation: "Library Incharge",
+          phone: "8099479129",
+          email: "lib.caebpt@angrau.ac.in",
+          photo: "/images/administration/dr_n_ashok_kumar.webp",
+          duties: "Supervision of Central Library collections, CeRA digital e-resources, book bank, and reading room facilities."
+        },
+        {
+          role: "Women Protection Cell",
+          name: "Dr. K. LAVANYA",
+          designation: "Women Protection Cell",
           phone: "9295350600",
           email: "wpcell.caebpt@angrau.ac.in",
           photo: "/images/administration/dr_k_lavanya.webp",
-          duties: "NSS women volunteer campaigns, gender sensitization programmes, counseling, and women safety empowerment cell."
+          duties: "Gender sensitization programmes, confidential student counseling, and women safety empowerment cell."
         },
         {
-          role: "SC / ST Cell",
+          role: "Labour Incharge",
+          name: "Dr. D. VIJAY KUMAR",
+          designation: "Labour Incharge",
+          phone: "9492686634",
+          email: "d.vijaykumar@angrau.ac.in",
+          photo: "/images/administration/dr_d_vijay_kumar.webp",
+          duties: "Coordination of campus maintenance workforce, farm operations labour, and physical grounds upkeep."
+        },
+        {
+          role: "IT Wing Incharge",
+          name: "Dr. S. VISHNU VARDHAN",
+          designation: "IT Wing Incharge",
+          phone: "9440363112",
+          email: "vishnuvardhans@angrau.ac.in",
+          photo: "/images/administration/dr_s_vishnu_vardhan.webp",
+          duties: "Campus internet connectivity, computer laboratories, digital infrastructure, and web portal IT administration."
+        },
+        {
+          role: "SC/ST Cell Incharge",
           name: "Dr. B. RAJ KIRAN",
           designation: "SC/ST Cell Incharge",
           phone: "8500880340",

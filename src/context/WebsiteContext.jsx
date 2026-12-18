@@ -85,7 +85,7 @@ function hasAuthenticatedAdmin() {
   return Boolean(auth.currentUser);
 }
 
-const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_11_29_beas_no_courses_v24';
+const STRUCTURE_CACHE_VERSION = 'caebpt_structure_2026_12_18_admin_ide_swce_v25';
 
 export function sanitizeOfficialStructure(rawData) {
   if (!rawData || typeof rawData !== 'object') return defaultOfficialStructure;
@@ -216,8 +216,12 @@ export function sanitizeOfficialStructure(rawData) {
   // Safe Administration
   const isVcStale = data.administration?.viceChancellor?.name?.includes('Sarada');
   const isAssocDeanStale = data.administration?.associateDean?.name?.includes('John Wesley') || data.administration?.associateDean?.name?.includes('K. S. Rao');
+  const isDeansStale = !Array.isArray(data.administration?.deansOfFaculty?.facultyDeans) ||
+    data.administration.deansOfFaculty.facultyDeans.length === 0 ||
+    data.administration.deansOfFaculty.facultyDeans.some(d => d.name?.includes('Hemalatha')) ||
+    !data.administration.deansOfFaculty.facultyDeans.some(d => d.name?.includes('NARASINGA'));
   const isStaffStale = !Array.isArray(data.administration?.supportingStaff?.staffList) ||
-    data.administration.supportingStaff.staffList.length < 10 ||
+    data.administration.supportingStaff.staffList.length < 16 ||
     data.administration.supportingStaff.staffList.some(s => s.name?.includes('Harikrishna') || s.name?.includes('Satyanarayana'));
 
   const adminObj = {
@@ -229,13 +233,13 @@ export function sanitizeOfficialStructure(rawData) {
         ...defaultOfficialStructure.administration.viceChancellor,
         ...(data.administration?.viceChancellor || data.administration?.vc || {})
       },
-    deansOfFaculty: {
-      ...defaultOfficialStructure.administration.deansOfFaculty,
-      ...(data.administration?.deansOfFaculty || {}),
-      facultyDeans: Array.isArray(data.administration?.deansOfFaculty?.facultyDeans) && data.administration.deansOfFaculty.facultyDeans.length > 0
-        ? data.administration.deansOfFaculty.facultyDeans
-        : defaultOfficialStructure.administration.deansOfFaculty.facultyDeans
-    },
+    deansOfFaculty: isDeansStale
+      ? defaultOfficialStructure.administration.deansOfFaculty
+      : {
+        ...defaultOfficialStructure.administration.deansOfFaculty,
+        ...(data.administration?.deansOfFaculty || {}),
+        facultyDeans: data.administration.deansOfFaculty.facultyDeans
+      },
     associateDean: isAssocDeanStale || !data.administration?.associateDean
       ? defaultOfficialStructure.administration.associateDean
       : {
@@ -247,9 +251,7 @@ export function sanitizeOfficialStructure(rawData) {
       : {
         ...defaultOfficialStructure.administration.supportingStaff,
         ...(data.administration?.supportingStaff || {}),
-        staffList: Array.isArray(data.administration?.supportingStaff?.staffList) && data.administration.supportingStaff.staffList.length >= 10
-          ? data.administration.supportingStaff.staffList
-          : defaultOfficialStructure.administration.supportingStaff.staffList
+        staffList: data.administration.supportingStaff.staffList
       }
   };
 
@@ -498,6 +500,7 @@ export function WebsiteProvider({ children }) {
       const saved = localStorage.getItem('caebpt_faculty');
       if (!saved) return defaultFaculty;
       const parsed = JSON.parse(saved);
+      const krupavathiItem = parsed.find((f) => f.id === 'dr-k-krupavathi');
       const isStale = !Array.isArray(parsed) ||
         parsed.length < 15 ||
         JSON.stringify(parsed).includes('Placeholder') ||
@@ -509,6 +512,7 @@ export function WebsiteProvider({ children }) {
         JSON.stringify(parsed).includes('Optimization of Rotary Tiller') ||
         JSON.stringify(parsed).includes('Continuous Fluidized Bed Dryer') ||
         !parsed.some(f => f.name?.includes('Krupavathi')) ||
+        !Array.isArray(krupavathiItem?.professionalRecognitions) ||
         !parsed.some(f => f.name?.includes('Vishnu Vardhan')) ||
         !parsed.some(f => f.name?.includes('Rami Reddy')) ||
         !parsed.some(f => f.name?.includes('Sreenivasula'));

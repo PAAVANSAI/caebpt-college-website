@@ -765,6 +765,7 @@ export const facultyData = [
       "journals": 17,
       "conferences": 1,
       "books": 3,
+      "technicalBulletins": 0,
       "popularArticles": 7,
       "total": 28
     },
@@ -772,10 +773,13 @@ export const facultyData = [
     "awards": [
       "\u201cOutstanding Women Researcher in Hydroponics\u201d by Venus International Foundation, Chennai (01.03.2025)",
       "Best oral presentation award in 2nd National Seminar on Emerging Trends in Agriculture and Allied Sciences (2025)",
-      "Meritorious Teacher Award (Agricultural Engineering & Technology) 2022-23 by ANGRAU (conferred during 54th Annual Convocation)",
+      "Meritorious Teacher Award (Agricultural Engineering & Technology) by ANGRAU (year 2020 / 2022-23; conferred during 54th Annual Convocation at Agricultural College, Bapatla)",
       "Recognized as WINNER in IITB-ISRO-AICTE Mapathon (FOSSEE Project, IIT Bombay in association with ISRO & AICTE, Dec 2020)",
       "Project of the Year Award during Student Project Programme 2020 (SPP) for Best Ph.D. work from Institute of Scholars (presented 2021)",
       "\u201cExcellence in Teaching\u201d for the year 2016-17 by Society for Scientific Development in Agriculture and Technology (ICAAS-2016), PJTSAU, Hyderabad"
+    ],
+    "professionalRecognitions": [
+      "Recognized as a WINNER in the IITB-ISRO-AICTE Mapathon, a competition of the FOSSEE Project, IIT Bombay in association with ISRO and AICTE (All India Council for Technical Education) held between 7 Dec. to 22 Dec. 2020."
     ],
     "memberships": [
       "Life Member, Indian Society of Agricultural Engineers (ISAE)"

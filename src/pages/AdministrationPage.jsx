@@ -53,7 +53,7 @@ export default function AdministrationPage() {
 
   const tabs = [
     { key: 'vc', label: 'Vice-Chancellor', icon: Shield },
-    { key: 'deans', label: 'Deans of Faculty', icon: GraduationCap },
+    { key: 'deans', label: 'University Officers', icon: GraduationCap },
     { key: 'associate-dean', label: 'Associate Dean', icon: Building },
     { key: 'supporting-staff', label: 'Supporting Staff', icon: Users },
   ];
