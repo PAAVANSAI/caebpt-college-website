@@ -106,16 +106,49 @@ export default function AdminPage() {
     };
   }, []);
 
-  // Persist login across page refreshes via Firebase Auth session
+  // Persist login across page refreshes via Firebase Auth session (enforcing admin authorization)
   useEffect(() => {
     try {
       sessionStorage.removeItem('caebpt_admin_logged_in');
     } catch { }
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setIsAuthenticated(Boolean(user));
-      setAuthLoading(false);
+    let cancelled = false;
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (!cancelled) {
+          setIsAuthenticated(false);
+          setAuthLoading(false);
+        }
+        return;
+      }
+      try {
+        const tokenResult = await user.getIdTokenResult();
+        const isAuthorized =
+          tokenResult?.claims?.admin === true ||
+          (user.email || '').toLowerCase() === 'admin@caebpt.ac.in';
+        if (!isAuthorized) {
+          await signOut(auth);
+          if (!cancelled) {
+            setIsAuthenticated(false);
+            setAuthError('Access denied: this account does not have administrator privileges.');
+            setAuthLoading(false);
+          }
+          return;
+        }
+        if (!cancelled) {
+          setIsAuthenticated(true);
+          setAuthLoading(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setIsAuthenticated(false);
+          setAuthLoading(false);
+        }
+      }
     });
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, []);
 
   // Active Navigation Tab
@@ -158,7 +191,17 @@ export default function AdminPage() {
     const email = rawEmail;
 
     try {
-      await signInWithEmailAndPassword(auth, email, pass);
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      const tokenResult = await cred.user.getIdTokenResult();
+      const isAuthorized =
+        tokenResult?.claims?.admin === true ||
+        (cred.user.email || '').toLowerCase() === 'admin@caebpt.ac.in';
+      if (!isAuthorized) {
+        await signOut(auth);
+        setIsAuthenticated(false);
+        setAuthError('Access denied: this account does not have administrator privileges.');
+        return;
+      }
       setIsAuthenticated(true);
       setPasswordInput('');
       triggerToast('Signed in as CAE Bapatla Administrator');
@@ -199,7 +242,7 @@ export default function AdminPage() {
     estd: currentStructure.estd || "1983",
     domain: currentStructure.domain || "caebpt.ac.in",
     angrauUrl: currentStructure.angrauUrl || "https://angrau.ac.in",
-    topBarPhone: siteSettings?.topBarPhone || "+91 8643 224026",
+    topBarPhone: siteSettings?.topBarPhone || "+91 8643 224025",
     topBarTimings: siteSettings?.topBarTimings || "Mon - Sat: 9:00 AM - 5:00 PM",
     showTopUtilityBar: Boolean(siteSettings?.showTopUtilityBar),
     showUniversityBanner: siteSettings?.showUniversityBanner === true
@@ -603,8 +646,8 @@ export default function AdminPage() {
       setImageUploading(false);
       return;
     } catch {
-      if (file.size > 2 * 1024 * 1024) {
-        alert('Offline fallback only supports images up to 2 MB.');
+      if (file.size > 700 * 1024) {
+        alert('Cloud upload failed, and offline fallback only supports images up to 700 KB to stay within Firestore document limits.');
         setImageUploading(false);
         return;
       }
@@ -685,11 +728,15 @@ export default function AdminPage() {
     };
 
     if (isEditingDoc && docForm.id) {
-      updateAccreditationDocument(docForm.id, docPayload);
-      triggerToast(`Document "${docPayload.title}" updated successfully!`);
+      notifySave(
+        updateAccreditationDocument(docForm.id, docPayload),
+        `Document "${docPayload.title}" updated successfully!`
+      );
     } else {
-      addAccreditationDocument(docPayload);
-      triggerToast(`New document "${docPayload.title}" added to portal!`);
+      notifySave(
+        addAccreditationDocument(docPayload),
+        `New document "${docPayload.title}" added to portal!`
+      );
     }
 
     setShowDocForm(false);
@@ -699,29 +746,26 @@ export default function AdminPage() {
 
   const handleDeleteDoc = (doc) => {
     if (window.confirm(`Are you sure you want to remove the document "${doc.title}"?`)) {
-      deleteAccreditationDocument(doc.id);
-      triggerToast(`Document "${doc.title}" deleted.`);
+      notifySave(deleteAccreditationDocument(doc.id), `Document "${doc.title}" deleted.`);
     }
   };
 
   const handleMoveDocUp = (index) => {
     if (index > 0) {
-      reorderAccreditationDocuments(index, index - 1);
-      triggerToast('Document moved up in order.');
+      notifySave(reorderAccreditationDocuments(index, index - 1), 'Document moved up in order.');
     }
   };
 
   const handleMoveDocDown = (index, total) => {
     if (index < total - 1) {
-      reorderAccreditationDocuments(index, index + 1);
-      triggerToast('Document moved down in order.');
+      notifySave(reorderAccreditationDocuments(index, index + 1), 'Document moved down in order.');
     }
   };
 
   const handleResetDocs = () => {
-    if (window.confirm('Reset official documents list back to the 5 official statutory documents?')) {
-      resetAccreditationDocuments();
-      triggerToast('Reset to default 5 official statutory documents.');
+    const defaultCount = (officialStructureData.aboutUs?.accreditation?.documents || []).length;
+    if (window.confirm(`Reset official documents list back to the ${defaultCount} official statutory documents?`)) {
+      notifySave(resetAccreditationDocuments(), `Reset to default ${defaultCount} official statutory documents.`);
     }
   };
 
@@ -1286,7 +1330,7 @@ export default function AdminPage() {
 
             <button
               onClick={() => {
-                updateGeneralDetails({
+                const p1 = updateGeneralDetails({
                   collegeFullName: identityForm.collegeFullName || "COLLEGE OF AGRICULTURAL ENGINEERING",
                   collegeShortName: identityForm.collegeShortName || "CAE Bapatla",
                   domain: identityForm.domain || "caebpt.ac.in",
@@ -1297,13 +1341,16 @@ export default function AdminPage() {
                     showUniversityBanner: Boolean(identityForm.showUniversityBanner)
                   }
                 });
-                updateSiteSettings({
+                const p2 = updateSiteSettings({
                   showTopUtilityBar: Boolean(identityForm.showTopUtilityBar),
                   showUniversityBanner: Boolean(identityForm.showUniversityBanner),
-                  topBarPhone: identityForm.topBarPhone || "+91 8643 224026",
+                  topBarPhone: identityForm.topBarPhone || "+91 8643 224025",
                   topBarTimings: identityForm.topBarTimings || "Mon - Sat: 9:00 AM - 5:00 PM"
                 });
-                triggerToast('Identity & Header settings saved successfully!');
+                notifySave(
+                  Promise.all([p1, p2]).then(([r1, r2]) => (r1?.ok === false ? r1 : r2)),
+                  'Identity & Header settings saved successfully!'
+                );
               }}
               className="btn btn-navy text-xs font-bold px-5 py-2.5 flex items-center gap-2"
             >
@@ -3160,6 +3207,7 @@ export default function AdminPage() {
                         addGalleryVideo({
                           title: cleanTitle,
                           url: cleanUrl,
+                          videoUrl: cleanUrl,
                           duration: newVideoForm.duration.trim() || '03:00',
                           thumbnail: cleanThumb
                         }),
@@ -3199,15 +3247,24 @@ export default function AdminPage() {
                       <div className="p-3 flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <h4 className="font-bold text-xs text-slate-900 line-clamp-2">{video.title}</h4>
-                          <a
-                            href={sanitizeUrl(video.url, { fallback: '#' })}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[11px] text-navy-700 hover:underline inline-flex items-center gap-1 mt-1 truncate max-w-full"
-                          >
-                            <ExternalLink className="w-3 h-3 flex-shrink-0" />
-                            <span>Open Video</span>
-                          </a>
+                          {(() => {
+                            const safeVidUrl = sanitizeUrl(video.videoUrl || video.url, { fallback: '' });
+                            return safeVidUrl ? (
+                              <a
+                                href={safeVidUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[11px] text-navy-700 hover:underline inline-flex items-center gap-1 mt-1 truncate max-w-full"
+                              >
+                                <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                                <span>Open Video</span>
+                              </a>
+                            ) : (
+                              <span className="text-[11px] text-slate-400 inline-block mt-1">
+                                No link attached
+                              </span>
+                            );
+                          })()}
                         </div>
                         <button
                           type="button"

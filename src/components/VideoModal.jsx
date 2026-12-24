@@ -1,8 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Video, ExternalLink } from 'lucide-react';
 import { sanitizeUrl } from '../utils/security';
 
 export default function VideoModal({ video, onClose }) {
+  useEffect(() => {
+    if (!video) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [video, onClose]);
+
   if (!video) return null;
 
   return (
@@ -52,7 +61,7 @@ export default function VideoModal({ video, onClose }) {
           <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 text-xs flex flex-wrap items-center justify-between gap-2">
             <span>Institutional Documentary / Video Stream: <strong>{video.title}</strong></span>
             {(() => {
-              const safeUrl = sanitizeUrl(video.videoUrl, { fallback: '' });
+              const safeUrl = sanitizeUrl(video.videoUrl || video.url, { fallback: '' });
               return safeUrl ? (
                 <a
                   href={safeUrl}

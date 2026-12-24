@@ -87,7 +87,7 @@ export default function AdmissionsPage() {
       />
 
       {/* Quick Navigation Anchor Bar */}
-      <nav aria-label="Admissions quick navigation" className="bg-navy-950 text-white border-b border-navy-800 sticky top-16 z-30 shadow-md">
+      <nav aria-label="Admissions quick navigation" className="bg-navy-950 text-white border-b border-navy-800 sticky top-14 z-30 shadow-md">
         <div className="container overflow-x-auto py-2.5">
           <div className="flex items-center gap-2 text-xs font-semibold whitespace-nowrap min-w-max">
             <span className="text-gold-400 flex items-center gap-1 pl-1 pr-2 border-r border-navy-800">
@@ -122,7 +122,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 1: STATUTORY ADMISSION FLOWCHARTS & PATHWAYS
           ───────────────────────────────────────────────────────────── */}
-      <section id="admission-pathways" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-24">
+      <section id="admission-pathways" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -187,7 +187,7 @@ export default function AdmissionsPage() {
 
               {/* Connecting Tree Lines & Channels */}
               <div className="relative pt-2">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
                   {/* Channel 1: Convenor */}
                   <div className="border-2 border-red-600 bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                     <span className="text-[11px] font-bold text-red-800 uppercase tracking-wider block mb-1">
@@ -233,6 +233,22 @@ export default function AdmissionsPage() {
                     </p>
                     <div className="mt-2 py-1 px-3 bg-blue-100 border border-blue-300 text-blue-900 rounded font-extrabold text-sm">
                       12 seats
+                    </div>
+                  </div>
+
+                  {/* Channel 4: EWS */}
+                  <div className="border-2 border-red-600 bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
+                      State Supernumerary Quota
+                    </span>
+                    <h4 className="font-heading font-extrabold text-navy-950 text-sm sm:text-base">
+                      EWS Quota (10%)
+                    </h4>
+                    <p className="text-xs font-bold text-slate-700 my-1">
+                      Economically Weaker Sections
+                    </p>
+                    <div className="mt-2 py-1 px-3 bg-emerald-100 border border-emerald-300 text-emerald-900 rounded font-extrabold text-sm">
+                      6 seats
                     </div>
                   </div>
                 </div>
@@ -349,7 +365,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 2: CONSOLIDATED SANCTIONED ANNUAL SEAT MATRIX
           ───────────────────────────────────────────────────────────── */}
-      <section id="seat-matrix" className="section-padding bg-white border-b border-slate-200 scroll-mt-24">
+      <section id="seat-matrix" className="section-padding bg-white border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -714,7 +730,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 3: STATUTORY RESERVATION OF SEATS (PRESIDENTIAL ORDER, SOCIAL, WOMEN)
           ───────────────────────────────────────────────────────────── */}
-      <section id="reservation-policies" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-24">
+      <section id="reservation-policies" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -877,7 +893,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 4: 40% FARMERS' / AGRICULTURISTS QUOTA DOCUMENTATION
           ───────────────────────────────────────────────────────────── */}
-      <section id="farmers-quota" className="section-padding bg-white border-b border-slate-200 scroll-mt-24">
+      <section id="farmers-quota" className="section-padding bg-white border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -954,7 +970,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 5: PG & PH.D. SELECTION CRITERIA & WEIGHTAGES
           ───────────────────────────────────────────────────────────── */}
-      <section id="pg-phd-weightage" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-24">
+      <section id="pg-phd-weightage" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -1062,7 +1078,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 6: ADMISSION TO FOREIGN / INTERNATIONAL STUDENTS
           ───────────────────────────────────────────────────────────── */}
-      <section id="foreign-students" className="section-padding bg-white border-b border-slate-200 scroll-mt-24">
+      <section id="foreign-students" className="section-padding bg-white border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">
@@ -1147,7 +1163,7 @@ export default function AdmissionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 7: ADMISSION, REGISTRATION & ACADEMIC SCHEDULE LIFECYCLE
           ───────────────────────────────────────────────────────────── */}
-      <section id="academic-lifecycle" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-24">
+      <section id="academic-lifecycle" className="section-padding bg-slate-50 border-b border-slate-200 scroll-mt-28">
         <div className="container max-w-5xl mx-auto space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf5df] border border-[#fae4a4] text-xs font-bold text-[#854d0e]">

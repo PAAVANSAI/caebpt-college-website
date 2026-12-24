@@ -276,7 +276,7 @@ export function sanitizeOfficialStructure(rawData) {
       titleAccent: data.hero?.titleAccent || defaultOfficialStructure.hero.titleAccent,
       titleSuffix: data.hero?.titleSuffix || defaultOfficialStructure.hero.titleSuffix,
       intro: data.hero?.intro || data.hero?.subtitle || defaultOfficialStructure.hero.intro,
-      bgImage: (data.hero?.bgImage && !data.hero.bgImage.includes('unsplash.com') && !data.hero.bgImage.includes('campus_hero.webp'))
+      bgImage: (data.hero?.bgImage && !data.hero.bgImage.includes('unsplash.com'))
         ? data.hero.bgImage
         : defaultOfficialStructure.hero.bgImage,
       highlights: isHeroHighlightsStale
@@ -512,7 +512,7 @@ export function WebsiteProvider({ children }) {
         JSON.stringify(parsed).includes('Optimization of Rotary Tiller') ||
         JSON.stringify(parsed).includes('Continuous Fluidized Bed Dryer') ||
         !parsed.some(f => f.name?.includes('Krupavathi')) ||
-        !Array.isArray(krupavathiItem?.professionalRecognitions) ||
+        (!Array.isArray(krupavathiItem?.memberships) && !Array.isArray(krupavathiItem?.professionalRecognitions)) ||
         !parsed.some(f => f.name?.includes('Vishnu Vardhan')) ||
         !parsed.some(f => f.name?.includes('Rami Reddy')) ||
         !parsed.some(f => f.name?.includes('Sreenivasula'));
@@ -826,14 +826,23 @@ export function WebsiteProvider({ children }) {
     } catch (e) { }
   }, []);
 
-  // 10. Realtime Pageviews Tracking & Analytics Sync
+  // 10. Realtime Pageviews Tracking & Analytics Sync (once per browser session)
   useEffect(() => {
     try {
       const statsRef = doc(db, 'traffic', 'stats');
-      setDoc(statsRef, {
-        todayViews: increment(1),
-        lastActive: new Date().toISOString()
-      }, { merge: true }).catch(() => { });
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = sessionStorage.getItem('caebpt_session_counted') === '1';
+      } catch { }
+      if (!alreadyCounted) {
+        try {
+          sessionStorage.setItem('caebpt_session_counted', '1');
+        } catch { }
+        setDoc(statsRef, {
+          todayViews: increment(1),
+          lastActive: new Date().toISOString()
+        }, { merge: true }).catch(() => { });
+      }
 
       const unsubscribe = onSnapshot(statsRef, (docSnap) => {
         if (docSnap.exists()) {
@@ -975,7 +984,7 @@ export function WebsiteProvider({ children }) {
   // 5. Galleries (Photos & Videos)
   const addGalleryPhoto = (photo) => {
     const resolvedSrc = photo.image || photo.url || '/images/gallery/photo_1.webp';
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       galleries: {
         ...prev.galleries,
@@ -985,26 +994,27 @@ export function WebsiteProvider({ children }) {
   };
 
   const deleteGalleryPhoto = (id) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
-      galleries: { ...prev.galleries, photos: prev.galleries.photos.filter((p) => p.id !== id) }
+      galleries: { ...prev.galleries, photos: (prev.galleries?.photos || []).filter((p) => p.id !== id) }
     }));
   };
 
   const addGalleryVideo = (video) => {
-    persistStructure((prev) => ({
+    const resolvedVideoUrl = video.videoUrl || video.url || '';
+    return persistStructure((prev) => ({
       ...prev,
       galleries: {
         ...prev.galleries,
-        videos: [{ ...video, id: `video-${Date.now()}` }, ...prev.galleries.videos]
+        videos: [{ ...video, url: resolvedVideoUrl, videoUrl: resolvedVideoUrl, id: `video-${Date.now()}` }, ...(prev.galleries?.videos || [])]
       }
     }));
   };
 
   const deleteGalleryVideo = (id) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
-      galleries: { ...prev.galleries, videos: prev.galleries.videos.filter((v) => v.id !== id) }
+      galleries: { ...prev.galleries, videos: (prev.galleries?.videos || []).filter((v) => v.id !== id) }
     }));
   };
 
@@ -1039,14 +1049,14 @@ export function WebsiteProvider({ children }) {
   };
 
   const deleteDepartment = (slug) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       academics: { ...prev.academics, departments: (prev.academics?.departments || []).filter((dept) => dept.slug !== slug) }
     }));
   };
 
   const updateDepartment = (slug, updatedData) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       academics: {
         ...prev.academics,
@@ -1059,7 +1069,7 @@ export function WebsiteProvider({ children }) {
 
   // 7. Student Welfare Activities (12 sections)
   const updateWelfareActivity = (slug, updatedData) => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       welfare: prev.welfare.map((act) => act.slug === slug ? { ...act, ...updatedData } : act)
     }));
@@ -1068,7 +1078,7 @@ export function WebsiteProvider({ children }) {
   // 8. Administration Directory (VC, Deans, Associate Dean, Supporting Staff)
   const updateAdministration = (section, updatedData) => {
     const key = section === 'vc' ? 'viceChancellor' : section;
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       administration: {
         ...prev.administration,
@@ -1079,7 +1089,7 @@ export function WebsiteProvider({ children }) {
 
   // 9. About Us (History, Vision & Mandate, Org Structure, Accreditation)
   const updateAboutUs = (section, updatedData) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentSection = prev.aboutUs?.[section] || defaultOfficialStructure.aboutUs[section] || {};
       const nextSection = typeof updatedData === 'string'
         ? { ...currentSection, content: [updatedData] }
@@ -1090,7 +1100,7 @@ export function WebsiteProvider({ children }) {
 
   // 9B. Official Documents & Accreditation Documents Management
   const addAccreditationDocument = (docData) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentDocs = prev.aboutUs?.accreditation?.documents || defaultOfficialStructure.aboutUs.accreditation.documents || [];
       const newDoc = {
         id: docData.id || `doc-${Date.now()}`,
@@ -1115,7 +1125,7 @@ export function WebsiteProvider({ children }) {
   };
 
   const updateAccreditationDocument = (docId, updatedDocData) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentDocs = prev.aboutUs?.accreditation?.documents || defaultOfficialStructure.aboutUs.accreditation.documents || [];
       const updatedDocs = currentDocs.map((doc) => doc.id === docId ? { ...doc, ...updatedDocData } : doc);
       return { ...prev, aboutUs: { ...prev.aboutUs, accreditation: { ...prev.aboutUs?.accreditation, documents: updatedDocs } } };
@@ -1123,7 +1133,7 @@ export function WebsiteProvider({ children }) {
   };
 
   const deleteAccreditationDocument = (docId) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentDocs = prev.aboutUs?.accreditation?.documents || defaultOfficialStructure.aboutUs.accreditation.documents || [];
       const reindexed = currentDocs.filter((doc) => doc.id !== docId).map((doc, idx) => ({ ...doc, order: idx + 1 }));
       return { ...prev, aboutUs: { ...prev.aboutUs, accreditation: { ...prev.aboutUs?.accreditation, documents: reindexed } } };
@@ -1131,7 +1141,7 @@ export function WebsiteProvider({ children }) {
   };
 
   const reorderAccreditationDocuments = (startIndex, endIndex) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentDocs = [...(prev.aboutUs?.accreditation?.documents || defaultOfficialStructure.aboutUs.accreditation.documents || [])];
       if (startIndex < 0 || startIndex >= currentDocs.length || endIndex < 0 || endIndex >= currentDocs.length) return prev;
       const [removed] = currentDocs.splice(startIndex, 1);
@@ -1142,7 +1152,7 @@ export function WebsiteProvider({ children }) {
   };
 
   const resetAccreditationDocuments = () => {
-    persistStructure((prev) => ({
+    return persistStructure((prev) => ({
       ...prev,
       aboutUs: { ...prev.aboutUs, accreditation: { ...prev.aboutUs?.accreditation, documents: defaultOfficialStructure.aboutUs.accreditation.documents } }
     }));
@@ -1150,7 +1160,7 @@ export function WebsiteProvider({ children }) {
 
   // 10. Publications
   const addPublication = (pub) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentPubs = prev.publications || defaultOfficialStructure.publications;
       const currentList = Array.isArray(currentPubs.list) ? currentPubs.list : [];
       return {
@@ -1164,7 +1174,7 @@ export function WebsiteProvider({ children }) {
   };
 
   const deletePublication = (id) => {
-    persistStructure((prev) => {
+    return persistStructure((prev) => {
       const currentPubs = prev.publications || defaultOfficialStructure.publications;
       const currentList = Array.isArray(currentPubs.list) ? currentPubs.list : [];
       return {
@@ -1188,7 +1198,7 @@ export function WebsiteProvider({ children }) {
   };
 
   // 12. Enquiries
-  const addEnquiry = (enquiryData) => {
+  const addEnquiry = async (enquiryData) => {
     const uniqueSuffix = typeof crypto !== 'undefined' && crypto.randomUUID
       ? crypto.randomUUID().slice(0, 8)
       : Math.random().toString(36).slice(2, 10);
@@ -1203,14 +1213,16 @@ export function WebsiteProvider({ children }) {
       date: new Date().toISOString().replace('T', ' ').substring(0, 16),
       status: "New"
     };
-    if (hasAuthenticatedAdmin()) {
-      setEnquiries((prev) => [newEnq, ...prev]);
-    }
     try {
       const cleaned = safeFirestoreData(newEnq);
-      setDoc(doc(db, 'enquiries', newEnq.id), cleaned).catch(() => { });
+      await setDoc(doc(db, 'enquiries', newEnq.id), cleaned);
+      if (hasAuthenticatedAdmin()) {
+        setEnquiries((prev) => [newEnq, ...prev]);
+      }
+      return { ok: true, id: newEnq.id };
     } catch (err) {
       console.warn('Enquiry write notice:', err.message);
+      return { ok: false, error: err.message || 'Unable to submit enquiry.' };
     }
   };
 

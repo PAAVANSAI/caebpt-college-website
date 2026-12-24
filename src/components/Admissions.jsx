@@ -154,7 +154,7 @@ export default function Admissions({ initialCourse = '', isModal = false, onClos
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Silently discard automated bot submissions filling the hidden honeypot
@@ -179,23 +179,37 @@ export default function Admissions({ initialCourse = '', isModal = false, onClos
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const result = addEnquiry
+        ? await addEnquiry({
+            fullName: formData.fullName,
+            phone: formData.phone,
+            email: formData.email,
+            course: formData.course,
+            city: formData.city,
+            message: formData.message || `Qualification: ${formData.qualification}`
+          })
+        : { ok: false, error: 'Submission service unavailable.' };
+
+      if (result && result.ok === false) {
+        setErrors({
+          submit: 'We could not save your application right now. Please check your internet connection and try again, or contact the Admissions Helpdesk below.'
+        });
+        return;
+      }
+
+      setErrors({});
       setSubmittedData({ ...formData });
       try {
         sessionStorage.setItem('caebpt_last_enquiry_ts', String(Date.now()));
       } catch { }
-      if (addEnquiry) {
-        addEnquiry({
-          fullName: formData.fullName,
-          phone: formData.phone,
-          email: formData.email,
-          course: formData.course,
-          city: formData.city,
-          message: formData.message || `Qualification: ${formData.qualification}`
-        });
-      }
-    }, 400);
+    } catch {
+      setErrors({
+        submit: 'We could not save your application right now. Please try again shortly or contact the Admissions Helpdesk below.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetForm = () => {
@@ -387,6 +401,13 @@ export default function Admissions({ initialCourse = '', isModal = false, onClos
         </label>
         {errors.consent && <p className="text-[11px] text-red-600 mt-1 font-semibold">{errors.consent}</p>}
       </div>
+
+      {/* Submission Error Banner */}
+      {errors.submit && (
+        <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+          {errors.submit}
+        </div>
+      )}
 
       {/* Submit Button */}
       <div className="pt-1">

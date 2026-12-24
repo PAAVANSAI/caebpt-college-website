@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import { useWebsite } from '../context/WebsiteContext';
@@ -53,9 +53,53 @@ export default function StudentWelfarePage() {
   // Selected image for modal preview
   const [selectedImage, setSelectedImage] = useState(null);
 
+  useEffect(() => {
+    if (!selectedImage) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedImage]);
+
   const currentActivity = activitySlug
-    ? welfareList.find((w) => w.slug === activitySlug) || welfareList[0]
+    ? welfareList.find((w) => w.slug === activitySlug) || null
     : null;
+
+  if (activitySlug && !currentActivity) {
+    return (
+      <div>
+        <PageBanner
+          title="Welfare Division Not Found"
+          subtitle="The requested student welfare section could not be found."
+          tag="Navigation Error"
+          breadcrumb={[
+            { name: "Student's Welfare", link: "/student-welfare" },
+            { name: "Not Found" }
+          ]}
+        />
+        <section className="section-padding bg-slate-50 border-b border-slate-200">
+          <div className="container max-w-xl mx-auto text-center bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-4">
+            <div className="w-14 h-14 rounded-full bg-amber-50 border border-amber-200 text-[#854d0e] font-heading font-extrabold text-lg flex items-center justify-center mx-auto">
+              404
+            </div>
+            <h2 className="font-heading text-xl font-extrabold text-navy-950">Section Not Found</h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Please select a valid student welfare division from the directory.
+            </p>
+            <div className="pt-2 flex flex-wrap justify-center gap-3">
+              <Link to="/student-welfare" className="btn btn-primary btn-sm text-xs font-bold" style={{ textDecoration: 'none' }}>
+                All Welfare Divisions
+              </Link>
+              <Link to="/" className="btn btn-outline btn-sm text-xs font-bold" style={{ textDecoration: 'none' }}>
+                Return Home
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -236,8 +280,17 @@ export default function StudentWelfarePage() {
                       {currentActivity.gallery.map((img, gIdx) => (
                         <div
                           key={gIdx}
+                          role="button"
+                          tabIndex={0}
                           onClick={() => setSelectedImage(img)}
-                          className="group relative bg-slate-100 rounded-xl overflow-hidden border border-slate-200 hover:border-[#d4a72c] transition-all shadow-2xs hover:shadow-md cursor-pointer flex flex-col"
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedImage(img);
+                            }
+                          }}
+                          aria-label={`View photo: ${img.caption || img.alt || 'Welfare photograph'}`}
+                          className="group relative bg-slate-100 rounded-xl overflow-hidden border border-slate-200 hover:border-[#d4a72c] transition-all shadow-2xs hover:shadow-md cursor-pointer flex flex-col focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
                         >
                           <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-900">
                             <img
@@ -384,6 +437,9 @@ export default function StudentWelfarePage() {
         <div
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSelectedImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.caption || 'Image Preview'}
         >
           <div
             className="relative max-w-4xl w-full bg-slate-900 border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
@@ -396,6 +452,7 @@ export default function StudentWelfarePage() {
               <button
                 type="button"
                 onClick={() => setSelectedImage(null)}
+                aria-label="Close image preview"
                 className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />

@@ -22,13 +22,26 @@ service cloud.firestore {
     // Admissions enquiries: public can submit validated new enquiries, only admin can read/update/delete
     match /enquiries/{enquiryId} {
       allow create: if request.resource.data.keys().hasAll(['id', 'fullName', 'phone', 'email', 'course', 'date', 'status'])
+        && request.resource.data.keys().hasOnly(['id', 'fullName', 'phone', 'email', 'course', 'city', 'message', 'date', 'status'])
+        && request.resource.data.id is string
+        && request.resource.data.id.size() >= 5
+        && request.resource.data.id.size() <= 64
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 3
         && request.resource.data.fullName.size() <= 120
         && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
         && request.resource.data.email.size() <= 150
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
         && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
         && request.resource.data.phone.size() <= 20
+        && request.resource.data.course is string
+        && request.resource.data.course.size() <= 150
+        && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 100))
+        && (!('message' in request.resource.data) || (request.resource.data.message is string && request.resource.data.message.size() <= 1000))
+        && request.resource.data.date is string
+        && request.resource.data.date.size() <= 40
         && request.resource.data.status == 'New';
       allow read, update, delete: if isAdmin();
     }

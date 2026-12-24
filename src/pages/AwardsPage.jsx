@@ -40,6 +40,15 @@ export default function AwardsPage() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   useEffect(() => {
+    if (!selectedPhoto) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedPhoto]);
+
+  useEffect(() => {
     const q = searchParams.get('section') || searchParams.get('tab');
     setActiveTab(q || 'all');
   }, [searchParams]);
@@ -688,6 +697,9 @@ export default function AwardsPage() {
         <div
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           onClick={() => setSelectedPhoto(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.title || 'Award Ceremony Photograph'}
         >
           <div
             className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col my-auto border border-slate-700 animate-fadeIn"

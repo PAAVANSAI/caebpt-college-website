@@ -16,7 +16,8 @@ import { officialStructureData } from '../data/officialStructureData';
 import { sanitizeUrl } from '../utils/security';
 
 export default function Header() {
-  const { officialStructure, siteSettings } = useWebsite();
+  const { officialStructure, siteSettings, collegeInfo } = useWebsite();
+  const helplinePhone = siteSettings?.topBarPhone || collegeInfo?.contact?.phone || '+91 8643 224025';
   const currentStructure = officialStructure || officialStructureData;
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -327,7 +328,7 @@ export default function Header() {
                   <span className="font-heading font-extrabold text-[#0b1a2e] text-xs sm:text-sm tracking-tight leading-none">
                     CAE Bapatla
                   </span>
-                  <span className="text-[10px] text-[#ecc75f] font-bold tracking-wider uppercase leading-tight mt-0.5">
+                  <span className="text-[10px] text-[#854d0e] font-bold tracking-wider uppercase leading-tight mt-0.5">
                     ANGRAU
                   </span>
                 </div>
@@ -356,11 +357,26 @@ export default function Header() {
                   className="relative"
                   onMouseEnter={() => hasSubmenus && setOpenDropdown(item.label)}
                   onMouseLeave={() => hasSubmenus && setOpenDropdown(null)}
+                  onFocus={() => hasSubmenus && setOpenDropdown(item.label)}
+                  onBlur={(e) => {
+                    if (hasSubmenus && !e.currentTarget.contains(e.relatedTarget)) {
+                      setOpenDropdown(null);
+                      setHoveredSubmenu(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' && isDropdownOpen) {
+                      setOpenDropdown(null);
+                      setHoveredSubmenu(null);
+                    }
+                  }}
                 >
                   <div className="flex items-center">
                     <NavLink
                       to={item.path}
                       end={item.path === '/'}
+                      aria-haspopup={hasSubmenus ? 'menu' : undefined}
+                      aria-expanded={hasSubmenus ? isDropdownOpen : undefined}
                       className={({ isActive: isLinkActive }) =>
                         `px-2.5 lg:px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs xl:text-[13.5px] font-bold tracking-tight transition-all duration-150 flex items-center gap-1 whitespace-nowrap ${
                           isLinkActive || (isActive && item.path !== '/')
@@ -709,12 +725,12 @@ export default function Header() {
             {/* Mobile Footer CTAs */}
             <div className="pt-3 mt-2 border-t border-slate-200 space-y-2">
               <a
-                href="tel:+918643224025"
+                href={`tel:${helplinePhone.replace(/[^0-9+]/g, '')}`}
                 className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200 hover:bg-slate-200 transition-colors"
                 style={{ textDecoration: 'none' }}
               >
                 <Phone className="w-3.5 h-3.5 text-[#b88e22]" />
-                <span>Call Campus Helpline: +91 8643 224025</span>
+                <span>Call Campus Helpline: {helplinePhone}</span>
               </a>
             </div>
           </div>

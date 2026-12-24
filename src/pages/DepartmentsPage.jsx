@@ -103,7 +103,15 @@ export default function DepartmentsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredDepartments.map((dept) => {
               const IconComp = deptIconMap[dept.id] || Building2;
-              const labsCount = (dept.labs || dept.laboratories || []).length;
+              const labItems = (Array.isArray(dept.labs) && dept.labs.length > 0)
+                ? dept.labs
+                : (Array.isArray(dept.laboratories) && dept.laboratories.length > 0)
+                  ? dept.laboratories
+                  : (Array.isArray(dept.demoFacilities) ? dept.demoFacilities : []);
+              const isDemoUnits = !(Array.isArray(dept.labs) && dept.labs.length > 0) &&
+                !(Array.isArray(dept.laboratories) && dept.laboratories.length > 0) &&
+                Array.isArray(dept.demoFacilities) && dept.demoFacilities.length > 0;
+              const labsCount = labItems.length;
               const hodName =
                 dept.hodAndFaculty?.hodName || dept.hod?.name || 'Head of Department';
               const hodDesignation =
@@ -151,14 +159,14 @@ export default function DepartmentsPage() {
                       <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                         <span className="flex items-center gap-1.5">
                           <FlaskConical className="w-3.5 h-3.5 text-[#854d0e]" />
-                          <span>Specialized Labs</span>
+                          <span>{isDemoUnits ? 'Demo Units' : 'Specialized Labs'}</span>
                         </span>
                         <span className="text-[11px] text-[#854d0e] bg-amber-50 px-2 py-0.5 rounded font-bold">
-                          {labsCount} Labs
+                          {labsCount} {isDemoUnits ? (labsCount === 1 ? 'Unit' : 'Units') : (labsCount === 1 ? 'Lab' : 'Labs')}
                         </span>
                       </div>
                       <ul className="space-y-1 text-[11px] text-slate-600">
-                        {(dept.labs || []).slice(0, 3).map((lab, lIdx) => (
+                        {labItems.slice(0, 3).map((lab, lIdx) => (
                           <li key={lIdx} className="flex items-start gap-1.5">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600 mt-0.5 flex-shrink-0" />
                             <span className="line-clamp-1">{lab}</span>

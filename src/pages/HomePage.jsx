@@ -2,6 +2,7 @@ import React, { useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import NoticeTicker from '../components/NoticeTicker';
+import AccreditationPopup from '../components/AccreditationPopup';
 const VideoModal = lazy(() => import('../components/VideoModal'));
 const Lightbox = lazy(() => import('../components/Lightbox'));
 import { officialStructureData } from '../data/officialStructureData';
@@ -601,7 +602,13 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
               <div
                 key={item.id}
                 onClick={() => setActivePhotoIndex(idx)}
-                className="academic-card group cursor-pointer overflow-hidden border border-slate-200/90 hover:border-[#d4a72c] hover:shadow-xl transition-all duration-300 bg-white rounded-2xl"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActivePhotoIndex(idx);
+                  }
+                }}
+                className="academic-card group cursor-pointer overflow-hidden border border-slate-200/90 hover:border-[#d4a72c] hover:shadow-xl transition-all duration-300 bg-white rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
                 role="button"
                 tabIndex={0}
               >
@@ -674,7 +681,13 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
               <div
                 key={vid.id}
                 onClick={() => setSelectedVideo(vid)}
-                className="academic-card group cursor-pointer overflow-hidden border border-slate-200/90 hover:border-[#d4a72c] hover:shadow-xl transition-all duration-300 bg-white rounded-2xl"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedVideo(vid);
+                  }
+                }}
+                className="academic-card group cursor-pointer overflow-hidden border border-slate-200/90 hover:border-[#d4a72c] hover:shadow-xl transition-all duration-300 bg-white rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d4a72c]"
                 role="button"
                 tabIndex={0}
               >
@@ -737,6 +750,9 @@ export default function HomePage({ onSelectProgram, onSelectNotice }) {
           />
         )}
       </Suspense>
+
+      {/* ANGRAU ICAR 'A' Grade Accreditation Announcement Popup */}
+      <AccreditationPopup />
     </div>
   );
 }

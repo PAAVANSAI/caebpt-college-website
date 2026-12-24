@@ -635,3 +635,53 @@ body:has(.lightbox-overlay) {
   will-change: opacity, transform;
 }
 
+/* ── Print Styles (clean document modal printing) ───────────────── */
+@media print {
+  .no-print,
+  header,
+  nav,
+  footer,
+  .filter-tabs-wrapper {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* When the statutory document viewer modal is open, print only #printable-doc-content */
+  body:has(#printable-doc-content) * {
+    visibility: hidden;
+  }
+
+  body:has(#printable-doc-content) #printable-doc-content,
+  body:has(#printable-doc-content) #printable-doc-content * {
+    visibility: visible;
+  }
+
+  body:has(#printable-doc-content) .print-doc-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:has(#printable-doc-content) .print-doc-modal {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  body:has(#printable-doc-content) #printable-doc-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px !important;
+  }
+}
+

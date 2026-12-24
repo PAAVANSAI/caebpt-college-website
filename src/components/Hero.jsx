@@ -75,6 +75,14 @@ export default function Hero() {
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
+  const [loadExtraSlides, setLoadExtraSlides] = useState(false);
+
+  // Defer downloading off-screen hero slides until after first paint
+  useEffect(() => {
+    if (slides.length <= 1) return undefined;
+    const timer = setTimeout(() => setLoadExtraSlides(true), 1200);
+    return () => clearTimeout(timer);
+  }, [slides.length]);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -163,6 +171,8 @@ export default function Hero() {
           slides.map((slide, idx) => {
             const isActive = idx === currentSlide;
             const isContain = slide.fit === 'contain';
+            const shouldLoad = idx === 0 || isActive || loadExtraSlides;
+            const isPrimaryHero = slide.image === '/images/campus_hero.webp';
             return (
               <div
                 key={slide.image || idx}
@@ -170,7 +180,7 @@ export default function Hero() {
                   isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
                 }`}
               >
-                {isContain ? (
+                {shouldLoad && (isContain ? (
                   <div className="w-full h-full relative flex items-center justify-center overflow-hidden bg-[#06101e]">
                     {/* Ambient backdrop so wide screens blend naturally without harsh black bars */}
                     <img
@@ -191,13 +201,19 @@ export default function Hero() {
                 ) : (
                   <img
                     src={slide.image}
+                    srcSet={
+                      isPrimaryHero
+                        ? "/images/campus_hero_720.webp 720w, /images/campus_hero_960.webp 960w, /images/campus_hero.webp 3840w"
+                        : undefined
+                    }
+                    sizes={isPrimaryHero ? "100vw" : undefined}
                     alt={slide.alt || "Campus view at Dr NTR CAE Bapatla"}
                     className="w-full h-full object-cover object-center"
                     loading={idx === 0 ? "eager" : "lazy"}
                     fetchPriority={idx === 0 ? "high" : "low"}
                     decoding="async"
                   />
-                )}
+                ))}
               </div>
             );
           })

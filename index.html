@@ -10,8 +10,16 @@
     <meta name="author" content="Dr. NTR College of Agricultural Engineering, Bapatla" />
     <title>Dr. NTR College of Agricultural Engineering (CAE), Bapatla | ANGRAU</title>
     
-    <!-- Preload Hero LCP Image matching initial Hero slide -->
-    <link rel="preload" as="image" href="/images/campus_hero.webp" type="image/webp" fetchpriority="high" />
+    <!-- Preload Hero LCP Image responsively matching initial Hero slide -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/campus_hero.webp"
+      imagesrcset="/images/campus_hero_720.webp 720w, /images/campus_hero_960.webp 960w, /images/campus_hero.webp 3840w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <!-- Google Fonts Loading (No inline JS handlers for strict CSP compliance) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

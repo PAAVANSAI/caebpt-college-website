@@ -1,8 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, Calendar, Tag, FileText, Download, AlertTriangle } from 'lucide-react';
 import { escapeHtml, sanitizeUrl } from '../utils/security';
 
 export default function NoticeModal({ notice, onClose }) {
+  useEffect(() => {
+    if (!notice) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [notice, onClose]);
+
   if (!notice) return null;
 
   const safeUploadedPdfUrl = notice.fileUrl

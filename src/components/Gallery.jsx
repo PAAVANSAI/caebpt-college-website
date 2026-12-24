@@ -4,6 +4,7 @@ import { galleryData as defaultGalleryData } from '../data/galleryData';
 import { useWebsite } from '../context/WebsiteContext';
 import { sanitizeUrl } from '../utils/security';
 import Lightbox from './Lightbox';
+import VideoModal from './VideoModal';
 
 export default function Gallery() {
   const { gallery: contextGallery, officialStructure } = useWebsite();
@@ -30,6 +31,7 @@ export default function Gallery() {
   const galleryList = Array.from(mergedMap.values());
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
   const categories = ['All', 'Campus', 'Labs', 'Machinery', 'Fieldwork', 'Events'];
 
@@ -166,16 +168,11 @@ export default function Gallery() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {officialStructure.galleries.videos.map((vid, idx) => {
-                const safeVideoUrl = sanitizeUrl(vid.url, { fallback: '#' });
+                const rawVideoUrl = vid.videoUrl || vid.url || '';
+                const safeVideoUrl = sanitizeUrl(rawVideoUrl, { fallback: '' });
                 const safeThumb = sanitizeUrl(vid.thumbnail || '/images/gallery/video_thumb_1.webp', { allowDataImages: true, fallback: '/images/gallery/video_thumb_1.webp' });
-                return (
-                  <a
-                    key={vid.id || idx}
-                    href={safeVideoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="academic-card group overflow-hidden border border-slate-200 hover:border-gold-400/80 transition-all bg-white flex flex-col"
-                  >
+                const cardInner = (
+                  <>
                     <div className="relative h-48 overflow-hidden bg-slate-900">
                       <img
                         src={safeThumb}
@@ -195,12 +192,33 @@ export default function Gallery() {
                       )}
                     </div>
                     <div className="p-4 flex items-center justify-between gap-2 bg-white">
-                      <h4 className="font-semibold text-navy-950 text-sm line-clamp-2 group-hover:text-navy-700">
+                      <h4 className="font-semibold text-navy-950 text-sm line-clamp-2 group-hover:text-navy-700 text-left">
                         {vid.title}
                       </h4>
                       <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-gold-600 flex-shrink-0" />
                     </div>
+                  </>
+                );
+                return safeVideoUrl ? (
+                  <a
+                    key={vid.id || idx}
+                    href={safeVideoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="academic-card group overflow-hidden border border-slate-200 hover:border-gold-400/80 transition-all bg-white flex flex-col"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    {cardInner}
                   </a>
+                ) : (
+                  <button
+                    key={vid.id || idx}
+                    type="button"
+                    onClick={() => setSelectedVideo(vid)}
+                    className="academic-card group overflow-hidden border border-slate-200 hover:border-gold-400/80 transition-all bg-white flex flex-col cursor-pointer text-left w-full p-0"
+                  >
+                    {cardInner}
+                  </button>
                 );
               })}
             </div>
@@ -221,6 +239,14 @@ export default function Gallery() {
         onPrev={handlePrev}
         onNext={handleNext}
       />
+
+      {/* Video Preview Modal (when external video URL is not yet linked) */}
+      {selectedVideo && (
+        <VideoModal
+          video={selectedVideo}
+          onClose={() => setSelectedVideo(null)}
+        />
+      )}
     </section>
   );
 }

@@ -1,8 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Clock, GraduationCap, CheckCircle2, Briefcase, FileText, ArrowRight, FileCheck } from 'lucide-react';
 
 export default function ProgramModal({ program, onClose }) {
+  useEffect(() => {
+    if (!program) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [program, onClose]);
+
   if (!program) return null;
 
   const highlightsList = Array.isArray(program.highlights)

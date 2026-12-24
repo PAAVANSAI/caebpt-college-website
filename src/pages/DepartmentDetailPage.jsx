@@ -31,32 +31,34 @@ export default function DepartmentDetailPage() {
   const departments = officialStructure?.academics?.departments || officialStructureData.academics.departments;
 
   const normalizedSlug = (deptSlug || '').toLowerCase().replace(/-engineering$/, '');
-  const matchedDept =
-    departments.find((d) => {
-      const dNorm = (d.slug || '').toLowerCase().replace(/-engineering$/, '');
-      return (
-        d.slug === deptSlug ||
-        d.id === deptSlug ||
-        d.shortCode?.toLowerCase() === deptSlug?.toLowerCase() ||
-        dNorm === normalizedSlug ||
-        (deptSlug?.includes('irrigation') && d.id === 'ide') ||
-        (deptSlug?.includes('renewable') && d.id === 'ree') ||
-        (deptSlug?.includes('conservation') && d.id === 'swce') ||
-        (deptSlug?.includes('machinery') && d.id === 'fmpe') ||
-        (deptSlug?.includes('food') && (d.id === 'apfe' || d.id === 'pfe')) ||
-        (deptSlug?.includes('basic') && d.id === 'beas')
-      );
-    }) || departments[0];
+  const matchedDept = departments.find((d) => {
+    const dNorm = (d.slug || '').toLowerCase().replace(/-engineering$/, '');
+    return (
+      d.slug === deptSlug ||
+      d.id === deptSlug ||
+      d.shortCode?.toLowerCase() === deptSlug?.toLowerCase() ||
+      dNorm === normalizedSlug ||
+      (deptSlug?.includes('irrigation') && d.id === 'ide') ||
+      (deptSlug?.includes('renewable') && d.id === 'ree') ||
+      (deptSlug?.includes('conservation') && d.id === 'swce') ||
+      (deptSlug?.includes('machinery') && d.id === 'fmpe') ||
+      (deptSlug?.includes('food') && (d.id === 'apfe' || d.id === 'pfe')) ||
+      (deptSlug?.includes('basic') && d.id === 'beas')
+    );
+  });
+
+  const isNotFound = Boolean(deptSlug && !matchedDept);
+  const activeMatchedDept = matchedDept || departments[0];
 
   const officialDept =
     officialStructureData.academics.departments.find(
-      (d) => d.id === matchedDept?.id || d.slug === matchedDept?.slug || d.shortCode === matchedDept?.shortCode
+      (d) => d.id === activeMatchedDept?.id || d.slug === activeMatchedDept?.slug || d.shortCode === activeMatchedDept?.shortCode
     ) || officialStructureData.academics.departments[0];
 
   // Guaranteed verified HOD and Faculty resolution:
   // Merges official verified photos and IDs so stale localStorage or Firestore snapshots never drop photos
   const defHod = officialDept?.hodAndFaculty || {};
-  const userHod = matchedDept?.hodAndFaculty || {};
+  const userHod = activeMatchedDept?.hodAndFaculty || {};
 
   // Neutral fallback silhouette if photo is unavailable
   const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E";
@@ -105,13 +107,13 @@ export default function DepartmentDetailPage() {
 
   const resolvedLabPhotos =
     Array.isArray(officialDept?.labPhotos) &&
-    officialDept.labPhotos.length > (matchedDept?.labPhotos?.length || 0)
+    officialDept.labPhotos.length > (activeMatchedDept?.labPhotos?.length || 0)
       ? officialDept.labPhotos
-      : matchedDept?.labPhotos || officialDept?.labPhotos || [];
+      : activeMatchedDept?.labPhotos || officialDept?.labPhotos || [];
 
   const currentDept = {
     ...officialDept,
-    ...matchedDept,
+    ...activeMatchedDept,
     courseCategories: officialDept?.courseCategories,
     ugCourses: officialDept?.ugCourses,
     labPhotos: resolvedLabPhotos,
@@ -207,6 +209,39 @@ export default function DepartmentDetailPage() {
     caption: p.subtext || p.caption,
     category: `${currentDept.shortCode} Laboratory & Field Facility`
   }));
+
+  if (isNotFound) {
+    return (
+      <div>
+        <PageBanner
+          title="Department Not Found"
+          subtitle="The requested department page could not be found."
+          tag="Navigation Error"
+          breadcrumb={[{ name: "Departments", link: "/departments" }, { name: "Not Found" }]}
+        />
+        <section className="section-padding bg-slate-50 border-b border-slate-200">
+          <div className="container max-w-xl mx-auto text-center bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-4">
+            <div className="w-14 h-14 rounded-full bg-amber-50 border border-amber-200 text-[#854d0e] font-heading font-extrabold text-lg flex items-center justify-center mx-auto">
+              404
+            </div>
+            <h2 className="font-heading text-xl font-extrabold text-navy-950">Department Not Found</h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Please select a valid academic department from the directory below.
+            </p>
+            <div className="pt-2 flex flex-wrap justify-center gap-3">
+              <Link to="/departments" className="btn btn-primary btn-sm text-xs font-bold inline-flex items-center gap-1.5" style={{ textDecoration: 'none' }}>
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>All Departments</span>
+              </Link>
+              <Link to="/" className="btn btn-outline btn-sm text-xs font-bold" style={{ textDecoration: 'none' }}>
+                Return Home
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div>

@@ -47,6 +47,18 @@ export default function AboutUsPage() {
   // Active modal for viewing official accreditation documents
   const [selectedDoc, setSelectedDoc] = useState(null);
 
+  useEffect(() => {
+    if (!previewImage && !selectedDoc) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (previewImage) setPreviewImage(null);
+        else if (selectedDoc) setSelectedDoc(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewImage, selectedDoc]);
+
   const aboutUs = officialStructure?.aboutUs || officialStructureData.aboutUs;
   const historyData = aboutUs?.history || officialStructureData.aboutUs.history;
   const visionData = aboutUs?.visionMandate || officialStructureData.aboutUs.visionMandate;
@@ -818,6 +830,9 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
         <div
           className="fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           onClick={() => setPreviewImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewImage.title || 'Image Preview'}
         >
           <div
             className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
@@ -862,15 +877,18 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
       ═══════════════════════════════════════════════════════════════ */}
       {selectedDoc && (
         <div
-          className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto print-doc-overlay"
           onClick={() => setSelectedDoc(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedDoc.title || 'Official Document Viewer'}
         >
           <div
-            className="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-300 flex flex-col my-auto"
+            className="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-300 flex flex-col my-auto print-doc-modal"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Top Control Bar */}
-            <div className="bg-[#0b1a2e] text-white px-5 py-3.5 flex items-center justify-between border-b border-white/10 sticky top-0 z-10">
+            <div className="bg-[#0b1a2e] text-white px-5 py-3.5 flex items-center justify-between border-b border-white/10 sticky top-0 z-10 no-print">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#f5c84c]" />
                 <span className="font-heading font-bold text-xs sm:text-sm text-white">
@@ -1074,7 +1092,7 @@ This is an authentic public inspection copy verified per ANGRAU statutory record
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
               <span className="text-[11px] text-slate-500 hidden sm:inline">
                 File: {selectedDoc.docName}
               </span>
